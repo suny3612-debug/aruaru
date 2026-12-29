@@ -13,11 +13,11 @@
 | 05 | 아이디어 브레인스토밍 보드 | https://aruaru-idea-board.netlify.app/ |
 | 06 | 화장대·스킨케어 루틴 | https://aruaru-vanity-routine.netlify.app/ |
 | 07 | 퍼스널 컬러 드레이프 미러 v4 | https://aruaru-drape-mirror.netlify.app/ |
-| 08 | 여행 코디 & 캐리어 짐 싸기 v2 | https://suny3612-debug.github.io/aruaru-apps/travel-capsule/ |
-| 09 | 향수 노트 & 레이어링 아틀리에 | https://suny3612-debug.github.io/aruaru-apps/scent-atelier/ |
-| 10 | 네일 컬러 & 쉐입 시안 미러 v3 | https://suny3612-debug.github.io/aruaru-apps/nail-atelier/ |
+| 08 | 여행 코디 & 캐리어 짐 싸기 v2 | https://suny3612-debug.github.io/aruaru/travel-capsule/ |
+| 09 | 향수 노트 & 레이어링 아틀리에 | https://suny3612-debug.github.io/aruaru/scent-atelier/ |
+| 10 | 네일 컬러 & 쉐입 시안 미러 v3 | https://suny3612-debug.github.io/aruaru/nail-atelier/ |
 
-포털: https://suny3612-debug.github.io/aruaru-apps/
+포털: https://suny3612-debug.github.io/aruaru/
 
 ## 안내
 
