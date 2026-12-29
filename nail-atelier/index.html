@@ -6,6 +6,24 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F9F6F3">
 <title>네일 컬러 &amp; 쉐입 시안 미러</title>
+<meta name="description" content="실사 5쉐입 · 48색 · 내 손 사진 직접 적용. 로그인·설치·광고 없이 100% 무료.">
+<link rel="canonical" href="https://suny3612-debug.github.io/aruaru/nail-atelier/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ARUARU">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="네일 컬러 &amp; 쉐입 시안 미러 v3">
+<meta property="og:description" content="실사 5쉐입 · 48색 · 내 손 사진 직접 적용. 로그인·설치·광고 없이 100% 무료.">
+<meta property="og:url" content="https://suny3612-debug.github.io/aruaru/nail-atelier/">
+<meta property="og:image" content="https://suny3612-debug.github.io/aruaru/og/nail.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="네일 컬러 &amp; 쉐입 시안 미러 v3 — 실사 5쉐입 · 48색 · 내 손 사진 직접 적용">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="네일 컬러 &amp; 쉐입 시안 미러 v3">
+<meta name="twitter:description" content="실사 5쉐입 · 48색 · 내 손 사진 직접 적용. 로그인·설치·광고 없이 100% 무료.">
+<meta name="twitter:image" content="https://suny3612-debug.github.io/aruaru/og/nail.png">
+<meta name="twitter:image:alt" content="네일 컬러 &amp; 쉐입 시안 미러 v3 — 실사 5쉐입 · 48색 · 내 손 사진 직접 적용">
 <script>
 (function(){
   try{
@@ -559,6 +577,16 @@ html[data-theme="dark"] .stageMini[aria-pressed="true"]{ background:var(--accent
 @media (prefers-reduced-motion: reduce){
   *, *::before, *::after{ transition-duration:.001ms !important; animation-duration:.001ms !important; scroll-behavior:auto !important; }
 }
+
+/* ── ARUARU 복귀·구독 바 (문서 흐름 · fixed 아님) ────────────────── */
+.aru-return{ grid-column:1 / -1; display:flex; flex-direction:column; align-items:center; gap:10px; margin:18px 0 0; padding:16px 0 4px; border-top:1px solid var(--hairline); text-align:center; }
+.aru-returnLinks{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px; }
+.aru-returnHome{ display:inline-flex; align-items:center; justify-content:center; gap:5px; line-height:1; min-height:34px; padding:0 11px; border-radius:999px; background:var(--accent); color:var(--on-accent); font-family:var(--sans); font-size:12px; font-weight:700; letter-spacing:-.01em; text-decoration:none; white-space:nowrap; }
+.aru-returnHome svg{ width:12px; height:12px; flex:none; }
+.aru-returnPill{ display:inline-flex; align-items:center; justify-content:center; line-height:1; min-height:34px; padding:0 9px; border-radius:999px; border:1px solid var(--hairline-strong); background:var(--card); color:var(--text); font-family:var(--sans); font-size:11.5px; font-weight:600; letter-spacing:.01em; text-decoration:none; white-space:nowrap; transition:border-color .18s ease, color .18s ease; }
+.aru-returnPill:hover{ border-color:var(--accent); color:var(--accent); }
+.aru-returnHome:focus-visible, .aru-returnPill:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+.aru-returnNote{ margin:0; font-size:11.5px; line-height:1.5; color:var(--muted); word-break:keep-all; }
 </style>
 </head>
 <body data-tab="mirror">
@@ -788,6 +816,34 @@ html[data-theme="dark"] .stageMini[aria-pressed="true"]{ background:var(--accent
       </section>
     </div>
   </div>
+  <!-- ARUARU_RETURN_BAR -->
+  <footer class="aru-return" aria-label="ARUARU 무료 툴 10종 모음">
+    <nav class="aru-returnLinks" aria-label="ARUARU 채널">
+      <a class="aru-returnHome" id="aruReturnHome" href="https://suny3612-debug.github.io/aruaru/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        <span>무료 툴 10종 모음</span>
+      </a>
+      <a class="aru-returnPill" href="https://www.youtube.com/channel/UCgjOX33NUT6kNhEQwRQLMUg" target="_blank" rel="noopener">YouTube</a>
+      <a class="aru-returnPill" href="https://www.instagram.com/suny3612/" target="_blank" rel="noopener">Instagram</a>
+      <a class="aru-returnPill" href="https://www.threads.com/@suny3612" target="_blank" rel="noopener">Threads</a>
+    </nav>
+    <p class="aru-returnNote">로그인·설치·외부 전송 없음 · 홈 화면에 추가하면 앱처럼 1초 실행</p>
+  </footer>
+  <script>
+  /* ARUARU_RETURN_BAR — ?src= 전파 (외부 요청 0 · sessionStorage만 사용) */
+  (function(){
+    try{
+      var KEY = 'aruaru_src', RE = /^[a-zA-Z0-9_-]{1,24}$/;
+      var src = null;
+      try{ src = new URLSearchParams(location.search).get('src'); }catch(e){}
+      if (src && RE.test(src)){ try{ sessionStorage.setItem(KEY, src); }catch(e){} }
+      else { try{ src = sessionStorage.getItem(KEY); }catch(e){} }
+      if (!src || !RE.test(src)) return;
+      var a = document.getElementById('aruReturnHome');
+      if (a) a.href = 'https://suny3612-debug.github.io/aruaru/?src=' + encodeURIComponent(src);
+    }catch(e){}
+  })();
+  </script>
 </main>
 
 <div class="honestBar" role="note">
