@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFFFFF">
+<title>ARUARU — 무료 미니앱 10</title>
+<meta name="description" content="로그인 없이 브라우저에서 바로 쓰는 ARUARU 무료 미니앱 10종. 제안서 체크리스트, 컬러·폰트 스튜디오, 이미지 규격, 사진 정리, 아이디어 보드, 뷰티 루틴, 퍼스널 컬러, 여행 짐 싸기, 향수 레이어링, 네일 시안.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231C1C1E'/%3E%3Cpath d='M18 44 32 18l14 26h-7.4l-2.6-5.2H27.9L25.3 44H18zm12.2-11h3.6L32 29l-1.8 4z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+<style>
+/* ==================================================================
+   ARUARU — 무료 미니앱 10 포털 (GitHub Pages)
+   - 화이트 / 차콜 모던 카드 그리드 · 외부 요청 0 · 외부 폰트 0 · UI 이모지 0
+   - 01~07 Netlify 공개 주소 · 08~10 같은 저장소 상대 경로
+   ================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#FFFFFF;
+  --bg-soft:#F7F7F5;
+  --card:#FFFFFF;
+  --ink:#1C1C1E;
+  --ink-2:#3A3A3E;
+  --muted:#6B6B72;
+  --faint:#9A9AA2;
+  --line:rgba(28,28,30,.09);
+  --line-strong:rgba(28,28,30,.22);
+  --chip:#F2F2F0;
+  --accent:#1C1C1E;
+  --on-accent:#FFFFFF;
+  --radius:18px;
+  --shadow:0 1px 2px rgba(28,28,30,.04), 0 18px 40px -26px rgba(28,28,30,.28);
+  --shadow-hover:0 2px 4px rgba(28,28,30,.05), 0 24px 48px -24px rgba(28,28,30,.30);
+  --font:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Helvetica Neue', Arial, sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:var(--font);
+  color:var(--ink);
+  background:
+    radial-gradient(980px 400px at 12% -10%, #F6F6F3 0%, rgba(246,246,243,0) 62%),
+    linear-gradient(180deg, #FAFAF8 0%, var(--bg) 300px);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  line-height:1.5;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+
+/* ── 상단 바 ─────────────────────────────────────────────── */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 0 0;
+}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.16em;font-size:15px}
+.brandMark{width:26px;height:26px;border-radius:8px;background:var(--accent);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.brandMark svg{width:16px;height:16px;display:block}
+.topMeta{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);letter-spacing:.02em}
+.topMeta .dot{width:6px;height:6px;border-radius:50%;background:#2E9E6B;display:inline-block}
+.pill{
+  display:inline-flex;align-items:center;justify-content:center;line-height:1;white-space:nowrap;
+  padding:7px 12px;border-radius:999px;background:var(--chip);color:var(--ink-2);
+  font-size:12px;font-weight:600;letter-spacing:.02em;
+}
+
+/* ── 히어로 ──────────────────────────────────────────────── */
+.hero{padding:24px 0 14px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;line-height:1;
+  font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--muted);
+  margin:0 0 12px;
+}
+.eyebrow::before{content:"";width:22px;height:1.5px;background:var(--ink);display:inline-block}
+h1{
+  margin:0 0 10px;
+  font-size:clamp(30px, 3.6vw, 44px);
+  line-height:1.15;
+  letter-spacing:-.035em;
+  font-weight:800;
+  color:var(--ink);
+  word-break:keep-all;
+}
+h1 .en{display:block;font-size:.44em;letter-spacing:.02em;font-weight:600;color:var(--faint);margin-top:8px}
+.lead{
+  margin:0;max-width:660px;color:var(--ink-2);font-size:15px;line-height:1.6;word-break:keep-all;
+}
+.lead strong{font-weight:700;color:var(--ink)}
+.facts{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;
+}
+.fact{
+  display:inline-flex;align-items:center;gap:7px;line-height:1;
+  padding:8px 12px;border:1px solid var(--line);border-radius:999px;
+  background:var(--card);font-size:12.5px;font-weight:600;color:var(--ink-2);
+  box-shadow:0 1px 1px rgba(28,28,30,.03);
+}
+.fact svg{width:14px;height:14px;flex:none;color:var(--muted)}
+
+/* ── 카드 그리드 ─────────────────────────────────────────── */
+.sectionHead{
+  display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  margin:20px 0 12px;
+}
+.sectionHead h2{margin:0;font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+.sectionHead span{font-size:12.5px;color:var(--faint);letter-spacing:.02em}
+.grid{
+  display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:12px;
+  margin:0;padding:0;list-style:none;
+}
+.card{
+  position:relative;display:flex;align-items:center;gap:16px;
+  min-height:92px;padding:14px 18px 14px 20px;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:0 1px 1px rgba(28,28,30,.02);
+  transition:border-color .18s ease, box-shadow .18s ease, transform .18s ease, background-color .18s ease;
+}
+.card:hover,.card:focus-visible{
+  border-color:var(--line-strong);
+  box-shadow:var(--shadow-hover);
+  transform:translateY(-2px);
+  outline:none;
+}
+.card:focus-visible{box-shadow:0 0 0 3px rgba(28,28,30,.16), var(--shadow-hover)}
+.num{
+  font-family:var(--mono);font-size:13px;font-weight:600;color:var(--faint);
+  letter-spacing:.02em;flex:none;width:26px;
+}
+.card:hover .num{color:var(--ink)}
+.body{flex:1;min-width:0}
+.titleRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.card h3{margin:0;font-size:16.5px;font-weight:700;letter-spacing:-.015em;color:var(--ink);line-height:1.3;word-break:keep-all}
+.badge{
+  display:inline-flex;align-items:center;justify-content:center;line-height:1;
+  padding:4px 7px;border-radius:6px;background:var(--chip);color:var(--muted);
+  font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+  flex:none;
+}
+.badge.local{background:#1C1C1E;color:#FFFFFF}
+.desc{margin:0;font-size:13px;color:var(--muted);line-height:1.45;word-break:keep-all}
+.arrow{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--line);flex:none;
+  display:inline-flex;align-items:center;justify-content:center;color:var(--ink-2);
+  transition:background-color .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+}
+.arrow svg{width:15px;height:15px;display:block}
+.card:hover .arrow{background:var(--accent);border-color:var(--accent);color:var(--on-accent);transform:translateX(2px)}
+
+/* ── 하단 ────────────────────────────────────────────────── */
+.footer{
+  margin-top:20px;padding:12px 0 18px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;
+}
+.footer p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.65;word-break:keep-all}
+.footer .mark{font-weight:800;letter-spacing:.16em;color:var(--ink);font-size:13px;margin-bottom:4px}
+.footList{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--faint);letter-spacing:.02em}
+
+@media (max-width:760px){
+  .wrap{padding:0 18px}
+  .topbar{padding-top:18px}
+  .hero{padding:30px 0 20px}
+  .grid{grid-template-columns:1fr;gap:10px}
+  .card{min-height:92px;padding:15px 14px 15px 16px;gap:12px;border-radius:15px}
+  .arrow{width:32px;height:32px}
+  .footer{margin-top:28px;flex-direction:column;gap:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand" aria-label="ARUARU">
+      <span class="brandMark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5.5 19 12 5.5 18.5 19h-3.1l-1-2.1h-4.8l-1 2.1H5.5zm6.5-4.5 1.2-2.6 1.2 2.6h-2.4z" fill="#fff"/></svg>
+      </span>
+      ARUARU
+    </div>
+    <div class="topMeta"><span class="dot" aria-hidden="true"></span>FREE · NO LOGIN · 10 APPS</div>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">ARUARU FREE MINI APPS</p>
+    <h1>필요할 때 바로 꺼내 쓰는, 작은 도구 열 가지<span class="en">Ten free tools that live right in your browser</span></h1>
+    <p class="lead">설치도, 회원가입도, 로그인도 없습니다. 열면 바로 동작하고, <strong>모든 계산과 이미지 처리는 내 기기 안에서만</strong> 이뤄집니다. 밖으로 보내는 파일은 하나도 없습니다.</p>
+    <div class="facts" aria-label="이용 안내">
+      <span class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>기기 내 처리</span>
+      <span class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg>계정 연결 없음</span>
+      <span class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg>오프라인 동작</span>
+      <span class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 8h10M7 16h10"/></svg>무료</span>
+    </div>
+  </section>
+
+  <div class="sectionHead">
+    <h2>ALL APPS</h2>
+    <span>01 — 10</span>
+  </div>
+
+  <ul class="grid">
+    <li>
+      <a class="card" href="https://aquamarine-basbousa-7bbfb5.netlify.app/" target="_blank" rel="noopener">
+        <span class="num">01</span>
+        <span class="body">
+          <span class="titleRow"><h3>제안서·PPT 실무 체크리스트</h3><span class="badge">Netlify</span></span>
+          <p class="desc">보고 전에 점검할 22개 항목 체크리스트.</p>
+        </span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://aruaru-color-studio.netlify.app/" target="_blank" rel="noopener">
+        <span class="num">02</span>
+        <span class="body">
+          <span class="titleRow"><h3>컬러 배색·폰트 스튜디오</h3><span class="badge">Netlify</span></span>
+          <p class="desc">색 조합과 글꼴 페어링을 미리 보는 스튜디오.</p>
+        </span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://aruaru-crop-preview.netlify.app/" target="_blank" rel="noopener">
+        <span class="num">03</span>
+        <span class="body">
+          <span class="titleRow"><h3>이미지 규격 미리보기</h3><span class="badge">Netlify</span></span>
+          <p class="desc">채널별 규격에 맞춰 사진이 잘리는 모습을 미리 확인.</p>
+        </span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://aruaru-photo-clean.netlify.app/" target="_blank" rel="noopener">
+        <span class="num">04</span>
+        <span class="body">
+          <span class="titleRow"><h3>사진 용량 줄이기·모자이크</h3><span class="badge">Netlify</span></span>
+          <p class="desc">사진 용량 줄이기와 가릴 곳 모자이크.</p>
+        </span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://aruaru-idea-board.netlify.app/" target="_blank" rel="noopener">
+        <span class="num">05</span>
+        <span class="body">
+          <span class="titleRow"><h3>아이디어 브레인스토밍 보드</h3><span class="badge">Netlify</span></span>
+          <p class="desc">생각을 카드로 펼쳐 정리하는 무한 캔버스.</p>
+        </span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://aruaru-vanity-routine.netlify.app/" target="_blank" rel="noopener">
+        <span class="num">06</span>
+        <span class="body">
+          <span class="titleRow"><h3>화장대·스킨케어 루틴</h3><span class="badge">Netlify</span></span>
+          <p class="desc">아침·저녁 화장대와 스킨케어 루틴 체크.</p>
+        </span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://aruaru-drape-mirror.netlify.app/" target="_blank" rel="noopener">
+        <span class="num">07</span>
+        <span class="body">
+          <span class="titleRow"><h3>퍼스널 컬러 드레이프 미러 v4</h3><span class="badge">Netlify</span></span>
+          <p class="desc">계절 톤과 옷 색을 견줘 보는 퍼스널 컬러 미러.</p>
+        </span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="./travel-capsule/">
+        <span class="num">08</span>
+        <span class="body">
+          <span class="titleRow"><h3>여행 코디 &amp; 캐리어 짐 싸기 v2</h3><span class="badge local">Pages</span></span>
+          <p class="desc">여행지·일정에 맞춘 코디와 캐리어 짐 목록.</p>
+        </span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="./scent-atelier/">
+        <span class="num">09</span>
+        <span class="body">
+          <span class="titleRow"><h3>향수 노트 &amp; 레이어링 아틀리에</h3><span class="badge local">Pages</span></span>
+          <p class="desc">향수 노트와 두 향을 겹쳐 보는 레이어링.</p>
+        </span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="./nail-atelier/">
+        <span class="num">10</span>
+        <span class="body">
+          <span class="titleRow"><h3>네일 컬러 &amp; 쉐입 시안 미러 v3</h3><span class="badge local">Pages</span></span>
+          <p class="desc">손 사진 위에 컬러와 쉐입을 올려 보는 시안.</p>
+        </span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+    </li>
+  </ul>
+
+  <footer class="footer">
+    <p>
+      <span class="mark">ARUARU</span><br>
+      모든 앱은 사용자의 브라우저 안에서만 동작합니다. 입력한 내용은 서버로 전송되지 않고, 이 기기의 저장 공간에만 남습니다.
+    </p>
+    <div class="footList">
+      <span>무료 미니앱 10</span>
+      <span>·</span>
+      <span>로그인 없음</span>
+      <span>·</span>
+      <span>광고 없음</span>
+      <span>·</span>
+      <span>GitHub Pages</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

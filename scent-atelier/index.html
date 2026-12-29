@@ -1,0 +1,2671 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide class="is-boot">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF2F5">
+<title>향수 노트 &amp; 레이어링 아틀리에</title>
+<script>
+(function(){
+  try{
+    if (localStorage.getItem('sct.theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  }catch(e){}
+})();
+</script>
+<style>
+/* ==================================================================
+   향수 노트 & 레이어링 아틀리에 — Champagne Blush Perfume Atelier
+   (2026-12-29 · 샴페인 블러쉬 테마 리스타일 · 플래그십 여성 타깃 오프라인 미니앱)
+
+   - 라이트: 미스트 로즈 실크 #FBF2F5 · 화이트 카드 #FFFFFF · 딥 플럼 잉크 #2B1F26
+             딥 플럼 #712F4D · 로즈골드 포일 #B88663 (글자 #7D5236)
+   - 다크:   벨벳 플럼 살롱 #171115 · 카드 #231920 · 샴페인 로즈골드 #DFB58E · 더스티 로즈 #CE93A4
+   - 폰트:   Hahmlet(향수명·헤딩) · Pretendard(설명) · JetBrains Mono(부향률·용량·코드)
+   - 외부 요청 0 · 외부 폰트 0 · 이미지 0 (정교한 인라인 SVG 보틀·피라미드)
+   - UI 이모지 0건 · 두꺼운 슬레이트 테두리 0건
+   - 모든 알약·칩·배지·탭: inline-flex 광학 정중앙 (line-height:1)
+   - 애니메이션 0.16~0.65s · prefers-reduced-motion 존중
+   ================================================================== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html.is-boot *{transition:none!important;animation:none!important}
+body{
+  margin:0;
+  min-height:100vh;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(1100px 640px at 100% -8%, var(--aura-gold), transparent 62%),
+    radial-gradient(980px 580px at -10% 108%, var(--aura-blush), transparent 60%),
+    radial-gradient(760px 440px at 48% 2%, var(--aura-silk), transparent 72%),
+    linear-gradient(118deg, transparent 30%, var(--aura-sheen) 46%, transparent 62%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 48%, var(--bg-bottom) 100%);
+  background-attachment:fixed;
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:14px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+body.noScroll{overflow:hidden}
+button,input,select,textarea{font-family:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+.serif{font-family:var(--serif)}
+.mono{font-family:var(--mono)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.svgDefs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+[hidden]{display:none!important}
+
+:root{
+  color-scheme:light;
+  --bg:#FBF2F5;
+  --bg-top:#FCF5F7;
+  --bg-bottom:#F3E2E8;
+  --aura-gold:rgba(200,155,123,.16);
+  --aura-blush:rgba(218,168,186,.22);
+  --aura-silk:rgba(255,255,255,.55);
+  --aura-sheen:rgba(255,255,255,.30);
+  --card:#FFFFFF;
+  --surface:#F6EAEE;
+  --surface-2:#EFDEE5;
+  --tray:#F8EEF2;
+  --track:#EBD7DF;
+  --pill:#FFFFFF;
+  --text:#2B1F26;
+  --muted:#69515E;
+  --hairline:rgba(113,47,77,.10);
+  --hairline-strong:rgba(113,47,77,.20);
+  --field-border:rgba(113,47,77,.28);
+  --accent:#712F4D;
+  --accent-soft:#F3E1E9;
+  --accent-soft-ink:#5A223C;
+  --on-accent:#FFFFFF;
+  --brass:#B88663;
+  --brass-ink:#7D5236;
+  --brass-soft:#F5E6DA;
+  --foil-ring:rgba(184,134,99,.42);
+  --caution-ink:#9A3F2F;
+  --caution-soft:#F7E4DE;
+  --glass:#FDF7F9;
+  --bottle-line:rgba(113,47,77,.30);
+  --topbar:rgba(251,242,245,.88);
+  --note-bar:rgba(251,242,245,.92);
+  --toast-bg:#2B1F26;
+  --toast-fg:#FCF5F7;
+  --shadow:0 1px 2px rgba(113,47,77,.05), 0 18px 42px -22px rgba(113,47,77,.30);
+  --shadow-sm:0 1px 2px rgba(113,47,77,.05), 0 10px 22px -12px rgba(113,47,77,.18);
+  --r:18px;
+  --sans:Pretendard, "Pretendard Variable", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui, sans-serif;
+  --serif:Hahmlet, "Hahmlet Variable", "Noto Serif KR", "Noto Serif CJK KR", "Nanum Myeongjo", Georgia, serif;
+  --mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-spring:cubic-bezier(.22,1.5,.4,1);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#171115;
+  --bg-top:#171115;
+  --bg-bottom:#1D1219;
+  --aura-gold:rgba(200,155,123,.10);
+  --aura-blush:rgba(113,47,77,.22);
+  --aura-silk:rgba(223,181,142,.04);
+  --aura-sheen:rgba(223,181,142,.035);
+  --card:#231920;
+  --surface:#2D2029;
+  --surface-2:#261C24;
+  --tray:#2A1E27;
+  --track:#3B2B35;
+  --pill:#2D2029;
+  --text:#F8F2EE;
+  --muted:#BFAAB3;
+  --hairline:rgba(226,185,150,.14);
+  --hairline-strong:rgba(226,185,150,.26);
+  --field-border:rgba(226,185,150,.36);
+  --accent:#DFB58E;
+  --accent-soft:#3A2832;
+  --accent-soft-ink:#F0D5BC;
+  --on-accent:#171115;
+  --brass:#CE93A4;
+  --brass-ink:#E6C3A6;
+  --brass-soft:#3B2C30;
+  --foil-ring:rgba(223,181,142,.36);
+  --caution-ink:#E8A98F;
+  --caution-soft:#3A2423;
+  --glass:#3A2B34;
+  --bottle-line:rgba(248,242,238,.30);
+  --topbar:rgba(23,17,21,.88);
+  --note-bar:rgba(23,17,21,.92);
+  --toast-bg:#F8F2EE;
+  --toast-fg:#231920;
+  --shadow:0 1px 2px rgba(0,0,0,.35), 0 18px 44px -18px rgba(0,0,0,.72);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.30), 0 10px 22px -12px rgba(0,0,0,.55);
+}
+
+/* ── 상단 바 ─────────────────────────────────────────────── */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 10px 8px 14px;
+  background:var(--topbar);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--hairline);
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brandMark{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:36px;height:36px;border-radius:50%;
+  background:var(--accent-soft);color:var(--accent-soft-ink);
+  box-shadow:inset 0 0 0 1px var(--foil-ring);
+}
+.brandMark svg{width:21px;height:21px}
+.brandText{min-width:0}
+.brandText h1{font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.15;white-space:nowrap}
+.brandText h1 .amp{color:var(--brass-ink);font-weight:500;margin:0 1px}
+.brandSub{margin-top:2px;font-size:10.5px;color:var(--muted);letter-spacing:.01em;white-space:nowrap;line-height:1.2}
+.iconBtn{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--text);
+  transition:background .18s ease,color .18s ease,transform .12s ease;
+}
+.iconBtn:active{transform:scale(.94);background:var(--surface)}
+.iconBtn svg{width:21px;height:21px;display:block}
+.iconBtn .icoMoon{display:block}
+.iconBtn .icoSun{display:none}
+html[data-theme="dark"] .iconBtn .icoMoon{display:none}
+html[data-theme="dark"] .iconBtn .icoSun{display:block}
+
+/* ── 레이아웃 ─────────────────────────────────────────────── */
+.desk{
+  display:block;
+  max-width:1240px;margin:0 auto;
+  padding:14px 16px calc(118px + env(safe-area-inset-bottom));
+}
+.rightCol{display:contents}
+.panel{display:none;min-width:0}
+.panel.on{display:block;animation:fadeUp .32s var(--ease) both}
+
+.secHead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:10px}
+.secTitle{font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.secSub{margin-top:3px;font-size:12px;color:var(--muted);line-height:1.5;word-break:keep-all}
+.countTag{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  height:24px;padding:0 9px;border-radius:999px;line-height:1;
+  background:var(--surface);color:var(--muted);
+  font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.03em;white-space:nowrap;
+}
+.subHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:22px 0 8px}
+.subTitle{font-family:var(--serif);font-size:17px;font-weight:700;line-height:1.25}
+
+/* ── 필터 칩 ─────────────────────────────────────────────── */
+.filterBlock{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.filterLabel{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
+.filterLabel svg{width:13px;height:13px;color:var(--brass-ink);flex:none}
+.chipScroll{
+  display:flex;gap:6px;min-width:0;
+  overflow-x:auto;overscroll-behavior-x:contain;
+  padding:1px 1px 3px;margin:0 -1px;
+  scrollbar-width:none;-ms-overflow-style:none;
+  -webkit-overflow-scrolling:touch;
+}
+.chipScroll::-webkit-scrollbar{display:none}
+.chip{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;
+  min-height:44px;padding:0 14px;border-radius:999px;line-height:1;
+  border:1px solid var(--hairline-strong);background:var(--pill);color:var(--text);
+  font-size:12.5px;font-weight:600;white-space:nowrap;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,transform .12s ease;
+}
+.chip:active{transform:scale(.96)}
+.chip svg{width:14px;height:14px;flex:none}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.chip.on svg{color:var(--on-accent)}
+.cDot{width:8px;height:8px;border-radius:50%;flex:none;display:block;border:1px solid rgba(113,47,77,.16)}
+
+/* ── TPO 추천 조합 ───────────────────────────────────────── */
+.tpoRec{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+  margin-bottom:12px;padding:10px 12px;border-radius:16px;
+  background:var(--card);border:1px solid var(--hairline-strong);box-shadow:var(--shadow-sm);
+  animation:fadeUp .3s var(--ease) both;
+}
+.tpoRecTop{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px}
+.tpoRecTag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--accent);line-height:1}
+.tpoRecTag svg{width:14px;height:14px;flex:none}
+.tpoRecScore{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--brass-ink);white-space:nowrap}
+.tpoRecNames{display:flex;align-items:center;gap:8px;flex:1 1 150px;min-width:0}
+.tpoRecBottle{width:26px;flex:none;display:block}
+.tpoRecTxt{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}
+.tpoRecTxt b{font-family:var(--serif);font-size:14px;font-weight:700;line-height:1.3;word-break:keep-all}
+.tpoRecTxt i{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--brass-ink)}
+.tpoRecTxt small{font-size:11px;color:var(--muted);flex-basis:100%;line-height:1.4}
+
+/* ── 향수 라이브러리 카드 ─────────────────────────────────── */
+.pGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.pCard{
+  position:relative;min-width:0;display:flex;flex-direction:column;
+  background:var(--card);border:1px solid var(--hairline);border-radius:18px;
+  box-shadow:var(--shadow-sm);overflow:hidden;
+  transition:border-color .2s ease,box-shadow .25s ease,transform .16s ease;
+  animation:fadeUp .32s var(--ease) both;
+}
+.pCard.open{border-color:var(--hairline-strong);box-shadow:var(--shadow)}
+.pHead{
+  display:flex;align-items:center;gap:12px;width:100%;flex:1 1 auto;
+  padding:11px 12px;border:0;background:none;text-align:left;color:inherit;
+  min-height:44px;border-radius:18px;
+}
+.pHead:active{background:var(--surface)}
+.pBottle{width:54px;flex:none;display:block}
+.pInfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.pName{display:block;font-family:var(--serif);font-size:17px;font-weight:700;line-height:1.26;letter-spacing:-.005em;overflow-wrap:anywhere;word-break:keep-all}
+.pTags{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.famTag{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;background:var(--surface);font-size:10.5px;line-height:1;color:var(--text);white-space:nowrap}
+.famDot{width:8px;height:8px;border-radius:50%;flex:none;display:block}
+.intBadge{
+  display:inline-flex;align-items:center;justify-content:center;height:20px;min-width:32px;padding:0 6px;
+  border-radius:999px;background:var(--accent-soft);color:var(--accent-soft-ink);
+  font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.02em;line-height:1;white-space:nowrap;
+}
+.concVal{font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1}
+.pMeters{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.meter{display:inline-flex;align-items:center;gap:5px;line-height:1}
+.mLabel{font-size:10.5px;color:var(--muted)}
+.segs{display:inline-flex;gap:2px}
+.seg{display:block;width:4px;height:9px;border-radius:1.5px;background:var(--track)}
+.seg.on{background:var(--brass)}
+.mNum{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.pSeasons{display:flex;gap:4px;flex-wrap:wrap}
+.sChip{display:inline-flex;align-items:center;justify-content:center;padding:3px 7px;border-radius:999px;line-height:1;font-size:10.5px;color:var(--muted);border:1px solid var(--hairline);background:transparent;white-space:nowrap}
+.sChip.on{background:var(--accent-soft);color:var(--accent-soft-ink);border-color:transparent;font-weight:700}
+.pChev{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex:none;color:var(--muted);transition:transform .32s var(--ease),color .2s ease}
+.pChev svg{width:18px;height:18px}
+.pCard.open .pChev{transform:rotate(180deg);color:var(--brass-ink)}
+
+/* 3단 향조 피라미드 전개 */
+.pDetail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.pDetailIn{overflow:hidden;min-height:0}
+.pCard.open .pDetail{grid-template-rows:1fr}
+.pDetailBody{display:flex;flex-direction:column;gap:10px;padding:2px 12px 12px;border-top:1px solid var(--hairline)}
+.pyrHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px}
+.pyrTitle{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--text);line-height:1}
+.pyrTitle svg{width:14px;height:14px;flex:none;color:var(--brass-ink)}
+.pyrHint{font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:.02em}
+.pyramid{position:relative;display:flex;flex-direction:column;gap:6px;padding-left:11px}
+.pyramid::before{content:"";position:absolute;left:3px;top:8px;bottom:8px;width:1px;background:var(--hairline-strong)}
+.pyrRow{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;align-items:center}
+.pyramid.compact{gap:5px}
+.pyramid.compact .pyrRow{grid-template-columns:44px minmax(0,1fr);gap:6px}
+.pyramid.compact .noteChip{font-size:11.5px;padding:3px 8px}
+.pyrRow::before{content:"";position:absolute;left:-8px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--brass)}
+.pyrLabel{display:flex;flex-direction:column;line-height:1.15}
+.pyrEn{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.06em;color:var(--brass-ink)}
+.pyrKo{font-size:10.5px;color:var(--muted);margin-top:1px}
+.pyrNotes{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.noteChip{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:4px 9px;border-radius:999px;line-height:1;
+  background:var(--surface);font-size:12px;color:var(--text);white-space:nowrap;
+}
+.noteDot{width:9px;height:9px;border-radius:50%;flex:none;display:block;border:1px solid rgba(113,47,77,.16)}
+.pDesc{font-size:12.5px;line-height:1.6;color:var(--muted)}
+.pMetrics{display:flex;flex-direction:column;gap:8px}
+.metric{background:var(--tray);border-radius:12px;padding:9px 11px}
+.mTop{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted);line-height:1.2}
+.mTop b{font-family:var(--mono);font-size:11px;color:var(--text);font-weight:700;letter-spacing:.01em}
+.mNote{display:block;margin-top:3px;font-size:11.5px;color:var(--muted);line-height:1.5}
+.sGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 12px;margin-top:7px}
+.sMeter{display:flex;align-items:center;gap:6px}
+.sName{width:24px;flex:none;font-size:10.5px;color:var(--muted);line-height:1}
+.sTrack{flex:1;min-width:0;height:6px;border-radius:999px;background:var(--track);overflow:hidden}
+.sFill{display:block;height:100%;border-radius:999px;background:var(--accent)}
+.sFill.mid{background:var(--brass)}
+.sVal{width:22px;flex:none;text-align:right;font-family:var(--mono);font-size:10px;color:var(--muted)}
+.pActions{display:flex;flex-wrap:wrap;gap:6px}
+
+/* ── 버튼 ─────────────────────────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:44px;padding:0 12px;border-radius:12px;line-height:1.15;
+  border:1px solid var(--hairline-strong);background:var(--card);color:var(--text);
+  font-size:12.5px;font-weight:600;text-align:center;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,transform .12s ease;
+}
+.btn:active{transform:scale(.97)}
+.btn svg{width:15px;height:15px;flex:none}
+.btnPrimary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.btnWide{width:100%}
+.btnTiny{min-height:44px;padding:0 10px;font-size:11.5px;border-radius:11px}
+.btnShelf{flex:1 1 100%}
+.btnShelf.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-soft-ink)}
+.pActions .btn:not(.btnShelf){flex:1 1 0;min-width:0;padding:0 8px}
+.btnDel{color:var(--caution-ink)}
+.btnDel svg{width:14px;height:14px}
+
+/* ── 레이어링: 슬롯 · 조화 점수 ───────────────────────────── */
+.presetScroll{
+  display:flex;gap:6px;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;
+  padding:1px 1px 4px;margin:0 -1px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.presetScroll::-webkit-scrollbar{display:none}
+.presetChip{
+  display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;flex:none;
+  min-height:52px;padding:7px 12px;border-radius:14px;line-height:1.15;
+  border:1px solid var(--hairline-strong);background:var(--card);color:var(--text);
+  text-align:left;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .12s ease;
+}
+.presetChip:active{transform:scale(.97)}
+.presetChip b{font-family:var(--serif);font-size:13px;font-weight:700;white-space:nowrap}
+.presetChip span{font-family:var(--mono);font-size:9.5px;color:var(--muted);white-space:nowrap;letter-spacing:.01em}
+.presetChip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.presetChip.on span{color:rgba(255,255,255,.82)}
+html[data-theme="dark"] .presetChip.on span{color:rgba(23,17,21,.75)}
+
+.slots{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:5px;margin-top:8px}
+.slot{
+  display:flex;flex-direction:column;align-items:stretch;gap:5px;min-width:0;min-height:148px;
+  padding:9px 10px 10px;border-radius:16px;border:1px solid var(--hairline-strong);
+  background:var(--card);color:var(--text);text-align:center;
+  box-shadow:var(--shadow-sm);transition:border-color .2s ease,box-shadow .2s ease,transform .12s ease;
+}
+.slot:active{transform:scale(.98);border-color:var(--brass)}
+.slotTop{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.slotNo{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.03em;color:var(--brass-ink);line-height:1;white-space:nowrap}
+.slotChange{display:inline-flex;align-items:center;gap:2px;font-size:10px;color:var(--muted);line-height:1;white-space:nowrap}
+.slotChange svg{width:11px;height:11px}
+.slotBottle{display:block;width:50px;margin:0 auto}
+.slotName{display:block;font-family:var(--serif);font-size:14px;font-weight:700;line-height:1.25;overflow-wrap:anywhere;word-break:keep-all}
+.slotMeta{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap}
+.famTagSm{font-size:10.5px;color:var(--muted);line-height:1.2;word-break:keep-all}
+.slotPlus{display:flex;align-items:center;justify-content:center;width:24px;color:var(--brass-ink)}
+.slotPlus svg{width:20px;height:20px;display:block}
+
+.scoreCard{
+  display:flex;align-items:center;gap:14px;margin-top:10px;padding:13px 14px;
+  border-radius:18px;background:var(--card);border:1px solid var(--hairline);box-shadow:var(--shadow-sm);
+}
+.ringWrap{position:relative;width:110px;flex:none}
+.ring{display:block;width:100%;height:auto}
+.ringTrack{fill:none;stroke:var(--track);stroke-width:9}
+.ringArc{fill:none;stroke:var(--brass);stroke-width:9;stroke-linecap:round;stroke-dasharray:314.16;stroke-dashoffset:314.16;transform:rotate(-90deg);transform-origin:60px 60px;transition:stroke-dashoffset .65s var(--ease),stroke .3s ease}
+.scoreCard[data-tone="great"] .ringArc{stroke:var(--accent)}
+.scoreCard[data-tone="good"] .ringArc{stroke:var(--accent)}
+.scoreCard[data-tone="fair"] .ringArc{stroke:var(--brass)}
+.scoreCard[data-tone="caution"] .ringArc{stroke:var(--caution-ink)}
+.ringText{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ringText #scoreNum{font-family:var(--serif);font-size:34px;font-weight:700;color:var(--text);line-height:1}
+.ringText small{font-family:var(--mono);font-size:9.5px;color:var(--muted);margin-top:2px}
+.scoreRight{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.scoreLabelRow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.scoreLabel{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--accent);line-height:1.2}
+.scoreChip{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;line-height:1;background:var(--brass-soft);color:var(--brass-ink);font-family:var(--mono);font-size:10px;font-weight:700;white-space:nowrap}
+.moodText{font-size:12.5px;color:var(--text);line-height:1.45}
+.seasonRow{display:flex;gap:4px;flex-wrap:wrap;margin-top:1px}
+.seasonChip{display:inline-flex;align-items:center;justify-content:center;padding:3px 7px;border-radius:999px;line-height:1;background:var(--surface);color:var(--muted);font-size:10.5px;white-space:nowrap}
+.seasonChip.on{background:var(--accent-soft);color:var(--accent-soft-ink);font-weight:700}
+
+.infoBlock{margin-top:12px}
+.miniHead{display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:12px;font-weight:700;color:var(--text);letter-spacing:.01em;line-height:1.2}
+.miniHead svg{width:14px;height:14px;flex:none;color:var(--brass-ink)}
+.miniCount{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:18px;padding:0 6px;border-radius:999px;line-height:1;background:var(--surface);color:var(--muted);font-family:var(--mono);font-size:10px;font-weight:600}
+.warnList{display:flex;flex-direction:column;gap:6px}
+.warnItem{display:flex;align-items:flex-start;gap:8px;padding:9px 11px;border-radius:12px;background:var(--tray);animation:fadeUp .3s var(--ease) both}
+.warnItem>svg{width:16px;height:16px;flex:none;margin-top:1px;color:var(--caution-ink)}
+.warnItem.warnOk>svg{color:var(--accent)}
+.warnTitle{display:block;font-size:12.5px;font-weight:700;color:var(--caution-ink);line-height:1.3}
+.warnTitle.ok{color:var(--accent)}
+.warnText{margin-top:2px;font-size:11.5px;line-height:1.5;color:var(--muted)}
+.spotGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.spotCard{display:flex;flex-direction:column;gap:1px;padding:8px 10px;border-radius:12px;background:var(--tray);min-width:0}
+.spotRank{font-family:var(--mono);font-size:9.5px;font-weight:700;color:var(--brass-ink);line-height:1}
+.spotName{font-size:12.5px;font-weight:700;color:var(--text);line-height:1.35}
+.spotWhy{font-size:11px;line-height:1.45;color:var(--muted)}
+.noteChips{display:flex;flex-wrap:wrap;gap:5px}
+.noShared{font-size:11.5px;color:var(--muted);line-height:1.45}
+.tpoTag{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;line-height:1;background:var(--surface);font-size:11.5px;color:var(--text);white-space:nowrap}
+.tpoTag svg{width:13px;height:13px;flex:none;color:var(--brass-ink)}
+
+.layerActions{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.layerActions #btnFav{flex:1 1 100%}
+.layerActions .btn:not(#btnFav){flex:1 1 0;min-width:0}
+#btnFav.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-soft-ink)}
+
+/* ── 내 선반 ─────────────────────────────────────────────── */
+.shelfList{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.shelfRow{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:16px;
+  background:var(--card);border:1px solid var(--hairline);box-shadow:var(--shadow-sm);
+  animation:fadeUp .3s var(--ease) both;
+}
+.shelfBottle{display:block;width:34px;flex:none;margin-top:2px}
+.shelfMain{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.shelfTop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.shelfName{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.3;overflow-wrap:anywhere;word-break:keep-all}
+.shelfMeta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11px;color:var(--muted);line-height:1.3}
+.customTag{display:inline-flex;align-items:center;padding:2px 6px;border-radius:999px;line-height:1;background:var(--brass-soft);color:var(--brass-ink);font-size:10px;font-weight:700}
+.dotSep{font-style:normal;color:var(--hairline-strong)}
+.freshBadge{
+  display:inline-flex;align-items:center;gap:5px;align-self:flex-start;padding:4px 8px;border-radius:999px;line-height:1;
+  background:var(--accent-soft);color:var(--accent-soft-ink);font-size:11px;font-weight:600;
+}
+.freshBadge svg{width:12px;height:12px;flex:none}
+.freshBadge.rest{background:var(--brass-soft);color:var(--brass-ink)}
+.freshBadge.old{background:var(--caution-soft);color:var(--caution-ink)}
+.shelfNotes{font-size:11.5px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+.shelfActs{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
+.shelfActs .btn{flex:1 1 auto}
+
+.customForm{
+  display:flex;flex-direction:column;gap:10px;margin-top:10px;padding:12px;
+  border-radius:16px;background:var(--card);border:1px solid var(--hairline-strong);box-shadow:var(--shadow-sm);
+  animation:fadeUp .28s var(--ease) both;
+}
+.formTitle{display:flex;align-items:center;gap:6px;font-family:var(--serif);font-size:16px;font-weight:700}
+.formTitle svg{width:15px;height:15px;color:var(--brass-ink)}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-size:11.5px;font-weight:600;color:var(--muted)}
+.field input,.field select{
+  width:100%;min-height:44px;padding:0 10px;border-radius:10px;
+  border:1px solid var(--field-border);background:var(--pill);color:var(--text);
+  font-size:14px;line-height:1.2;
+}
+.field input::placeholder{color:var(--muted);opacity:.75}
+.field select{accent-color:var(--accent)}
+.formGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.formErr{margin:0;font-size:12px;color:var(--caution-ink);line-height:1.4}
+.formActions{display:flex;gap:6px}
+.formActions .btn{flex:1}
+
+.favList{display:flex;flex-direction:column;gap:8px}
+.favRow{
+  display:flex;align-items:center;gap:8px;padding:9px 10px 9px 12px;border-radius:16px;
+  background:var(--card);border:1px solid var(--hairline);box-shadow:var(--shadow-sm);
+  animation:fadeUp .3s var(--ease) both;
+}
+.favBottle{display:flex;align-items:flex-end;width:40px;flex:none}
+.favBottle .bottle{width:22px}
+.favBottle .bottle+.bottle{margin-left:-5px}
+.favMain{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.favTitle{display:block;font-family:var(--serif);font-size:14px;font-weight:700;line-height:1.3;overflow-wrap:anywhere;word-break:keep-all}
+.favTitle i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--brass-ink)}
+.favMeta{font-size:11px;color:var(--muted);line-height:1.35}
+
+.empty{
+  display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:10px;padding:20px 14px;
+  border-radius:16px;border:1px dashed var(--hairline-strong);color:var(--muted);
+  font-size:12.5px;text-align:center;line-height:1.55;word-break:keep-all;
+}
+.empty b{font-family:var(--serif);font-size:15px;color:var(--text)}
+
+/* ── 보드 (1080×1350) ─────────────────────────────────────── */
+.cardWrap{
+  border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#FCF3F6,#F0DDE4);
+  border:1px solid var(--hairline-strong);box-shadow:var(--shadow);
+}
+#cardCv{display:block;width:100%;height:auto}
+.cardActions{margin-top:12px}
+
+/* ── 하단 안내 · 탭바 ─────────────────────────────────────── */
+.noteBar{
+  position:fixed;left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom));z-index:28;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  margin:0;padding:5px 14px;background:var(--note-bar);border-top:1px solid var(--hairline);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  font-size:10.5px;color:var(--muted);text-align:center;line-height:1.35;word-break:keep-all;
+}
+.noteBar svg{width:13px;height:13px;flex:none;color:var(--brass-ink)}
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:32;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  padding-bottom:env(safe-area-inset-bottom);
+  background:var(--topbar);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-top:1px solid var(--hairline);
+}
+.tab{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  min-height:56px;border:0;background:none;color:var(--muted);font-size:10.5px;font-weight:600;line-height:1;
+  transition:color .18s ease,background .18s ease;
+}
+.tab svg{width:20px;height:20px;display:block}
+.tab.on{color:var(--accent);font-weight:700}
+.tab:active{background:var(--surface)}
+
+/* ── 피커 시트 ────────────────────────────────────────────── */
+.backdrop{
+  position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(30,14,24,.46);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+}
+.sheet{
+  display:flex;flex-direction:column;width:100%;max-width:480px;max-height:82vh;
+  background:var(--bg);border-radius:22px 22px 0 0;border:1px solid var(--hairline);
+  padding:14px 14px calc(12px + env(safe-area-inset-bottom));
+  box-shadow:0 -18px 50px -20px rgba(0,0,0,.5);animation:sheetUp .3s var(--ease) both;
+}
+.sheetHead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sheetTitle{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.2}
+.sheetSub{margin:2px 0 8px;font-size:12px;color:var(--muted);line-height:1.45}
+.pickList{display:flex;flex-direction:column;gap:4px;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:4px}
+.pickRow{
+  display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:6px 10px;
+  border:1px solid transparent;border-radius:14px;background:transparent;color:var(--text);text-align:left;
+  transition:background .16s ease,border-color .16s ease;
+}
+.pickRow:active{background:var(--surface)}
+.pickRow.sel{background:var(--accent-soft);border-color:var(--accent)}
+.pickBottle{display:block;width:30px;flex:none}
+.pickMain{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pickName{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.25;overflow-wrap:anywhere;word-break:keep-all}
+.pickMeta{font-size:11px;color:var(--muted);line-height:1.3}
+.pickCheck{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:none;color:var(--accent)}
+.pickCheck svg{width:18px;height:18px}
+
+/* ── 토스트 ───────────────────────────────────────────────── */
+.toast{
+  position:fixed;left:50%;bottom:calc(132px + env(safe-area-inset-bottom));z-index:90;
+  width:max-content;max-width:calc(100vw - 32px);padding:10px 16px;border-radius:18px;line-height:1.35;
+  background:var(--toast-bg);color:var(--toast-fg);font-size:12.5px;font-weight:600;text-align:center;
+  opacity:0;pointer-events:none;transform:translate(-50%,10px);
+  transition:opacity .22s ease,transform .22s var(--ease);
+  box-shadow:0 12px 30px -14px rgba(0,0,0,.5);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ── 보틀 SVG ─────────────────────────────────────────────── */
+.bottle{display:block;width:100%;height:auto;overflow:visible}
+.bShade{fill:rgba(113,47,77,.12)}
+html[data-theme="dark"] .bShade{fill:rgba(0,0,0,.38)}
+.bGlass{fill:var(--glass)}
+.bShine{fill:#FFFFFF;opacity:.30}
+.bLine{fill:none;stroke:var(--bottle-line);stroke-width:1.6}
+.bNeck{fill:var(--glass);stroke:var(--bottle-line);stroke-width:1.6}
+.bLabel{fill:#FFFFFF;stroke:rgba(113,47,77,.16);stroke-width:1}
+.bLabelLn{fill:#2B1F26;opacity:.5}
+
+/* ── 애니메이션 ───────────────────────────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sheetUp{from{opacity:.4;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sealPop{0%{transform:scale(.9)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+.scoreCard[data-pop="1"] .ringWrap{animation:sealPop .45s var(--ease-spring) both}
+
+/* ── 데스크톱 (≥1024px): 2열 — 라이브러리(2열 그리드) | 레이어링·선반·보드 ── */
+@media (min-width:1024px){
+  .topbar{padding:10px 28px}
+  .brandText h1{font-size:20px}
+  .desk{
+    display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+    gap:26px;align-items:start;
+    padding:24px 28px 48px;
+  }
+  .rightCol{display:flex;flex-direction:column;gap:18px;min-width:0}
+  .panel{display:block;min-width:0;animation:none}
+  .pGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .pHead{gap:10px;padding:10px}
+  .pBottle{width:44px}
+  .pName{font-size:15.5px}
+  .chipScroll,.presetScroll{flex-wrap:wrap;overflow:visible;padding-bottom:0}
+  .tabbar{display:none}
+  .noteBar{position:static;margin-top:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-top:1px solid var(--hairline);padding:12px 4px 0;font-size:11.5px}
+  #panel-layer,#panel-shelf,#panel-card{
+    background:var(--card);border:1px solid var(--hairline);border-radius:22px;padding:16px;box-shadow:var(--shadow-sm);
+  }
+  #panel-layer{background:transparent;border:0;padding:0;box-shadow:none}
+  #panel-library{padding-right:4px}
+  .backdrop{align-items:center}
+  .sheet{border-radius:22px;padding-bottom:14px}
+  .toast{bottom:28px}
+}
+
+@media (min-width:1024px) and (max-width:1180px){
+  .pGrid{grid-template-columns:minmax(0,1fr)}
+}
+
+@media (max-width:359px){
+  .brandText h1{font-size:16px}
+  .brandSub{display:none}
+  .slotName{font-size:12.5px}
+  .ringWrap{width:92px}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<svg id="bottleDefs" class="svgDefs" aria-hidden="true" focusable="false" width="0" height="0"></svg>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brandMark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="8" y="3" width="8" height="3.4" rx="1"/>
+        <path d="M9.6 6.4h4.8v2l1.5 2.1c.3.4.4.9.4 1.4V19a2 2 0 0 1-2 2h-4.6a2 2 0 0 1-2-2v-7.1c0-.5.1-1 .4-1.4l1.5-2.1v-2z"/>
+        <path d="M7.7 14.6h8.6"/>
+        <path d="M10.4 16.9h3.2"/>
+      </svg>
+    </span>
+    <div class="brandText">
+      <h1>향수 노트 <span class="amp">&amp;</span> 레이어링</h1>
+      <p class="brandSub">샴페인 블러쉬 퍼퓸 라이브러리</p>
+    </div>
+  </div>
+  <button id="btnTheme" class="iconBtn" type="button" aria-label="다크 모드로 전환" aria-pressed="false">
+    <svg class="icoMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.4A8.2 8.2 0 1 1 9.6 3.8a6.6 6.6 0 0 0 10.6 10.6z"/></svg>
+    <svg class="icoSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/></svg>
+  </button>
+</header>
+
+<main class="desk" id="desk">
+
+  <section class="panel on" id="panel-library" aria-labelledby="hLibrary">
+    <div class="secHead">
+      <div>
+        <h2 id="hLibrary" class="secTitle">오늘의 향 라이브러리</h2>
+        <p class="secSub">향을 탭하면 탑·미들·베이스 피라미드가 열려요.</p>
+      </div>
+      <span class="countTag" id="libCount">18 BOTTLES</span>
+    </div>
+
+    <div class="filterBlock">
+      <div class="filterLabel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5c-8.4 0-13.4 4.6-13.6 12.2 0 1 .1 1.8.3 2.8"/><path d="M6.7 18.6C10 13 14 9.7 19 8.2"/></svg>
+        상황·계절 추천
+      </div>
+      <div class="chipScroll" id="tpoChips" role="group" aria-label="TPO 추천 필터"></div>
+      <div class="filterLabel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/></svg>
+        향 계열
+      </div>
+      <div class="chipScroll" id="famChips" role="group" aria-label="향 계열 필터"></div>
+    </div>
+
+    <div id="tpoRec" class="tpoRec" hidden></div>
+
+    <div class="pGrid" id="pGrid"></div>
+
+    <div class="empty" id="libEmpty" hidden>
+      <b>이 조합의 향이 없어요</b>
+      다른 계열이나 상황으로 다시 골라 보세요.
+      <button type="button" class="btn btnTiny" id="btnResetFilter">필터 초기화</button>
+    </div>
+  </section>
+
+  <div class="rightCol">
+
+    <section class="panel" id="panel-layer" aria-labelledby="hLayer">
+      <div class="secHead">
+        <div>
+          <h2 id="hLayer" class="secTitle">레이어링 아틀리에</h2>
+          <p class="secSub">베이스 위에 한 겹을 얹어 나만의 시그니처를 만들어요.</p>
+        </div>
+        <span class="countTag" id="layerTag">2 BOTTLES</span>
+      </div>
+
+      <div class="presetScroll" id="presetChips" role="group" aria-label="실패 없는 인기 조합 프리셋"></div>
+
+      <div class="slots">
+        <button type="button" class="slot" id="slotBase" data-slot="base" aria-label="1번 베이스 향 고르기"></button>
+        <span class="slotPlus" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+        </span>
+        <button type="button" class="slot" id="slotLayer" data-slot="layer" aria-label="2번 레이어 향 고르기"></button>
+      </div>
+
+      <div class="scoreCard" id="scoreCard" data-tone="good" aria-live="polite">
+        <div class="ringWrap">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+            <circle class="ringTrack" cx="60" cy="60" r="50"></circle>
+            <circle class="ringArc" id="scoreArc" cx="60" cy="60" r="50"></circle>
+          </svg>
+          <div class="ringText">
+            <span id="scoreNum" data-val="0">0</span>
+            <small>/ 100</small>
+          </div>
+        </div>
+        <div class="scoreRight">
+          <div class="scoreLabelRow">
+            <span class="scoreLabel serif" id="scoreLabel">조화 계산 중</span>
+            <span class="scoreChip" id="scoreChip">조화 점수</span>
+          </div>
+          <p class="moodText" id="moodText">예상 무드 ·</p>
+          <div class="seasonRow" id="seasonRow"></div>
+        </div>
+      </div>
+
+      <div class="infoBlock">
+        <h3 class="miniHead">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8 15H4L12 4z"/><path d="M8.6 11.4h6.8"/><path d="M6.7 15.4h10.6"/></svg>
+          통합 향조 피라미드
+          <span class="miniCount" id="mergedCount">0</span>
+        </h3>
+        <div class="pyramid compact" id="mergedPyramid"></div>
+      </div>
+
+      <div class="infoBlock">
+        <h3 class="miniHead">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3L12 4z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg>
+          겹침 주의
+        </h3>
+        <div id="warnList" class="warnList"></div>
+      </div>
+
+      <div class="infoBlock">
+        <h3 class="miniHead">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6-5.3 6-10a6 6 0 1 0-12 0c0 4.7 6 10 6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+          분사 위치 추천
+        </h3>
+        <div id="spotList" class="spotGrid"></div>
+      </div>
+
+      <div class="infoBlock">
+        <h3 class="miniHead">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+          공통 노트
+          <span class="miniCount" id="sharedCount">0</span>
+        </h3>
+        <div id="sharedList" class="noteChips"></div>
+      </div>
+
+      <div class="infoBlock">
+        <h3 class="miniHead">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+          이 조합의 추천 순간
+        </h3>
+        <div id="tpoRow" class="noteChips"></div>
+      </div>
+
+      <div class="layerActions">
+        <button id="btnFav" type="button" class="btn" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S4.5 16 2.7 11.4A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 9.3 4.8C19.5 16 12 20.5 12 20.5z"/></svg>
+          <span id="btnFavTxt">조합 찜하기</span>
+        </button>
+        <button id="btnSwap" type="button" class="btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15"/><path d="M15 4l4 4-4 4"/><path d="M20 16H5"/><path d="M9 12l-4 4 4 4"/></svg>
+          순서 바꾸기
+        </button>
+        <button id="btnToBoard" type="button" class="btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 15l4-4 4 4 3-3 5 5"/><circle cx="9" cy="8.5" r="1.3"/></svg>
+          보드에서 보기
+        </button>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-shelf" aria-labelledby="hShelf">
+      <div class="secHead">
+        <div>
+          <h2 id="hShelf" class="secTitle">내 향수 선반</h2>
+          <p class="secSub">가진 향수를 담고, 개봉 시기와 메모를 함께 남겨요.</p>
+        </div>
+        <span class="countTag" id="shelfCount">0 BOTTLES</span>
+      </div>
+
+      <button id="btnAddCustom" type="button" class="btn btnWide" aria-expanded="false" aria-controls="customForm">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+        직접 향수 등록
+      </button>
+
+      <form id="customForm" class="customForm" hidden novalidate>
+        <div class="formTitle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/></svg>
+          나의 향수 기록
+        </div>
+        <div class="field">
+          <label for="cfName">향수 이름 <span aria-hidden="true">·</span> 필수</label>
+          <input id="cfName" name="cfName" type="text" maxlength="40" autocomplete="off" placeholder="예: 나의 첫 우디 향수">
+        </div>
+        <div class="formGrid">
+          <div class="field">
+            <label for="cfFamily">계열</label>
+            <select id="cfFamily" name="cfFamily"></select>
+          </div>
+          <div class="field">
+            <label for="cfInt">부향률</label>
+            <select id="cfInt" name="cfInt">
+              <option value="EDC">EDC · 오 드 코롱</option>
+              <option value="EDT" selected>EDT · 오 드 뚜왈렛</option>
+              <option value="EDP">EDP · 오 드 퍼퓸</option>
+            </select>
+          </div>
+        </div>
+        <div class="formGrid">
+          <div class="field">
+            <label for="cfMl">용량 (ml)</label>
+            <input id="cfMl" name="cfMl" type="number" inputmode="numeric" min="1" max="1000" step="1" value="50">
+          </div>
+          <div class="field">
+            <label for="cfOpened">개봉일</label>
+            <input id="cfOpened" name="cfOpened" type="date">
+          </div>
+        </div>
+        <div class="field">
+          <label for="cfTop">탑 노트</label>
+          <input id="cfTop" name="cfTop" type="text" maxlength="80" autocomplete="off" placeholder="예: 버가못, 레몬">
+        </div>
+        <div class="field">
+          <label for="cfMid">미들 노트</label>
+          <input id="cfMid" name="cfMid" type="text" maxlength="80" autocomplete="off" placeholder="예: 피오니, 로즈">
+        </div>
+        <div class="field">
+          <label for="cfBase">베이스 노트</label>
+          <input id="cfBase" name="cfBase" type="text" maxlength="80" autocomplete="off" placeholder="예: 화이트 머스크, 시더우드">
+        </div>
+        <p class="formErr" id="cfErr" role="alert" hidden></p>
+        <div class="formActions">
+          <button type="submit" id="cfSave" class="btn btnPrimary">선반에 올리기</button>
+          <button type="button" id="cfCancel" class="btn">닫기</button>
+        </div>
+      </form>
+
+      <div id="shelfList" class="shelfList"></div>
+      <div class="empty" id="shelfEmpty">
+        <b>아직 선반이 비어 있어요</b>
+        라이브러리에서 마음에 드는 향을 탭해 ‘내 선반 담기’를 눌러 보세요.
+        <button type="button" class="btn btnTiny" id="btnGoLibrary">라이브러리 둘러보기</button>
+      </div>
+
+      <div class="subHead">
+        <h3 class="subTitle">찜한 레이어링 조합</h3>
+        <span class="countTag" id="favCount">0</span>
+      </div>
+      <div id="favList" class="favList"></div>
+      <div class="empty" id="favEmpty">
+        <b>아직 찜한 조합이 없어요</b>
+        레이어링 탭에서 ‘조합 찜하기’를 누르면 여기에 모여요.
+      </div>
+    </section>
+
+    <section class="panel" id="panel-card" aria-labelledby="hCard">
+      <div class="secHead">
+        <div>
+          <h2 id="hCard" class="secTitle">향수 보드</h2>
+          <p class="secSub">두 병과 통합 향조 피라미드를 룩북 카드로 저장해요.</p>
+        </div>
+        <span class="countTag">1080 × 1350</span>
+      </div>
+      <div class="cardWrap">
+        <canvas id="cardCv" width="1080" height="1350" role="img" aria-label="선택한 레이어링 두 병과 3단 통합 향조 피라미드를 담은 샴페인 블러쉬 향수 보드 미리보기"></canvas>
+      </div>
+      <div class="cardActions">
+        <button id="btnPng" type="button" class="btn btnPrimary btnWide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>
+          보드 PNG 저장 (4:5 · 1080×1350)
+        </button>
+      </div>
+    </section>
+
+    <p class="noteBar" id="noteBar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+      <span>개인 피부 체취·온도·분사량에 따라 실제 발향과 다를 수 있는 참고용 가이드예요</span>
+    </p>
+  </div>
+</main>
+
+<nav class="tabbar" role="tablist" aria-label="주요 화면">
+  <button class="tab on" type="button" role="tab" aria-selected="true" data-go="library">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M6 20V9l4-3 4 3v11"/><path d="M14 20V11l4-2v11"/></svg>
+    라이브러리
+  </button>
+  <button class="tab" type="button" role="tab" aria-selected="false" data-go="layer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+    레이어링
+  </button>
+  <button class="tab" type="button" role="tab" aria-selected="false" data-go="shelf">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v16H5z"/><path d="M5 10h14"/><path d="M9 5v5"/><path d="M13 5v5"/></svg>
+    선반
+  </button>
+  <button class="tab" type="button" role="tab" aria-selected="false" data-go="card">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 15l4-4 4 4 3-3 5 5"/><circle cx="9" cy="8.5" r="1.3"/></svg>
+    보드
+  </button>
+</nav>
+
+<div class="backdrop" id="picker" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+    <div class="sheetHead">
+      <h3 class="sheetTitle" id="pickerTitle">향 고르기</h3>
+      <button id="pickerClose" class="iconBtn" type="button" aria-label="향 고르기 닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="sheetSub" id="pickerSub"></p>
+    <div class="pickList" id="pickList" role="listbox" aria-label="향 목록"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+'use strict';
+
+/* =====================================================================
+   LOGIC — 순수 데이터·계산 (DOM 접근 없음 · quickjs 단위 검증 대상)
+   ===================================================================== */
+/* @logic-start */
+var SCT = (function(){
+  var CONC = { EDC: 7, EDT: 13, EDP: 20 };
+  var INT_RANK = { EDC: 1, EDT: 2, EDP: 3 };
+  var SEASON_KEYS = ['spring', 'summer', 'autumn', 'winter'];
+  var SEASON_NAMES = { spring: '봄', summer: '여름', autumn: '가을', winter: '겨울' };
+
+  var FAMILIES = [
+    { id: 'citrus', name: '시트러스·그린', liquid: '#CFD996', liquid2: '#9FB457' },
+    { id: 'floral', name: '플로럴', liquid: '#EBC0C4', liquid2: '#D2909A' },
+    { id: 'fruity', name: '프루티', liquid: '#C16572', liquid2: '#8E3F4C' },
+    { id: 'woody', name: '우디', liquid: '#BB8E5E', liquid2: '#8A6340' },
+    { id: 'musk', name: '머스크·파우더', liquid: '#DCD4C6', liquid2: '#BEB4A4' },
+    { id: 'amber', name: '앰버·구르망', liquid: '#D49A4E', liquid2: '#A56A28' }
+  ];
+  var FAMILY_MAP = {};
+  var FAM_IDX = {};
+  FAMILIES.forEach(function(f, i){ FAMILY_MAP[f.id] = f; FAM_IDX[f.id] = i; });
+
+  var TPOS = [
+    { id: 'office', name: '출근·오피스', short: '출근' },
+    { id: 'date', name: '데이트', short: '데이트' },
+    { id: 'cafe', name: '주말 카페', short: '카페' },
+    { id: 'night', name: '잠자리·힐링', short: '잠자리' },
+    { id: 'rain', name: '비 오는 날', short: '비 오는 날' }
+  ];
+  var TPO_MAP = {};
+  TPOS.forEach(function(t){ TPO_MAP[t.id] = t; });
+
+  var TIER_META = [
+    { id: 'top', en: 'TOP', ko: '첫인상' },
+    { id: 'mid', en: 'HEART', ko: '중심' },
+    { id: 'base', en: 'BASE', ko: '잔향' }
+  ];
+
+  /* 보틀 실루엣 (viewBox 0 0 100 140) — SVG path d 와 캔버스 경로가 동일 좌표를 쓴다 */
+  var SHAPES = {
+    citrus: 'M37 46 Q37 40 43 40 H57 Q63 40 63 46 V120 Q63 128 55 128 H45 Q37 128 37 120 Z',
+    floral: 'M50 40 C66 40 74 56 74 76 C74 102 66 128 50 128 C34 128 26 102 26 76 C26 56 34 40 50 40 Z',
+    fruity: 'M50 42 C64 42 70 56 70 78 C70 104 62 128 50 128 C38 128 30 104 30 78 C30 56 36 42 50 42 Z',
+    woody: 'M32 48 Q32 42 38 42 H62 Q68 42 68 48 V120 Q68 128 60 128 H40 Q32 128 32 120 Z',
+    musk: 'M34 46 Q34 40 40 40 H60 Q66 40 66 46 V118 Q66 128 56 128 H44 Q34 128 34 118 Z',
+    amber: 'M50 42 C66 42 74 50 74 62 V114 Q74 128 60 128 H40 Q26 128 26 114 V62 C26 50 34 42 50 42 Z'
+  };
+  var LABEL_W = { citrus: 20, floral: 32, fruity: 26, woody: 24, musk: 22, amber: 34 };
+  var LIQUID = {
+    citrus: ['#DCE5AA', '#9FB457'],
+    floral: ['#F3CFD3', '#D2909A'],
+    fruity: ['#CE7682', '#8E3F4C'],
+    woody: ['#CBA070', '#8A6340'],
+    musk: ['#E7DFD2', '#BEB4A4'],
+    amber: ['#E2A85C', '#A56A28']
+  };
+
+  /* 노트 사전 — id: { name, color, group } */
+  var NOTES = {
+    'bergamot': { name: '버가못', color: '#D9C34E', group: 'citrus' },
+    'lemon': { name: '레몬', color: '#E6D25A', group: 'citrus' },
+    'grapefruit': { name: '자몽', color: '#E28E72', group: 'citrus' },
+    'mandarin': { name: '만다린', color: '#E8A85C', group: 'citrus' },
+    'petitgrain': { name: '페티그레인', color: '#8FA070', group: 'green' },
+    'neroli': { name: '네롤리', color: '#EBD9A9', group: 'floral' },
+    'orange-blossom': { name: '오렌지 블로섬', color: '#F1DCC6', group: 'floral' },
+    'green-tea': { name: '그린 티', color: '#9BAE7E', group: 'green' },
+    'rosemary': { name: '로즈마리', color: '#6F8A5E', group: 'green' },
+    'violet-leaf': { name: '바이올렛 리프', color: '#6E7F6A', group: 'green' },
+    'fig-leaf': { name: '무화과 잎', color: '#7C9260', group: 'green' },
+    'pine-needle': { name: '파인 니들', color: '#55705A', group: 'green' },
+    'oakmoss': { name: '오크모스', color: '#6B7550', group: 'green' },
+    'clary-sage': { name: '클리어리 세이지', color: '#94A07A', group: 'green' },
+    'peony': { name: '피오니', color: '#E9B7C0', group: 'floral' },
+    'rose-de-mai': { name: '로즈 드 메이', color: '#E59EA8', group: 'floral' },
+    'muguet': { name: '뮤게', color: '#EAF0DC', group: 'floral' },
+    'jasmine': { name: '자스민', color: '#F3E8C8', group: 'floral' },
+    'tuberose': { name: '튜베로즈', color: '#F1E3D3', group: 'floral' },
+    'ylang': { name: '일랑일랑', color: '#F2DC8C', group: 'floral' },
+    'iris': { name: '아이리스', color: '#C9C3D8', group: 'powder' },
+    'blackberry': { name: '블랙베리', color: '#6B3A5A', group: 'fruit' },
+    'raspberry': { name: '라즈베리', color: '#C24E63', group: 'fruit' },
+    'white-peach': { name: '화이트 피치', color: '#F0B9A0', group: 'fruit' },
+    'pear': { name: '배', color: '#D9D48E', group: 'fruit' },
+    'fig': { name: '피그', color: '#8E5E6B', group: 'fruit' },
+    'pink-pepper': { name: '핑크 페퍼', color: '#D9958E', group: 'spice' },
+    'bay-leaf': { name: '베이 리프', color: '#7C7A4C', group: 'spice' },
+    'cinnamon': { name: '시나몬', color: '#A8663E', group: 'spice' },
+    'cardamom': { name: '카다몸', color: '#9AA36A', group: 'spice' },
+    'sandalwood': { name: '샌달우드', color: '#C9A26E', group: 'woody' },
+    'cedarwood': { name: '시더우드', color: '#A6784E', group: 'woody' },
+    'vetiver': { name: '베티버', color: '#7B7F55', group: 'woody' },
+    'patchouli': { name: '패출리', color: '#7A5D48', group: 'woody' },
+    'cashmere-wood': { name: '캐시미어 우드', color: '#B79775', group: 'woody' },
+    'white-musk': { name: '화이트 머스크', color: '#D9D4CB', group: 'musk' },
+    'ambrette': { name: '앰브레트', color: '#D6C9AE', group: 'musk' },
+    'mimosa': { name: '미모사', color: '#EAD58E', group: 'powder' },
+    'cotton': { name: '코튼', color: '#E6E2DA', group: 'powder' },
+    'black-tea': { name: '블랙 티', color: '#8B6B4E', group: 'tea' },
+    'suede': { name: '스웨이드', color: '#B49B86', group: 'powder' },
+    'vanilla': { name: '바닐라', color: '#E3C79E', group: 'sweet' },
+    'tonka-bean': { name: '톤카 빈', color: '#B78A56', group: 'sweet' },
+    'amber': { name: '앰버', color: '#C98A3E', group: 'resin' },
+    'labdanum': { name: '라브다눔', color: '#A0663C', group: 'resin' },
+    'benzoin': { name: '벤조인', color: '#C79A62', group: 'resin' },
+    'incense': { name: '인센스', color: '#8E8578', group: 'resin' },
+    'praline': { name: '프랄린', color: '#C98B5A', group: 'sweet' },
+    'cacao': { name: '카카오', color: '#6E4A3D', group: 'sweet' }
+  };
+  var NOTE_BY_NAME = {};
+  Object.keys(NOTES).forEach(function(k){ NOTE_BY_NAME[NOTES[k].name] = k; });
+
+  /* 큐레이션 향수 라이브러리 18종 — 상표권 없는 노트 계열 대표 아키타입 */
+  var PERFUMES = [
+    { id: 'bergamot-neroli', name: '버가못 & 네롤리 오 드 코롱', short: '버가못 & 네롤리', en: 'Bergamot & Neroli',
+      family: 'citrus', intensity: 'EDC', conc: 6, longevity: 2, sillage: 3,
+      seasons: { spring: 85, summer: 95, autumn: 55, winter: 25 },
+      top: ['bergamot', 'lemon', 'petitgrain'], mid: ['neroli', 'orange-blossom'], base: ['white-musk', 'ambrette'],
+      tpo: { office: 3, date: 1, cafe: 3, night: 1, rain: 2 },
+      desc: '갓 벗긴 감귤 껍질처럼 맑고 반짝이는 아침의 향. 짧게 머물러 수시로 덧뿌리기 좋아요.' },
+    { id: 'green-tea-bergamot', name: '그린 티 & 베르가못', short: '그린 티 & 베르가못', en: 'Green Tea & Bergamot',
+      family: 'citrus', intensity: 'EDT', conc: 12, longevity: 3, sillage: 2,
+      seasons: { spring: 90, summer: 82, autumn: 65, winter: 30 },
+      top: ['bergamot', 'green-tea', 'rosemary'], mid: ['neroli', 'violet-leaf'], base: ['white-musk', 'cedarwood'],
+      tpo: { office: 3, date: 1, cafe: 3, night: 0, rain: 3 },
+      desc: '따뜻한 차 한 모금처럼 차분하게 정돈되는 향. 출근길과 비 오는 날에 잘 어울려요.' },
+    { id: 'pink-grapefruit-rosemary', name: '핑크 그레이프프루트 & 로즈마리', short: '핑크 그레이프프루트 & 로즈마리', en: 'Pink Grapefruit & Rosemary',
+      family: 'citrus', intensity: 'EDT', conc: 11, longevity: 2, sillage: 3,
+      seasons: { spring: 85, summer: 92, autumn: 60, winter: 25 },
+      top: ['grapefruit', 'lemon', 'pink-pepper'], mid: ['rosemary', 'neroli', 'fig-leaf'], base: ['vetiver', 'white-musk'],
+      tpo: { office: 3, date: 2, cafe: 2, night: 1, rain: 1 },
+      desc: '쌉싸래한 자몽과 허브의 산뜻함. 텐션을 올리고 싶은 오전에 제격이에요.' },
+    { id: 'peony-suede', name: '피오니 & 스웨이드', short: '피오니 & 스웨이드', en: 'Peony & Suede',
+      family: 'floral', intensity: 'EDP', conc: 18, longevity: 4, sillage: 3,
+      seasons: { spring: 96, summer: 70, autumn: 72, winter: 45 },
+      top: ['peony', 'pink-pepper', 'pear'], mid: ['rose-de-mai', 'muguet'], base: ['suede', 'white-musk', 'cashmere-wood'],
+      tpo: { office: 1, date: 3, cafe: 2, night: 1, rain: 2 },
+      desc: '풍성한 작약에 벨벳 같은 스웨이드가 깔리는 우아한 봄의 향.' },
+    { id: 'tuberose-iris', name: '화이트 튜베로즈 & 아이리스', short: '화이트 튜베로즈 & 아이리스', en: 'White Tuberose & Iris',
+      family: 'floral', intensity: 'EDP', conc: 20, longevity: 5, sillage: 4,
+      seasons: { spring: 70, summer: 86, autumn: 66, winter: 55 },
+      top: ['tuberose', 'orange-blossom', 'pink-pepper'], mid: ['jasmine', 'ylang'], base: ['iris', 'sandalwood', 'white-musk'],
+      tpo: { office: 1, date: 3, cafe: 1, night: 2, rain: 1 },
+      desc: '달빛 아래 흰 꽃처럼 진하고 관능적인 향. 특별한 저녁에 한두 번 분사해요.' },
+    { id: 'rose-muguet', name: '로즈 드 메이 & 뮤게', short: '로즈 드 메이 & 뮤게', en: 'Rose de Mai & Muguet',
+      family: 'floral', intensity: 'EDT', conc: 13, longevity: 3, sillage: 2,
+      seasons: { spring: 95, summer: 82, autumn: 55, winter: 30 },
+      top: ['rose-de-mai', 'lemon', 'pear'], mid: ['muguet', 'peony', 'violet-leaf'], base: ['white-musk', 'cedarwood'],
+      tpo: { office: 2, date: 3, cafe: 3, night: 0, rain: 2 },
+      desc: '이른 봄 정원의 장미와 은방울꽃. 가볍고 산뜻한 꽃 향을 좋아한다면.' },
+    { id: 'blackberry-bay', name: '블랙베리 & 베이', short: '블랙베리 & 베이', en: 'Blackberry & Bay',
+      family: 'fruity', intensity: 'EDP', conc: 18, longevity: 4, sillage: 3,
+      seasons: { spring: 75, summer: 72, autumn: 92, winter: 50 },
+      top: ['blackberry', 'raspberry', 'pink-pepper'], mid: ['bay-leaf', 'rose-de-mai', 'fig-leaf'], base: ['patchouli', 'oakmoss', 'white-musk'],
+      tpo: { office: 1, date: 3, cafe: 2, night: 2, rain: 2 },
+      desc: '덜 익은 베리와 풀잎의 톡 쏘는 신선함. 가을 산책 같은 분위기예요.' },
+    { id: 'white-peach-jasmine', name: '화이트 피치 & 자스민', short: '화이트 피치 & 자스민', en: 'White Peach & Jasmine',
+      family: 'fruity', intensity: 'EDP', conc: 16, longevity: 4, sillage: 3,
+      seasons: { spring: 86, summer: 90, autumn: 60, winter: 35 },
+      top: ['white-peach', 'pear', 'mandarin'], mid: ['jasmine', 'orange-blossom', 'peony'], base: ['white-musk', 'sandalwood', 'tonka-bean'],
+      tpo: { office: 1, date: 3, cafe: 3, night: 1, rain: 1 },
+      desc: '잘 익은 복숭아처럼 달콤하고 복숭아빛 피부감. 화사한 여름 데이트에.' },
+    { id: 'fig-pine', name: '무화과 & 파인 니들', short: '무화과 & 파인 니들', en: 'Fig & Pine Needle',
+      family: 'fruity', intensity: 'EDT', conc: 12, longevity: 3, sillage: 2,
+      seasons: { spring: 80, summer: 80, autumn: 80, winter: 45 },
+      top: ['fig', 'fig-leaf', 'bergamot'], mid: ['pine-needle', 'green-tea', 'violet-leaf'], base: ['cedarwood', 'white-musk', 'ambrette'],
+      tpo: { office: 2, date: 1, cafe: 3, night: 0, rain: 2 },
+      desc: '밀크빛 무화과에 소나무 숲바람을 얹은 듯한 초록빛 과일 향.' },
+    { id: 'sandalwood-cardamom', name: '샌달우드 & 카다몸', short: '샌달우드 & 카다몸', en: 'Sandalwood & Cardamom',
+      family: 'woody', intensity: 'EDP', conc: 19, longevity: 5, sillage: 3,
+      seasons: { spring: 70, summer: 55, autumn: 90, winter: 96 },
+      top: ['cardamom', 'bergamot', 'mandarin'], mid: ['iris', 'rose-de-mai'], base: ['sandalwood', 'cashmere-wood', 'tonka-bean'],
+      tpo: { office: 2, date: 3, cafe: 2, night: 3, rain: 2 },
+      desc: '크리미한 샌달우드에 카다몸의 알싸함을 더한 지적인 우디. 사계절의 베이스로 최고예요.' },
+    { id: 'white-fig-cedar', name: '화이트 피그 & 시더우드', short: '화이트 피그 & 시더우드', en: 'White Fig & Cedarwood',
+      family: 'woody', intensity: 'EDT', conc: 13, longevity: 4, sillage: 2,
+      seasons: { spring: 80, summer: 76, autumn: 86, winter: 66 },
+      top: ['fig', 'bergamot', 'fig-leaf'], mid: ['iris', 'violet-leaf'], base: ['cedarwood', 'white-musk', 'ambrette'],
+      tpo: { office: 3, date: 2, cafe: 3, night: 1, rain: 3 },
+      desc: '하얀 무화과 과육과 마른 시더의 담백한 조합. 깔끔한 데일리 향으로 좋아요.' },
+    { id: 'grapefruit-vetiver', name: '자몽 & 베티버', short: '자몽 & 베티버', en: 'Grapefruit & Vetiver',
+      family: 'woody', intensity: 'EDT', conc: 12, longevity: 3, sillage: 3,
+      seasons: { spring: 85, summer: 86, autumn: 75, winter: 35 },
+      top: ['grapefruit', 'mandarin', 'pink-pepper'], mid: ['vetiver', 'rosemary', 'clary-sage'], base: ['oakmoss', 'cedarwood', 'white-musk'],
+      tpo: { office: 3, date: 1, cafe: 2, night: 0, rain: 3 },
+      desc: '비에 젖은 흙내음 같은 베티버에 자몽을 얹은 쌉싸래한 향. 비 오는 날과 출근길에.' },
+    { id: 'white-musk-iris', name: '화이트 머스크 & 아이리스', short: '화이트 머스크 & 아이리스', en: 'White Musk & Iris',
+      family: 'musk', intensity: 'EDT', conc: 14, longevity: 4, sillage: 2,
+      seasons: { spring: 82, summer: 76, autumn: 76, winter: 70 },
+      top: ['pear', 'bergamot', 'pink-pepper'], mid: ['iris', 'mimosa', 'violet-leaf'], base: ['white-musk', 'ambrette', 'cedarwood'],
+      tpo: { office: 3, date: 2, cafe: 3, night: 3, rain: 2 },
+      desc: '막 세탁한 흰 셔츠처럼 포근하고 깨끗한 머스크. 어디에나 어울리는 만능 레이어예요.' },
+    { id: 'black-tea-ambrette', name: '블랙 티 & 앰브레트', short: '블랙 티 & 앰브레트', en: 'Black Tea & Ambrette',
+      family: 'musk', intensity: 'EDT', conc: 12, longevity: 3, sillage: 1,
+      seasons: { spring: 75, summer: 72, autumn: 80, winter: 70 },
+      top: ['black-tea', 'bergamot', 'pear'], mid: ['cotton', 'mimosa', 'neroli'], base: ['ambrette', 'white-musk', 'cedarwood'],
+      tpo: { office: 2, date: 1, cafe: 3, night: 3, rain: 3 },
+      desc: '홍차의 여운과 갓 다린 면 냄새. 조용히 나를 감싸는 스킨 향이에요.' },
+    { id: 'mimosa-suede', name: '미모사 & 스웨이드 파우더', short: '미모사 & 스웨이드 파우더', en: 'Mimosa & Suede Powder',
+      family: 'musk', intensity: 'EDP', conc: 16, longevity: 4, sillage: 2,
+      seasons: { spring: 86, summer: 66, autumn: 80, winter: 70 },
+      top: ['mimosa', 'pear', 'pink-pepper'], mid: ['iris', 'violet-leaf', 'ylang'], base: ['suede', 'ambrette', 'sandalwood'],
+      tpo: { office: 2, date: 3, cafe: 2, night: 3, rain: 2 },
+      desc: '노란 미모사의 보송한 파우더함. 잠들기 전 베개 옆에 두고 싶은 향.' },
+    { id: 'vanilla-amber-tonka', name: '바닐라 앰버 & 톤카', short: '바닐라 앰버 & 톤카', en: 'Vanilla Amber & Tonka',
+      family: 'amber', intensity: 'EDP', conc: 21, longevity: 5, sillage: 4,
+      seasons: { spring: 50, summer: 45, autumn: 86, winter: 100 },
+      top: ['vanilla', 'mandarin', 'pink-pepper'], mid: ['tonka-bean', 'orange-blossom'], base: ['amber', 'benzoin', 'sandalwood'],
+      tpo: { office: 1, date: 3, cafe: 1, night: 3, rain: 2 },
+      desc: '따뜻한 바닐라와 앰버의 달콤한 포옹. 겨울 저녁, 한 겹을 더하면 완벽해져요.' },
+    { id: 'amber-labdanum', name: '앰버 & 라브다눔', short: '앰버 & 라브다눔', en: 'Amber & Labdanum',
+      family: 'amber', intensity: 'EDP', conc: 22, longevity: 5, sillage: 4,
+      seasons: { spring: 55, summer: 40, autumn: 90, winter: 100 },
+      top: ['labdanum', 'bergamot', 'pink-pepper'], mid: ['incense', 'rose-de-mai', 'cardamom'], base: ['amber', 'benzoin', 'patchouli'],
+      tpo: { office: 1, date: 3, cafe: 1, night: 3, rain: 3 },
+      desc: '고대 사원의 향 연기처럼 깊고 신비로운 앰버. 한 방울이면 충분해요.' },
+    { id: 'praline-cacao', name: '프랄린 & 카카오', short: '프랄린 & 카카오', en: 'Praline & Cacao',
+      family: 'amber', intensity: 'EDP', conc: 20, longevity: 5, sillage: 4,
+      seasons: { spring: 46, summer: 35, autumn: 85, winter: 100 },
+      top: ['praline', 'mandarin', 'pink-pepper'], mid: ['cacao', 'jasmine', 'orange-blossom'], base: ['vanilla', 'tonka-bean', 'sandalwood'],
+      tpo: { office: 0, date: 3, cafe: 2, night: 2, rain: 1 },
+      desc: '구운 견과와 진한 카카오의 너티한 구르망. 추운 날의 작은 사치예요.' }
+  ];
+  var PERFUME_MAP = {};
+  var PERFUME_IDS = [];
+  PERFUMES.forEach(function(p){ PERFUME_MAP[p.id] = p; PERFUME_IDS.push(p.id); });
+
+  /* 실패 없는 인기 조합 프리셋 6종 */
+  var PRESETS = [
+    { id: 'winter-evening', name: '겨울 저녁 시그니처', sub: '우디 × 앰버', a: 'sandalwood-cardamom', b: 'vanilla-amber-tonka' },
+    { id: 'rain-study', name: '비 오는 날의 서재', sub: '우디 × 머스크', a: 'white-fig-cedar', b: 'black-tea-ambrette' },
+    { id: 'spring-picnic', name: '봄날의 피크닉', sub: '플로럴 × 시트러스', a: 'peony-suede', b: 'bergamot-neroli' },
+    { id: 'summer-night', name: '여름 밤의 산책', sub: '머스크 × 우디', a: 'white-musk-iris', b: 'grapefruit-vetiver' },
+    { id: 'autumn-date', name: '가을 데이트', sub: '프루티 × 플로럴', a: 'blackberry-bay', b: 'peony-suede' },
+    { id: 'office-morning', name: '출근 아침 공기', sub: '우디 × 시트러스', a: 'white-fig-cedar', b: 'green-tea-bergamot' }
+  ];
+
+  var FAMILY_SEASONS = {
+    citrus: { spring: 82, summer: 86, autumn: 60, winter: 30 },
+    floral: { spring: 86, summer: 78, autumn: 68, winter: 45 },
+    fruity: { spring: 78, summer: 78, autumn: 76, winter: 45 },
+    woody: { spring: 72, summer: 60, autumn: 84, winter: 82 },
+    musk: { spring: 78, summer: 74, autumn: 78, winter: 70 },
+    amber: { spring: 52, summer: 44, autumn: 86, winter: 96 }
+  };
+  var FAMILY_TPO = {
+    citrus: { office: 3, date: 1, cafe: 3, night: 0, rain: 2 },
+    floral: { office: 2, date: 3, cafe: 3, night: 1, rain: 2 },
+    fruity: { office: 1, date: 2, cafe: 3, night: 1, rain: 1 },
+    woody: { office: 2, date: 2, cafe: 2, night: 2, rain: 2 },
+    musk: { office: 3, date: 2, cafe: 3, night: 3, rain: 2 },
+    amber: { office: 1, date: 3, cafe: 1, night: 3, rain: 2 }
+  };
+  var SIG_NOTES = { citrus: 'bergamot', floral: 'rose-de-mai', fruity: 'pear', woody: 'cedarwood', musk: 'white-musk', amber: 'amber' };
+
+  /* 계열 궁합 (0~28) — 대각선 인덱스는 FAMILIES 순서(citrus, floral, fruity, woody, musk, amber) */
+  var HARMONY = [
+    [22, 28, 26, 26, 26, 20],
+    [28, 22, 26, 26, 28, 24],
+    [26, 26, 20, 22, 22, 22],
+    [26, 26, 22, 22, 26, 28],
+    [26, 28, 22, 26, 22, 25],
+    [20, 24, 22, 28, 25, 16]
+  ];
+  var MOOD_MAP = {
+    'amber+amber': '진한 달콤함의 향연',
+    'amber+citrus': '반짝이는 저녁 오렌지',
+    'amber+floral': '벨벳 같은 저녁',
+    'amber+fruity': '달콤한 디저트 한 접시',
+    'amber+musk': '달큰한 잠자리',
+    'amber+woody': '따뜻한 저녁 벽난로',
+    'citrus+citrus': '상큼한 아침 이슬',
+    'citrus+floral': '화사한 봄날의 정원',
+    'citrus+fruity': '톡 터지는 여름 과일',
+    'citrus+musk': '갓 세탁한 흰 셔츠',
+    'citrus+woody': '비 온 뒤 젖은 숲',
+    'floral+floral': '풍성한 꽃다발',
+    'floral+fruity': '달콤한 꽃과 열매',
+    'floral+musk': '고운 살결 같은 잔향',
+    'floral+woody': '우아한 저녁 정원',
+    'fruity+fruity': '잘 익은 과일 바구니',
+    'fruity+musk': '폭신한 과일 우유',
+    'fruity+woody': '가을 과수원 산책',
+    'musk+musk': '막 잠에서 깬 듯한 포근함',
+    'musk+woody': '깨끗하고 포근한 나무 결',
+    'woody+woody': '깊은 서재의 나무 결'
+  };
+
+  var CUSTOM_COLORS = ['#C9A26E', '#9BAE7E', '#E0A8A8', '#B98C6A', '#C9C3D8', '#D9C2A0', '#8FB0A0', '#D7A6B4'];
+  var FRESH_GROUPS = { citrus: 1, green: 1, tea: 1 };
+  var DEEP_GROUPS = { woody: 1, resin: 1, sweet: 1 };
+
+  var CUSTOM_MAP = {};
+  var CUSTOM_IDS = [];
+  var scoreCache = {};
+  var tpoBestCache = {};
+
+  function clamp(n, a, b){ return Math.max(a, Math.min(b, n)); }
+  function round1(n){ return Math.round(n * 10) / 10; }
+  function family(id){ return FAMILY_MAP[id] || FAMILIES[0]; }
+  function tpo(id){ return TPO_MAP[id] || null; }
+  function note(id){ return NOTES[id] || { name: String(id), color: '#C9BBA6', group: 'custom' }; }
+  function noteName(id){ return note(id).name; }
+  function cloneSeasons(s){ return { spring: s.spring, summer: s.summer, autumn: s.autumn, winter: s.winter }; }
+  function cloneTpo(t){ return { office: t.office, date: t.date, cafe: t.cafe, night: t.night, rain: t.rain }; }
+
+  function perfumeById(id){ return PERFUME_MAP[id] || CUSTOM_MAP[id] || null; }
+  function allPerfumes(){
+    var out = PERFUMES.slice();
+    CUSTOM_IDS.forEach(function(id){ if (CUSTOM_MAP[id]) out.push(CUSTOM_MAP[id]); });
+    return out;
+  }
+  function preset(id){
+    var hit = null;
+    PRESETS.forEach(function(p){ if (p.id === id) hit = p; });
+    return hit;
+  }
+
+  function tierOf(p, nid){
+    if (p.base.indexOf(nid) >= 0) return 'base';
+    if (p.mid.indexOf(nid) >= 0) return 'mid';
+    if (p.top.indexOf(nid) >= 0) return 'top';
+    return '';
+  }
+  function noteWeight(p, nid){
+    var t = tierOf(p, nid);
+    return t === 'base' ? 3 : (t === 'mid' ? 2 : (t === 'top' ? 1 : 0));
+  }
+  function allNoteIds(p){
+    var out = [];
+    ['top', 'mid', 'base'].forEach(function(t){
+      (p[t] || []).forEach(function(n){ if (out.indexOf(n) < 0) out.push(n); });
+    });
+    return out;
+  }
+  function sharedNotes(aId, bId){
+    var A = perfumeById(aId), B = perfumeById(bId);
+    if (!A || !B || aId === bId) return [];
+    var out = [];
+    allNoteIds(A).forEach(function(n){
+      var w = noteWeight(A, n) + noteWeight(B, n);
+      if (noteWeight(A, n) > 0 && noteWeight(B, n) > 0) out.push({ id: n, w: w });
+    });
+    out.sort(function(x, y){ return y.w - x.w || (allNoteIds(A).indexOf(x.id) - allNoteIds(A).indexOf(y.id)); });
+    return out.map(function(x){ return x.id; });
+  }
+  function mergedTier(aId, bId, tier){
+    var A = perfumeById(aId), B = perfumeById(bId);
+    var out = [];
+    if (!A || !B) return out;
+    (A[tier] || []).concat(B[tier] || []).forEach(function(n){ if (out.indexOf(n) < 0) out.push(n); });
+    return out;
+  }
+  function countGroup(p, groups, tiers){
+    var n = 0;
+    tiers.forEach(function(t){
+      (p[t] || []).forEach(function(id){ var g = note(id).group; if (groups[g]) n++; });
+    });
+    return n;
+  }
+  function heat(p){ return countGroup(p, { spice: 1 }, ['top', 'mid']); }
+  function sweet(p){ return countGroup(p, { sweet: 1, resin: 1 }, ['mid', 'base']); }
+  function freshOf(p){ return countGroup(p, FRESH_GROUPS, ['top', 'mid']); }
+  function deepOf(p){ return countGroup(p, DEEP_GROUPS, ['mid', 'base']); }
+  function familyKey(a, b){ return [a, b].sort().join('+'); }
+
+  function computeSeasons(A, B){
+    var out = {};
+    SEASON_KEYS.forEach(function(k){
+      var avg = (A.seasons[k] + B.seasons[k]) / 2;
+      var bonus = (A.seasons[k] >= 70 && B.seasons[k] >= 70) ? 6 : ((Math.abs(A.seasons[k] - B.seasons[k]) >= 45) ? -6 : 0);
+      out[k] = clamp(Math.round(avg + bonus), 0, 100);
+    });
+    return out;
+  }
+  function topSeasons(seasons, n){
+    var list = SEASON_KEYS.map(function(k){ return { id: k, name: SEASON_NAMES[k], val: seasons[k] }; });
+    list.sort(function(a, b){ return (b.val - a.val) || (SEASON_KEYS.indexOf(a.id) - SEASON_KEYS.indexOf(b.id)); });
+    return list.slice(0, n || 2);
+  }
+  function computeTpo(A, B){
+    var out = {};
+    TPOS.forEach(function(t){
+      var avg = (A.tpo[t.id] + B.tpo[t.id]) / 2;
+      if (A.tpo[t.id] >= 3 && B.tpo[t.id] >= 3) avg += 0.5;
+      out[t.id] = round1(avg);
+    });
+    return out;
+  }
+  function topTpos(tpoVals, n){
+    var list = TPOS.map(function(t, i){ return { id: t.id, name: t.name, short: t.short, val: tpoVals[t.id], i: i }; });
+    list.sort(function(a, b){ return (b.val - a.val) || (a.i - b.i); });
+    var keep = list.filter(function(x){ return x.val >= 1.5; });
+    if (!keep.length) keep = list.slice(0, 1);
+    return keep.slice(0, n || 3).map(function(x){ return { id: x.id, name: x.name, short: x.short, val: x.val }; });
+  }
+  function spotsFor(A, B){
+    var fams = [A.family, B.family];
+    function has(f){ return fams.indexOf(f) >= 0; }
+    var maxSil = Math.max(A.sillage, B.sillage);
+    var fresh = has('citrus') || freshOf(A) >= 2 || freshOf(B) >= 2;
+    var deep = has('amber') || has('woody');
+    var musk = has('musk'), floral = has('floral');
+    var spots = [
+      { id: 'wrist', name: '손목 안쪽', why: musk ? '체온으로 은은하게 퍼지는 머스크를 맥박 위에' : (floral ? '꽃잎 결을 가까이에서 음미하는 자리' : '첫인상을 가까이에서 확인하는 자리'), w: 3 + ((musk || floral) ? 2 : 0) + (maxSil <= 3 ? 1 : 0) },
+      { id: 'neck', name: '목 옆', why: fresh ? '상큼한 탑 노트가 가장 먼저 닿는 곳' : (floral ? '고개를 돌릴 때 향이 스치는 자리' : '대화할 때 은은하게 전해지는 자리'), w: 3 + (fresh ? 2 : 0) + (floral ? 1 : 0) },
+      { id: 'ankle', name: '발목 안쪽', why: (maxSil >= 4 || has('amber')) ? '아래에서 위로 잔향이 천천히 올라와요' : (fresh ? '가벼운 향을 넓게 펴는 자리' : '걸음을 옮길 때마다 잔향이 따라와요'), w: 1 + ((maxSil >= 4 || has('amber')) ? 3 : 0) + (fresh ? 1 : 0) },
+      { id: 'outer', name: '아우터 안감', why: deep ? '깊은 잔향이 옷 안쪽에 고요히 머물러요' : (maxSil >= 4 ? '향이 번지는 범위를 줄여 주는 자리' : '외투 안쪽에 은은한 밑향을 깔아 두는 자리'), w: 1 + (deep ? 3 : 0) + (maxSil >= 4 ? 2 : 0) }
+    ];
+    var order = { wrist: 0, neck: 1, outer: 2, ankle: 3 };
+    spots.sort(function(x, y){ return (y.w - x.w) || (order[x.id] - order[y.id]); });
+    return spots.map(function(s, i){ return { id: s.id, name: s.name, why: s.why, rank: i + 1 }; });
+  }
+
+  function scorePairRaw(aId, bId){
+    var A = perfumeById(aId), B = perfumeById(bId);
+    if (!A || !B) return null;
+    var res = { a: aId, b: bId };
+    if (aId === bId){
+      var sameWarn = [{ kind: 'same', title: '같은 향 두 겹', text: '같은 향을 두 번 겹치면 뉘앙스가 진해질 뿐 조합의 재미는 줄어요. 다른 향을 골라 보세요.' }];
+      res.score = 40; res.tone = 'caution'; res.gradeLabel = '같은 향 두 겹';
+      res.shared = []; res.sharedCount = 0;
+      res.mood = '한 향을 두 겹으로 진하게';
+      res.warnings = sameWarn;
+      res.spots = spotsFor(A, B);
+      res.seasons = computeSeasons(A, B);
+      res.seasonTop = topSeasons(res.seasons, 2);
+      res.bestSeason = res.seasonTop[0].id;
+      res.tpo = computeTpo(A, B);
+      res.tpoTop = topTpos(res.tpo, 3);
+      res.heat = heat(A) + heat(B); res.sweet = sweet(A) + sweet(B);
+      res.parts = { overlap: 0, harmony: 0, order: 0, contrast: 0, sillage: 0, penalty: 18 };
+      return res;
+    }
+    var shared = sharedNotes(aId, bId);
+    var sharedW = 0;
+    shared.forEach(function(n){ sharedW += noteWeight(A, n) + noteWeight(B, n); });
+    var overlapPts = Math.min(30, sharedW * 2);
+    var harmPts = HARMONY[FAM_IDX[A.family]][FAM_IDX[B.family]];
+    var orderPts = A.conc >= B.conc ? 10 : (A.intensity === B.intensity ? 8 : 3);
+    var freshA = freshOf(A), freshB = freshOf(B), deepA = deepOf(A), deepB = deepOf(B);
+    var contrastPts;
+    if ((freshA >= 2 && deepB >= 2) || (freshB >= 2 && deepA >= 2)) contrastPts = 8;
+    else if (freshA >= 2 && freshB >= 2) contrastPts = 4;
+    else if (deepA >= 2 && deepB >= 2) contrastPts = 4;
+    else contrastPts = 5;
+    var sillagePts = (A.sillage >= 4 && B.sillage >= 4) ? 2 : ((A.sillage <= 2 && B.sillage <= 2) ? 4 : 6);
+    var structurePts = orderPts + contrastPts + sillagePts;
+
+    var heatTotal = heat(A) + heat(B);
+    var sweetTotal = sweet(A) + sweet(B);
+
+    var warns = [];
+    if (A.family === 'amber' && B.family === 'amber') warns.push({ kind: 'amber', title: '구르망·앰버 겹침', text: '달콤한 잔향이 두 겹이 되어 무겁게 느껴질 수 있어요. 레이어는 베이스의 절반만 분사하세요.' });
+    if (heatTotal >= 3 && sweetTotal >= 4) warns.push({ kind: 'spice', title: '스파이시 + 구르망 과다', text: '향신료에 단맛이 겹쳐 무겁게 느껴질 수 있어요. 분사량을 각 1회로 줄이고 아우터 안감 위주로 뿌려 보세요.' });
+    if (A.sillage >= 4 && B.sillage >= 4) warns.push({ kind: 'sillage', title: '확산력 강한 두 향', text: '둘 다 확산력이 높아 주변을 어지럽힐 수 있어요. 한쪽은 발목이나 아우터 안감에만 얇게 얹으세요.' });
+    if (INT_RANK[A.intensity] < INT_RANK[B.intensity]) warns.push({ kind: 'order', title: '가벼운 향이 아래에 있어요', text: '무거운 향을 1번 베이스로, 가벼운 향을 2번 레이어로 바꾸면 향이 더 안정되고 오래가요.' });
+    if (A.longevity <= 2 && B.longevity <= 2) warns.push({ kind: 'longevity', title: '잔향이 짧은 조합', text: '둘 다 잔향이 짧아요. 외출 가방에 미니어처를 챙겨 수시로 덧뿌려 주세요.' });
+
+    var penalty = 0;
+    if (warns.some(function(w){ return w.kind === 'amber'; })) penalty += 5;
+    if (warns.some(function(w){ return w.kind === 'spice'; })) penalty += 5;
+    if (warns.some(function(w){ return w.kind === 'sillage'; })) penalty += 3;
+    if (warns.some(function(w){ return w.kind === 'longevity'; })) penalty += 2;
+
+    var total = clamp(18 + overlapPts + harmPts + structurePts - penalty, 0, 100);
+    res.score = total;
+    res.tone = total >= 88 ? 'great' : (total >= 74 ? 'good' : (total >= 60 ? 'fair' : 'caution'));
+    res.gradeLabel = total >= 88 ? '찰떡 조합' : (total >= 74 ? '좋은 조합' : (total >= 60 ? '무난한 조합' : '주의가 필요해요'));
+    res.shared = shared;
+    res.sharedCount = shared.length;
+    res.parts = { overlap: overlapPts, harmony: harmPts, order: orderPts, contrast: contrastPts, sillage: sillagePts, penalty: penalty };
+    res.heat = heatTotal; res.sweet = sweetTotal;
+    res.mood = MOOD_MAP[familyKey(A.family, B.family)] || '조화로운 향';
+    res.seasons = computeSeasons(A, B);
+    res.seasonTop = topSeasons(res.seasons, 2);
+    res.bestSeason = res.seasonTop[0].id;
+    res.tpo = computeTpo(A, B);
+    res.tpoTop = topTpos(res.tpo, 3);
+    res.warnings = warns;
+    res.spots = spotsFor(A, B);
+    return res;
+  }
+  function scorePair(aId, bId){
+    var k = aId + '|' + bId;
+    if (!scoreCache[k]) scoreCache[k] = scorePairRaw(aId, bId);
+    return scoreCache[k];
+  }
+
+  function filterPerfumes(fam, tpoId){
+    var list = PERFUMES.filter(function(p){ return fam === 'all' || p.family === fam; });
+    if (tpoId && tpoId !== 'all'){
+      list = list.filter(function(p){ return p.tpo[tpoId] >= 2; });
+      list = list.slice().sort(function(a, b){ return (b.tpo[tpoId] - a.tpo[tpoId]) || (PERFUME_IDS.indexOf(a.id) - PERFUME_IDS.indexOf(b.id)); });
+    }
+    return list.map(function(p){ return p.id; });
+  }
+
+  function bestPairForTpo(tpoId){
+    if (tpoBestCache[tpoId] !== undefined) return tpoBestCache[tpoId];
+    var best = null;
+    for (var i = 0; i < PERFUMES.length; i++){
+      for (var j = 0; j < PERFUMES.length; j++){
+        if (i === j) continue;
+        var A = PERFUMES[i], B = PERFUMES[j];
+        var minT = Math.min(A.tpo[tpoId], B.tpo[tpoId]);
+        if (minT < 2) continue;
+        var sc = scorePair(A.id, B.id);
+        var raw = sc.score - sc.warnings.length * 2 + minT * 4;
+        if (!best || raw > best.raw || (raw === best.raw && sc.score > best.score)){
+          best = { raw: raw, a: A.id, b: B.id, score: sc.score, gradeLabel: sc.gradeLabel, mood: sc.mood, warnings: sc.warnings.length };
+        }
+      }
+    }
+    tpoBestCache[tpoId] = best;
+    return best;
+  }
+
+  /* ── 직접 등록 향수 ─────────────────────────────────────── */
+  function parseNoteNames(v){
+    if (Object.prototype.toString.call(v) === '[object Array]') v = v.join(',');
+    return String(v == null ? '' : v).split(/[,，·\/\n]+/).map(function(s){ return s.replace(/^\s+|\s+$/g, ''); })
+      .filter(function(s){ return s.length > 0; }).slice(0, 6);
+  }
+  function customNoteId(name){
+    if (NOTE_BY_NAME[name]) return NOTE_BY_NAME[name];
+    return 'x-' + name.replace(/\s+/g, '');
+  }
+  function makeCustom(input){
+    input = input || {};
+    var name = String(input.name == null ? '' : input.name).replace(/^\s+|\s+$/g, '').slice(0, 40) || '이름 없는 향수';
+    var fam = FAMILY_MAP[input.family] ? input.family : 'musk';
+    var intensity = CONC[input.intensity] ? input.intensity : 'EDT';
+    var ml = clamp(parseInt(input.ml, 10) || 50, 1, 1000);
+    var opened = /^\d{4}-\d{2}-\d{2}$/.test(String(input.opened || '')) ? input.opened : '';
+    var id = String(input.id || ('c' + (input.seq || '') + Math.floor((input.seed || 0))));
+    if (!id || id === 'c') id = 'c' + (input.seq || 1);
+    var noteDefs = {};
+    function build(list, fallbackGroup){
+      var out = [];
+      parseNoteNames(list).forEach(function(nm){
+        var nid = customNoteId(nm);
+        if (!NOTES[nid]){
+          var h = 0;
+          for (var i = 0; i < nm.length; i++) h = (Math.imul(h, 31) + nm.charCodeAt(i)) >>> 0;
+          var def = { name: nm, color: CUSTOM_COLORS[h % CUSTOM_COLORS.length], group: fallbackGroup, custom: true };
+          NOTES[nid] = def;
+          noteDefs[nid] = def;
+        } else if (!noteDefs[nid]) {
+          noteDefs[nid] = NOTES[nid];
+        }
+        if (out.indexOf(nid) < 0) out.push(nid);
+      });
+      return out;
+    }
+    var top = build(input.top, 'citrus');
+    var mid = build(input.mid, 'floral');
+    var base = build(input.base, 'woody');
+    if (!top.length && !mid.length && !base.length) top = [SIG_NOTES[fam]];
+    var p = {
+      id: id, name: name, short: name, en: 'MY SCENT',
+      family: fam, intensity: intensity, conc: CONC[intensity],
+      longevity: 3, sillage: 3,
+      seasons: cloneSeasons(FAMILY_SEASONS[fam]),
+      top: top, mid: mid, base: base,
+      tpo: cloneTpo(FAMILY_TPO[fam]),
+      desc: '직접 등록한 나만의 향수예요.',
+      custom: true, ml: ml, opened: opened,
+      created: Number(input.created) || 0, noteDefs: noteDefs
+    };
+    return p;
+  }
+  function adoptCustom(obj){
+    if (!obj || typeof obj !== 'object' || typeof obj.id !== 'string' || typeof obj.name !== 'string') return null;
+    if (obj.noteDefs && typeof obj.noteDefs === 'object'){
+      Object.keys(obj.noteDefs).forEach(function(k){
+        if (!NOTES[k] && obj.noteDefs[k] && typeof obj.noteDefs[k] === 'object') NOTES[k] = obj.noteDefs[k];
+      });
+    }
+    var fam = FAMILY_MAP[obj.family] ? obj.family : 'musk';
+    var intensity = CONC[obj.intensity] ? obj.intensity : 'EDT';
+    function arr(v){ return Object.prototype.toString.call(v) === '[object Array]' ? v.filter(function(x){ return typeof x === 'string'; }) : []; }
+    var nm = String(obj.name).replace(/^\s+|\s+$/g, '').slice(0, 40) || '이름 없는 향수';
+    var p = {
+      id: obj.id.slice(0, 60), name: nm, short: nm, en: 'MY SCENT',
+      family: fam, intensity: intensity, conc: CONC[intensity],
+      longevity: 3, sillage: 3,
+      seasons: cloneSeasons(FAMILY_SEASONS[fam]),
+      top: arr(obj.top), mid: arr(obj.mid), base: arr(obj.base),
+      tpo: cloneTpo(FAMILY_TPO[fam]),
+      desc: '직접 등록한 나만의 향수예요.',
+      custom: true, ml: clamp(parseInt(obj.ml, 10) || 50, 1, 1000),
+      opened: /^\d{4}-\d{2}-\d{2}$/.test(String(obj.opened || '')) ? obj.opened : '',
+      created: Number(obj.created) || 0,
+      noteDefs: obj.noteDefs || {}
+    };
+    if (!p.top.length && !p.mid.length && !p.base.length) p.top = [SIG_NOTES[fam]];
+    return registerCustom(p);
+  }
+  function registerCustom(p){
+    if (!p || !p.id) return null;
+    if (!CUSTOM_MAP[p.id]) CUSTOM_IDS.push(p.id);
+    CUSTOM_MAP[p.id] = p;
+    if (p.noteDefs){
+      Object.keys(p.noteDefs).forEach(function(k){ if (!NOTES[k]) NOTES[k] = p.noteDefs[k]; });
+    }
+    scoreCache = {}; tpoBestCache = {};
+    return p;
+  }
+  function unregisterCustom(id){
+    if (CUSTOM_MAP[id]) delete CUSTOM_MAP[id];
+    CUSTOM_IDS = CUSTOM_IDS.filter(function(x){ return x !== id; });
+    scoreCache = {}; tpoBestCache = {};
+  }
+  function resetCustoms(){ CUSTOM_MAP = {}; CUSTOM_IDS = []; scoreCache = {}; tpoBestCache = {}; }
+  function customIds(){ return CUSTOM_IDS.slice(); }
+
+  /* ── 개봉일 계산 ────────────────────────────────────────── */
+  function monthsSince(dateStr, nowMs){
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || ''))) return null;
+    var parts = dateStr.split('-');
+    var t = Date.UTC(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+    if (isNaN(t)) return null;
+    var now = nowMs == null ? Date.now() : nowMs;
+    var days = Math.floor((now - t) / 86400000);
+    if (days < 0) return { days: days, months: 0, stage: 'future' };
+    var months = Math.floor(days / 30.44);
+    var stage = days < 14 ? 'rest' : (months < 24 ? 'peak' : 'old');
+    return { days: days, months: months, stage: stage };
+  }
+  function openedLabel(opened, nowMs){
+    var info = monthsSince(opened, nowMs);
+    if (!info) return null;
+    if (info.stage === 'future') return { tone: 'plain', text: '개봉 예정일이 아직 오지 않았어요' };
+    if (info.stage === 'rest') return { tone: 'rest', text: '개봉 ' + info.days + '일 차 · 2~4주 숙성 중' };
+    if (info.stage === 'peak') return { tone: 'peak', text: '개봉 ' + info.months + '개월 차 · 향이 절정이에요' };
+    return { tone: 'old', text: '개봉 ' + info.months + '개월 차 · 잔향이 옅어질 수 있어요' };
+  }
+  function fmtDate(ts){
+    var d = new Date(ts);
+    var m = d.getMonth() + 1, dd = d.getDate();
+    return (m < 10 ? '0' : '') + m + '.' + (dd < 10 ? '0' : '') + dd;
+  }
+
+  return {
+    CONC: CONC, INT_RANK: INT_RANK, SEASON_KEYS: SEASON_KEYS, SEASON_NAMES: SEASON_NAMES,
+    FAMILIES: FAMILIES, FAMILY_MAP: FAMILY_MAP, TPOS: TPOS, TPO_MAP: TPO_MAP, TIER_META: TIER_META,
+    SHAPES: SHAPES, LABEL_W: LABEL_W, LIQUID: LIQUID, NOTES: NOTES,
+    PERFUMES: PERFUMES, PERFUME_IDS: PERFUME_IDS, PRESETS: PRESETS,
+    FAMILY_SEASONS: FAMILY_SEASONS, FAMILY_TPO: FAMILY_TPO, HARMONY: HARMONY, SIG_NOTES: SIG_NOTES,
+    family: family, tpo: tpo, note: note, noteName: noteName,
+    perfumeById: perfumeById, allPerfumes: allPerfumes, preset: preset,
+    tierOf: tierOf, noteWeight: noteWeight, allNoteIds: allNoteIds, sharedNotes: sharedNotes, mergedTier: mergedTier,
+    heat: heat, sweet: sweet, freshOf: freshOf, deepOf: deepOf,
+    computeSeasons: computeSeasons, topSeasons: topSeasons, computeTpo: computeTpo, topTpos: topTpos,
+    scorePair: scorePair, filterPerfumes: filterPerfumes, bestPairForTpo: bestPairForTpo,
+    makeCustom: makeCustom, adoptCustom: adoptCustom, registerCustom: registerCustom, unregisterCustom: unregisterCustom,
+    resetCustoms: resetCustoms, customIds: customIds,
+    monthsSince: monthsSince, openedLabel: openedLabel, fmtDate: fmtDate
+  };
+})();
+/* @logic-end */
+
+/* =====================================================================
+   DOM — 상태 · 렌더 · 이벤트 · 캔버스 보드
+   ===================================================================== */
+var $ = function(sel){ return document.querySelector(sel); };
+var $$ = function(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+function closest(el, sel){
+  while (el && el !== document){
+    if (el.nodeType === 1 && el.matches && el.matches(sel)) return el;
+    el = el.parentNode;
+  }
+  return null;
+}
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+  });
+}
+function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+function lsDel(k){ try { localStorage.removeItem(k); } catch(e){} }
+function lsKeys(prefix){
+  var out = [];
+  try {
+    for (var i = 0; i < localStorage.length; i++){
+      var k = localStorage.key(i);
+      if (k && k.indexOf(prefix) === 0) out.push(k);
+    }
+  } catch(e){}
+  return out;
+}
+function isDesktop(){
+  try { return window.matchMedia('(min-width: 1024px)').matches; } catch(e){ return false; }
+}
+function prefersReduced(){
+  try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){ return false; }
+}
+function josa(word, withB, withoutB){
+  var w = String(word || '');
+  if (!w) return withoutB;
+  var ch = w.charCodeAt(w.length - 1);
+  if (ch < 0xAC00 || ch > 0xD7A3) return withoutB;
+  return ((ch - 0xAC00) % 28) ? withB : withoutB;
+}
+
+var IC = {
+  leaf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5c-8.4 0-13.4 4.6-13.6 12.2 0 1 .1 1.8.3 2.8"/><path d="M6.7 18.6C10 13 14 9.7 19 8.2"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>',
+  alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3L12 4z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.2 12.3l2.5 2.5 5-5.4"/></svg>',
+  chevron: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+  swap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15"/><path d="M15 4l4 4-4 4"/><path d="M20 16H5"/><path d="M9 12l-4 4 4 4"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M19 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/></svg>',
+  shelf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v16H5z"/><path d="M5 10h14"/><path d="M9 5v5"/><path d="M13 5v5"/></svg>',
+  pyramid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8 15H4L12 4z"/><path d="M8.6 11.4h6.8"/><path d="M6.7 15.4h10.6"/></svg>',
+  'tpo-office': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7"/><path d="M3 12.5h18"/></svg>',
+  'tpo-date': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S4.5 16 2.7 11.4A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 9.3 4.8C19.5 16 12 20.5 12 20.5z"/></svg>',
+  'tpo-cafe': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9h11v4.8a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M15.5 10.2h1.8a2.4 2.4 0 0 1 0 4.8h-1.8"/><path d="M7.5 3.5v2.4M11 3.5v2.4M14.5 3.5v2.4"/></svg>',
+  'tpo-night': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.4A8.2 8.2 0 1 1 9.6 3.8a6.6 6.6 0 0 0 10.6 10.6z"/></svg>',
+  'tpo-rain': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15.5a3.8 3.8 0 0 1-.5-7.6 5.4 5.4 0 0 1 10.4 1.1A3.4 3.4 0 0 1 16.8 15.5H7z"/><path d="M8.5 18.5l-.9 2M12.5 18.5l-.9 2M16.5 18.5l-.9 2"/></svg>'
+};
+function icon(name){ return IC[name] || ''; }
+
+var state = {
+  a: SCT.PRESETS[0].a,
+  b: SCT.PRESETS[0].b,
+  family: 'all',
+  tpo: 'all',
+  tab: 'library',
+  theme: 'light',
+  expanded: {},
+  pickerMode: null,
+  shelf: {},
+  custom: [],
+  favs: []
+};
+
+var toastTimer = null;
+function toast(msg){
+  var el = $('#toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  if (toastTimer) window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(function(){ el.classList.remove('show'); }, 2200);
+}
+
+/* ── 로드 (읽기 전용 · 쓰기 0건) ─────────────────────────── */
+function loadState(){
+  state.theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  var a = lsGet('sct.sel.a'), b = lsGet('sct.sel.b');
+  if (a && SCT.perfumeById(a)) state.a = a;
+  if (b && SCT.perfumeById(b)) state.b = b;
+  lsKeys('sct.custom.').sort().forEach(function(k){
+    try {
+      var o = JSON.parse(lsGet(k));
+      var p = SCT.adoptCustom(o);
+      if (p && p.id === k.slice('sct.custom.'.length)) state.custom.push(p.id);
+    } catch(e){}
+  });
+  lsKeys('sct.shelf.').forEach(function(k){ state.shelf[k.slice('sct.shelf.'.length)] = true; });
+  lsKeys('sct.fav.').forEach(function(k){
+    try {
+      var f = JSON.parse(lsGet(k));
+      if (f && f.a && f.b && SCT.perfumeById(f.a) && SCT.perfumeById(f.b)){
+        state.favs.push({ id: k.slice('sct.fav.'.length), a: f.a, b: f.b, ts: Number(f.ts) || 0 });
+      }
+    } catch(e){}
+  });
+  state.favs.sort(function(x, y){ return (y.ts || 0) - (x.ts || 0); });
+  if (!SCT.perfumeById(state.a)) state.a = SCT.PRESETS[0].a;
+  if (!SCT.perfumeById(state.b)) state.b = SCT.PRESETS[0].b;
+}
+function applyThemeDOM(){
+  var dark = state.theme === 'dark';
+  var btn = $('#btnTheme');
+  btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  btn.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', dark ? '#171115' : '#FBF2F5');
+}
+function ensureBottleDefs(){
+  var defs = '';
+  SCT.FAMILIES.forEach(function(f){
+    defs += '<linearGradient id="blq-' + f.id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + SCT.LIQUID[f.id][0] + '"/><stop offset="1" stop-color="' + SCT.LIQUID[f.id][1] + '"/></linearGradient>';
+    defs += '<clipPath id="bclip-' + f.id + '"><path d="' + SCT.SHAPES[f.id] + '"/></clipPath>';
+  });
+  defs += '<linearGradient id="bcap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAC9AB"/><stop offset=".55" stop-color="#C89B7B"/><stop offset="1" stop-color="#A27452"/></linearGradient>';
+  $('#bottleDefs').innerHTML = '<defs>' + defs + '</defs>';
+}
+function bottleSVG(p, cls){
+  var fam = p.family;
+  var lvl = p.intensity === 'EDC' ? 64 : (p.intensity === 'EDT' ? 58 : 52);
+  var lw = SCT.LABEL_W[fam] || 26;
+  var lx = 50 - lw / 2;
+  var shineX = fam === 'amber' ? 32 : (fam === 'floral' ? 34 : 40);
+  return '<svg class="bottle' + (cls ? ' ' + cls : '') + '" viewBox="0 0 100 140" aria-hidden="true" focusable="false">'
+    + '<ellipse class="bShade" cx="50" cy="132" rx="24" ry="3.5"/>'
+    + '<path class="bGlass" d="' + SCT.SHAPES[fam] + '"/>'
+    + '<g clip-path="url(#bclip-' + fam + ')">'
+      + '<rect x="0" y="' + lvl + '" width="100" height="' + (136 - lvl) + '" fill="url(#blq-' + fam + ')"/>'
+      + '<rect class="bShine" x="' + shineX + '" y="' + (lvl + 6) + '" width="4" height="28" rx="2"/>'
+    + '</g>'
+    + '<path class="bLine" d="' + SCT.SHAPES[fam] + '"/>'
+    + '<rect class="bNeck" x="43" y="31" width="14" height="11" rx="1"/>'
+    + '<rect x="36" y="26" width="28" height="5" rx="2" fill="#9C6F4E"/>'
+    + '<rect x="37" y="8" width="26" height="18" rx="3" fill="url(#bcap)"/>'
+    + '<rect x="41" y="11" width="4" height="12" rx="2" fill="#FFFFFF" opacity=".22"/>'
+    + '<rect class="bLabel" x="' + lx + '" y="80" width="' + lw + '" height="30" rx="2"/>'
+    + '<rect class="bLabelLn" x="' + (lx + 4) + '" y="86" width="' + (lw - 8) + '" height="1.8" rx="0.9"/>'
+    + '<rect class="bLabelLn" x="' + (lx + 4) + '" y="91" width="' + (lw - 12) + '" height="1.8" rx="0.9"/>'
+    + '<circle cx="50" cy="101" r="2.4" fill="#C89B7B"/>'
+    + '</svg>';
+}
+
+function renderChips(){
+  var famHtml = '<button type="button" class="chip famChip on" data-family="all" aria-pressed="true">전체</button>';
+  SCT.FAMILIES.forEach(function(f){
+    famHtml += '<button type="button" class="chip famChip" data-family="' + f.id + '" aria-pressed="false"><i class="cDot" style="background:' + f.liquid + '"></i>' + f.name + '</button>';
+  });
+  $('#famChips').innerHTML = famHtml;
+
+  var tpoHtml = '<button type="button" class="chip tpoChip on" data-tpo="all" aria-pressed="true">전체</button>';
+  SCT.TPOS.forEach(function(t){
+    tpoHtml += '<button type="button" class="chip tpoChip" data-tpo="' + t.id + '" aria-pressed="false">' + icon('tpo-' + t.id) + t.name + '</button>';
+  });
+  $('#tpoChips').innerHTML = tpoHtml;
+
+  $('#presetChips').innerHTML = SCT.PRESETS.map(function(pr){
+    return '<button type="button" class="presetChip" data-preset="' + pr.id + '" data-a="' + pr.a + '" data-b="' + pr.b + '" aria-pressed="false"><b>' + esc(pr.name) + '</b><span>' + esc(pr.sub) + '</span></button>';
+  }).join('');
+
+  $('#cfFamily').innerHTML = SCT.FAMILIES.map(function(f){
+    return '<option value="' + f.id + '"' + (f.id === 'floral' ? ' selected' : '') + '>' + f.name + '</option>';
+  }).join('');
+}
+
+function meterHTML(label, val){
+  var segs = '';
+  for (var i = 1; i <= 5; i++) segs += '<i class="seg' + (i <= val ? ' on' : '') + '"></i>';
+  return '<span class="meter" aria-label="' + label + ' ' + val + ' / 5"><span class="mLabel">' + label + '</span><span class="segs">' + segs + '</span><span class="mNum">' + val + '</span></span>';
+}
+function intensityNote(intensity){
+  if (intensity === 'EDC') return '가볍고 산뜻해 수시로 덧뿌리기 좋은 농도';
+  if (intensity === 'EDT') return '매일 쓰기 좋은 균형 잡힌 농도';
+  return '잔향이 깊고 오래 머무는 진한 농도';
+}
+function pCardHTML(p){
+  var f = SCT.family(p.family);
+  var seasons = SCT.SEASON_KEYS.map(function(k){
+    var v = p.seasons[k];
+    return '<span class="sChip' + (v >= 70 ? ' on' : '') + '" title="' + SCT.SEASON_NAMES[k] + ' 적합도 ' + v + '">' + SCT.SEASON_NAMES[k] + '</span>';
+  }).join('');
+  var tiers = SCT.TIER_META.map(function(t){
+    var chips = (p[t.id] || []).map(function(nid){
+      var n = SCT.note(nid);
+      return '<span class="noteChip"><i class="noteDot" style="background:' + n.color + '"></i>' + esc(n.name) + '</span>';
+    }).join('');
+    return '<div class="pyrRow"><div class="pyrLabel"><span class="pyrEn">' + t.en + '</span><span class="pyrKo">' + t.ko + '</span></div><div class="pyrNotes">' + chips + '</div></div>';
+  }).join('');
+  var sBars = SCT.SEASON_KEYS.map(function(k){
+    var v = p.seasons[k];
+    return '<div class="sMeter"><span class="sName">' + SCT.SEASON_NAMES[k] + '</span><span class="sTrack"><i class="sFill' + (v < 55 ? ' mid' : '') + '" style="width:' + v + '%"></i></span><span class="sVal">' + v + '</span></div>';
+  }).join('');
+  var onShelf = !!state.shelf[p.id];
+  return '<article class="pCard" data-id="' + esc(p.id) + '" data-family="' + esc(p.family) + '">'
+    + '<button type="button" class="pHead" data-act="toggle" data-id="' + esc(p.id) + '" aria-expanded="false" aria-controls="det-' + esc(p.id) + '">'
+      + '<span class="pBottle">' + bottleSVG(p) + '</span>'
+      + '<span class="pInfo">'
+        + '<span class="pName serif">' + esc(p.name) + '</span>'
+        + '<span class="pTags"><span class="famTag"><i class="famDot" style="background:' + f.liquid2 + '"></i>' + f.name + '</span><span class="intBadge">' + p.intensity + '</span><span class="concVal">' + p.conc + '%</span></span>'
+        + '<span class="pMeters">' + meterHTML('지속', p.longevity) + meterHTML('확산', p.sillage) + '</span>'
+        + '<span class="pSeasons">' + seasons + '</span>'
+      + '</span>'
+      + '<span class="pChev">' + IC.chevron + '</span>'
+    + '</button>'
+    + '<div class="pDetail" id="det-' + esc(p.id) + '"><div class="pDetailIn"><div class="pDetailBody">'
+      + '<div class="pyrHead"><span class="pyrTitle">' + IC.pyramid + '3단 향조 피라미드</span><span class="pyrHint">탑 → 미들 → 베이스</span></div>'
+      + '<div class="pyramid">' + tiers + '</div>'
+      + '<p class="pDesc">' + esc(p.desc) + '</p>'
+      + '<div class="pMetrics">'
+        + '<div class="metric"><span class="mTop"><span>부향률</span><b>' + p.intensity + ' · ' + p.conc + '%</b></span><span class="mNote">' + intensityNote(p.intensity) + '</span></div>'
+        + '<div class="metric"><span class="mTop"><span>계절 적합도</span><b>0~100</b></span><div class="sGrid">' + sBars + '</div></div>'
+      + '</div>'
+      + '<div class="pActions">'
+        + '<button type="button" class="btn btnShelf' + (onShelf ? ' on' : '') + '" data-act="shelf" data-id="' + esc(p.id) + '" aria-pressed="' + (onShelf ? 'true' : 'false') + '">' + IC.shelf + '<span>' + (onShelf ? '선반에서 빼기' : '내 선반 담기') + '</span></button>'
+        + '<button type="button" class="btn" data-act="base" data-id="' + esc(p.id) + '">1번 베이스로</button>'
+        + '<button type="button" class="btn" data-act="layer" data-id="' + esc(p.id) + '">2번 레이어로</button>'
+      + '</div>'
+    + '</div></div></div>'
+    + '</article>';
+}
+function renderTpoRec(){
+  var box = $('#tpoRec');
+  if (state.tpo === 'all'){ box.hidden = true; box.innerHTML = ''; return; }
+  var best = SCT.bestPairForTpo(state.tpo);
+  var t = SCT.tpo(state.tpo);
+  if (!best || !t){ box.hidden = true; box.innerHTML = ''; return; }
+  var A = SCT.perfumeById(best.a), B = SCT.perfumeById(best.b);
+  box.hidden = false;
+  box.innerHTML = '<div class="tpoRecTop"><span class="tpoRecTag">' + IC.spark + esc(t.name) + ' 추천 조합</span><span class="tpoRecScore">조화 ' + best.score + ' · ' + esc(best.gradeLabel) + '</span></div>'
+    + '<div class="tpoRecNames"><span class="tpoRecBottle">' + bottleSVG(A) + '</span><span class="tpoRecTxt"><b>' + esc(A.short) + '</b><i>×</i><b>' + esc(B.short) + '</b><small>' + esc(best.mood) + '</small></span></div>'
+    + '<button type="button" class="btn btnTiny btnPrimary" id="tpoApply" data-a="' + esc(best.a) + '" data-b="' + esc(best.b) + '">이 조합 적용</button>';
+}
+function renderLibrary(){
+  var list = SCT.filterPerfumes(state.family, state.tpo);
+  var grid = $('#pGrid');
+  grid.innerHTML = list.map(function(id){ return pCardHTML(SCT.perfumeById(id)); }).join('');
+  $('#libCount').textContent = list.length + ' BOTTLES';
+  $('#libEmpty').hidden = list.length > 0;
+  $$('.famChip').forEach(function(c){
+    var on = c.getAttribute('data-family') === state.family;
+    c.classList.toggle('on', on);
+    c.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  $$('.tpoChip').forEach(function(c){
+    var on = c.getAttribute('data-tpo') === state.tpo;
+    c.classList.toggle('on', on);
+    c.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  renderTpoRec();
+  Object.keys(state.expanded).forEach(function(id){ if (state.expanded[id]) setExpanded(id, true, true); });
+}
+function setExpanded(id, open, silent){
+  var card = document.querySelector('.pCard[data-id="' + id + '"]');
+  if (!card) return;
+  var head = card.querySelector('.pHead');
+  card.classList.toggle('open', !!open);
+  if (head) head.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (!silent){
+    if (open) state.expanded[id] = true; else delete state.expanded[id];
+  }
+}
+function toggleDetail(id){
+  var card = document.querySelector('.pCard[data-id="' + id + '"]');
+  if (!card) return;
+  var open = !card.classList.contains('open');
+  setExpanded(id, open);
+}
+
+function slotHTML(p, no){
+  var f = SCT.family(p.family);
+  return '<span class="slotTop"><span class="slotNo">' + no + '번 ' + (no === 1 ? '베이스' : '레이어') + '</span><span class="slotChange">' + IC.swap + '바꾸기</span></span>'
+    + '<span class="slotBottle">' + bottleSVG(p) + '</span>'
+    + '<span class="slotName serif">' + esc(p.short) + '</span>'
+    + '<span class="slotMeta"><span class="intBadge">' + p.intensity + '</span><span class="famTagSm">' + f.name + '</span></span>';
+}
+function countUp(el, to){
+  var from = parseInt(el.getAttribute('data-val') || '0', 10);
+  el.setAttribute('data-val', String(to));
+  if (prefersReduced() || from === to){ el.textContent = String(to); return; }
+  var token = (el.__cu = (el.__cu || 0) + 1);
+  var t0 = 0;
+  function step(ts){
+    if (el.__cu !== token) return;
+    if (!t0) t0 = ts;
+    var k = Math.min(1, (ts - t0) / 480);
+    var e = 1 - Math.pow(1 - k, 3);
+    el.textContent = String(Math.round(from + (to - from) * e));
+    if (k < 1) window.requestAnimationFrame(step);
+  }
+  window.requestAnimationFrame(step);
+}
+function renderLayer(){
+  var A = SCT.perfumeById(state.a), B = SCT.perfumeById(state.b);
+  var sb = $('#slotBase'), sl = $('#slotLayer');
+  sb.innerHTML = slotHTML(A, 1);
+  sl.innerHTML = slotHTML(B, 2);
+  sb.setAttribute('aria-label', '1번 베이스 향 바꾸기 · 현재 ' + A.name);
+  sl.setAttribute('aria-label', '2번 레이어 향 바꾸기 · 현재 ' + B.name);
+
+  var sc = SCT.scorePair(state.a, state.b);
+  var C = 2 * Math.PI * 50;
+  var arc = $('#scoreArc');
+  var dash = (C * (1 - sc.score / 100)).toFixed(2);
+  arc.setAttribute('stroke-dasharray', C.toFixed(2));
+  arc.setAttribute('stroke-dashoffset', dash);
+  arc.style.strokeDasharray = C.toFixed(2) + 'px';
+  arc.style.strokeDashoffset = dash + 'px';
+  $('#scoreCard').setAttribute('data-tone', sc.tone);
+  countUp($('#scoreNum'), sc.score);
+  $('#scoreLabel').textContent = sc.gradeLabel;
+  $('#scoreChip').textContent = sc.tone === 'great' ? '찰떡 궁합' : (sc.tone === 'good' ? '안정적 조합' : (sc.tone === 'fair' ? '무난한 조합' : '주의 필요'));
+  $('#moodText').textContent = '예상 무드 · ' + sc.mood;
+
+  $('#seasonRow').innerHTML = SCT.SEASON_KEYS.map(function(k){
+    var v = sc.seasons[k];
+    return '<span class="seasonChip' + (v >= 70 ? ' on' : '') + '" title="' + SCT.SEASON_NAMES[k] + ' 적합도 ' + v + '">' + SCT.SEASON_NAMES[k] + ' ' + v + '</span>';
+  }).join('');
+
+  var mp = $('#mergedPyramid');
+  var mergedTotal = 0;
+  mp.innerHTML = SCT.TIER_META.map(function(t){
+    var ids = SCT.mergedTier(state.a, state.b, t.id);
+    mergedTotal += ids.length;
+    var chips = ids.map(function(nid){
+      var n = SCT.note(nid);
+      return '<span class="noteChip"><i class="noteDot" style="background:' + n.color + '"></i>' + esc(n.name) + '</span>';
+    }).join('');
+    return '<div class="pyrRow"><div class="pyrLabel"><span class="pyrEn">' + t.en + '</span><span class="pyrKo">' + t.ko + '</span></div><div class="pyrNotes">' + chips + '</div></div>';
+  }).join('');
+  $('#mergedCount').textContent = String(mergedTotal);
+
+  var wl = $('#warnList');
+  if (!sc.warnings.length){
+    wl.innerHTML = '<div class="warnItem warnOk">' + IC.ok + '<div><b class="warnTitle ok">겹침 주의 없음</b><p class="warnText">깔끔하게 어울리는 조합이에요. 원하는 강도에 따라 분사량만 조절해 보세요.</p></div></div>';
+  } else {
+    wl.innerHTML = sc.warnings.map(function(w){
+      return '<div class="warnItem" data-kind="' + w.kind + '">' + IC.alert + '<div><b class="warnTitle">' + esc(w.title) + '</b><p class="warnText">' + esc(w.text) + '</p></div></div>';
+    }).join('');
+  }
+
+  $('#spotList').innerHTML = sc.spots.map(function(s){
+    return '<div class="spotCard"><span class="spotRank">0' + s.rank + '</span><b class="spotName">' + esc(s.name) + '</b><span class="spotWhy">' + esc(s.why) + '</span></div>';
+  }).join('');
+
+  var sh = $('#sharedList');
+  if (!sc.shared.length){
+    sh.innerHTML = '<span class="noShared">공통 노트 없음 — 서로 다른 결로 보완하는 조합이에요.</span>';
+  } else {
+    sh.innerHTML = sc.shared.map(function(nid){
+      var n = SCT.note(nid);
+      return '<span class="noteChip"><i class="noteDot" style="background:' + n.color + '"></i>' + esc(n.name) + '</span>';
+    }).join('');
+  }
+  $('#sharedCount').textContent = String(sc.sharedCount);
+
+  $('#tpoRow').innerHTML = sc.tpoTop.map(function(t){
+    return '<span class="tpoTag">' + icon('tpo-' + t.id) + esc(t.name) + '</span>';
+  }).join('');
+
+  var isFav = state.favs.some(function(f){ return f.a === state.a && f.b === state.b; });
+  var fb = $('#btnFav');
+  fb.classList.toggle('on', isFav);
+  fb.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+  $('#btnFavTxt').textContent = isFav ? '찜한 조합이에요' : '조합 찜하기';
+
+  $$('.presetChip').forEach(function(c){
+    var on = c.getAttribute('data-a') === state.a && c.getAttribute('data-b') === state.b;
+    c.classList.toggle('on', on);
+    c.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+
+  drawCard();
+}
+
+function renderShelf(){
+  var ids = state.custom.slice().reverse().concat(SCT.PERFUMES.filter(function(p){ return state.shelf[p.id]; }).map(function(p){ return p.id; }));
+  $('#shelfCount').textContent = ids.length + ' BOTTLES';
+  var box = $('#shelfList');
+  $('#shelfEmpty').hidden = ids.length > 0;
+  box.innerHTML = ids.map(function(id){
+    var p = SCT.perfumeById(id);
+    if (!p) return '';
+    var f = SCT.family(p.family);
+    var oi = (p.custom && p.opened) ? SCT.openedLabel(p.opened, Date.now()) : null;
+    var metaBits = ['<span class="famTagSm">' + f.name + '</span>'];
+    if (p.custom){
+      metaBits.push('<span class="customTag">직접 등록</span>');
+      if (p.ml) metaBits.push('<span>' + p.ml + ' ml</span>');
+      if (p.opened) metaBits.push('<span>' + esc(p.opened) + ' 개봉</span>');
+    }
+    var notesLine = '';
+    if (p.custom){
+      var nrow = [['탑', p.top], ['미들', p.mid], ['베이스', p.base]].filter(function(x){ return x[1] && x[1].length; })
+        .map(function(x){ return x[0] + ' ' + x[1].map(function(nid){ return SCT.noteName(nid); }).join(', '); }).join(' · ');
+      notesLine = '<p class="shelfNotes">' + esc(nrow) + '</p>';
+    }
+    return '<div class="shelfRow" data-id="' + esc(id) + '">'
+      + '<span class="shelfBottle">' + bottleSVG(p) + '</span>'
+      + '<div class="shelfMain">'
+        + '<div class="shelfTop"><b class="shelfName serif">' + esc(p.name) + '</b><span class="intBadge">' + p.intensity + '</span></div>'
+        + '<div class="shelfMeta">' + metaBits.join('<i class="dotSep">·</i>') + '</div>'
+        + (oi ? '<span class="freshBadge ' + oi.tone + '">' + IC.clock + esc(oi.text) + '</span>' : '')
+        + notesLine
+        + '<div class="shelfActs">'
+          + '<button type="button" class="btn btnTiny" data-act="shelfBase" data-id="' + esc(id) + '">1번으로</button>'
+          + '<button type="button" class="btn btnTiny" data-act="shelfLayer" data-id="' + esc(id) + '">2번으로</button>'
+          + '<button type="button" class="btn btnTiny btnDel" data-act="shelfDel" data-id="' + esc(id) + '" aria-label="' + esc(p.name) + ' 선반에서 빼기">' + IC.trash + '빼기</button>'
+        + '</div>'
+      + '</div>'
+    + '</div>';
+  }).join('');
+}
+function renderFavs(){
+  var box = $('#favList');
+  $('#favCount').textContent = String(state.favs.length);
+  $('#favEmpty').hidden = state.favs.length > 0;
+  box.innerHTML = state.favs.map(function(f){
+    var A = SCT.perfumeById(f.a), B = SCT.perfumeById(f.b);
+    if (!A || !B) return '';
+    var sc = SCT.scorePair(f.a, f.b);
+    return '<div class="favRow" data-id="' + esc(f.id) + '">'
+      + '<span class="favBottle">' + bottleSVG(A) + bottleSVG(B) + '</span>'
+      + '<div class="favMain"><b class="favTitle">' + esc(A.short) + ' <i>×</i> ' + esc(B.short) + '</b><span class="favMeta">조화 ' + sc.score + ' · ' + esc(sc.gradeLabel) + ' · ' + esc(SCT.fmtDate(f.ts)) + '</span></div>'
+      + '<button type="button" class="btn btnTiny" data-act="favLoad" data-id="' + esc(f.id) + '">불러오기</button>'
+      + '<button type="button" class="iconBtn" data-act="favDel" data-id="' + esc(f.id) + '" aria-label="찜한 조합 삭제">' + IC.trash + '</button>'
+      + '</div>';
+  }).join('');
+}
+
+/* ── 저장 동작 (사용자 탭에서만 호출) ─────────────────────── */
+function applyPair(a, b, opts){
+  opts = opts || {};
+  if (!SCT.perfumeById(a) || !SCT.perfumeById(b)) return;
+  state.a = a; state.b = b;
+  lsSet('sct.sel.a', a);
+  lsSet('sct.sel.b', b);
+  renderLayer();
+  if (opts.tab && !isDesktop()) setTab(opts.tab, true);
+  if (opts.toast) toast(opts.toast);
+}
+function applyPreset(id){
+  var pr = SCT.preset(id);
+  if (!pr) return;
+  applyPair(pr.a, pr.b, { toast: pr.name + ' 조합을 불러왔어요' });
+}
+function setSlot(mode, id, opts){
+  opts = opts || {};
+  var p = SCT.perfumeById(id);
+  if (!p) return;
+  var key = mode === 'base' ? 'a' : 'b';
+  var label = mode === 'base' ? '1번 베이스' : '2번 레이어';
+  if (state[key] === id && !opts.force){ toast(label + '에 이미 놓여 있어요'); return; }
+  state[key] = id;
+  lsSet('sct.sel.' + key, id);
+  renderLayer();
+  if (opts.tab && !isDesktop()) setTab(opts.tab, true);
+  toast(label + '에 ' + p.short + josa(p.short, '을', '를') + ' 놓았어요');
+}
+function swapSlots(){
+  if (state.a === state.b){ toast('이미 같은 향이 두 겹이에요'); return; }
+  var t = state.a; state.a = state.b; state.b = t;
+  lsSet('sct.sel.a', state.a); lsSet('sct.sel.b', state.b);
+  renderLayer();
+  var sc = SCT.scorePair(state.a, state.b);
+  toast('순서를 바꿨어요 · 조화 ' + sc.score + '점');
+}
+function toggleShelf(id){
+  var p = SCT.perfumeById(id);
+  if (!p) return;
+  if (p.custom){ toast('직접 등록한 향수는 선반에 항상 있어요'); return; }
+  if (state.shelf[id]){
+    delete state.shelf[id]; lsDel('sct.shelf.' + id);
+    toast(p.short + josa(p.short, '을', '를') + ' 선반에서 뺐어요');
+  } else {
+    state.shelf[id] = true; lsSet('sct.shelf.' + id, '1');
+    toast(p.short + josa(p.short, '을', '를') + ' 내 선반에 담았어요');
+  }
+  renderLibrary();
+  renderShelf();
+}
+function deleteShelf(id){
+  var p = SCT.perfumeById(id);
+  if (!p) return;
+  if (p.custom){
+    lsDel('sct.custom.' + id);
+    state.custom = state.custom.filter(function(x){ return x !== id; });
+    SCT.unregisterCustom(id);
+    if (state.a === id) { state.a = SCT.PRESETS[0].a; lsSet('sct.sel.a', state.a); }
+    if (state.b === id) { state.b = SCT.PRESETS[0].b; lsSet('sct.sel.b', state.b); }
+    state.favs.slice().forEach(function(f){ if (f.a === id || f.b === id) deleteFav(f.id, true); });
+    renderShelf(); renderFavs(); renderLayer();
+    toast('직접 등록한 향수를 삭제했어요');
+  } else {
+    delete state.shelf[id]; lsDel('sct.shelf.' + id);
+    renderShelf(); renderLibrary();
+    toast(p.short + josa(p.short, '을', '를') + ' 선반에서 뺐어요');
+  }
+}
+function toggleFav(){
+  var existing = null;
+  state.favs.forEach(function(f){ if (f.a === state.a && f.b === state.b) existing = f; });
+  if (existing){ toast('이미 찜한 조합이에요 — 선반 탭에서 불러올 수 있어요'); return; }
+  var ts = Date.now();
+  var id = 'f' + ts.toString(36) + Math.floor(Math.random() * 1296).toString(36);
+  lsSet('sct.fav.' + id, JSON.stringify({ a: state.a, b: state.b, ts: ts }));
+  state.favs.unshift({ id: id, a: state.a, b: state.b, ts: ts });
+  state.favs.sort(function(x, y){ return (y.ts || 0) - (x.ts || 0); });
+  renderFavs();
+  renderLayer();
+  toast('조합을 찜했어요 — 선반 탭에서 다시 불러올 수 있어요');
+}
+function deleteFav(id, silent){
+  lsDel('sct.fav.' + id);
+  state.favs = state.favs.filter(function(f){ return f.id !== id; });
+  renderFavs();
+  renderLayer();
+  if (!silent) toast('찜한 조합을 삭제했어요');
+}
+function loadFav(id){
+  var f = null;
+  state.favs.forEach(function(x){ if (x.id === id) f = x; });
+  if (!f) return;
+  applyPair(f.a, f.b, { tab: 'layer', toast: '찜해 둔 조합을 불러왔어요' });
+}
+function toggleTheme(){
+  var dark = document.documentElement.getAttribute('data-theme') !== 'dark';
+  var html = document.documentElement;
+  if (dark) html.setAttribute('data-theme', 'dark'); else html.removeAttribute('data-theme');
+  state.theme = dark ? 'dark' : 'light';
+  lsSet('sct.theme', state.theme);
+  applyThemeDOM();
+  drawCard();
+  toast(dark ? '벨벳 플럼 살롱 모드로 바꿨어요' : '샴페인 블러쉬 라이트 모드로 바꿨어요');
+}
+function setTab(tab, silent){
+  state.tab = tab;
+  $$('.tabbar .tab').forEach(function(t){
+    var on = t.getAttribute('data-go') === tab;
+    t.classList.toggle('on', on);
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  $$('.panel').forEach(function(p){ p.classList.toggle('on', p.id === 'panel-' + tab); });
+  if (!silent) window.scrollTo(0, 0);
+}
+
+function openPicker(mode){
+  state.pickerMode = mode;
+  $('#pickerTitle').textContent = mode === 'base' ? '1번 베이스 향 고르기' : '2번 레이어 향 고르기';
+  $('#pickerSub').textContent = mode === 'base' ? '무거운 향을 아래에 두면 잔향이 오래가요.' : '가벼운 향을 한 겹 위에 얹어 나만의 시그니처를 만들어요.';
+  renderPickerList();
+  $('#picker').hidden = false;
+  document.body.classList.add('noScroll');
+  window.setTimeout(function(){ var c = $('#pickerClose'); if (c) c.focus(); }, 30);
+}
+function closePicker(){
+  $('#picker').hidden = true;
+  state.pickerMode = null;
+  document.body.classList.remove('noScroll');
+}
+function renderPickerList(){
+  var cur = state.pickerMode === 'base' ? state.a : state.b;
+  $('#pickList').innerHTML = SCT.allPerfumes().map(function(p){
+    var f = SCT.family(p.family);
+    return '<button type="button" class="pickRow' + (p.id === cur ? ' sel' : '') + '" role="option" aria-selected="' + (p.id === cur ? 'true' : 'false') + '" data-id="' + esc(p.id) + '">'
+      + '<span class="pickBottle">' + bottleSVG(p) + '</span>'
+      + '<span class="pickMain"><b class="pickName">' + esc(p.name) + '</b><span class="pickMeta">' + f.name + ' · ' + p.intensity + (p.custom ? ' · 직접 등록' : '') + '</span></span>'
+      + '<span class="pickCheck">' + (p.id === cur ? IC.check : '') + '</span>'
+      + '</button>';
+  }).join('');
+}
+
+function todayISO(){
+  var d = new Date();
+  var m = d.getMonth() + 1, dd = d.getDate();
+  return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (dd < 10 ? '0' : '') + dd;
+}
+function toggleCustomForm(){
+  var f = $('#customForm');
+  var open = f.hidden;
+  f.hidden = !open;
+  $('#btnAddCustom').setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open){
+    if (!$('#cfOpened').value) $('#cfOpened').value = todayISO();
+    $('#cfErr').hidden = true;
+    $('#cfName').focus();
+  }
+}
+function closeCustomForm(){
+  $('#customForm').hidden = true;
+  $('#btnAddCustom').setAttribute('aria-expanded', 'false');
+}
+function saveCustom(){
+  var nameEl = $('#cfName');
+  var name = nameEl.value.replace(/^\s+|\s+$/g, '');
+  var err = $('#cfErr');
+  if (!name){
+    err.textContent = '향수 이름을 입력해 주세요.';
+    err.hidden = false;
+    nameEl.focus();
+    return;
+  }
+  var now = Date.now();
+  var input = {
+    id: 'c' + now.toString(36) + Math.floor(Math.random() * 46656).toString(36),
+    name: name, family: $('#cfFamily').value, intensity: $('#cfInt').value,
+    ml: $('#cfMl').value, opened: $('#cfOpened').value,
+    top: $('#cfTop').value, mid: $('#cfMid').value, base: $('#cfBase').value,
+    created: now
+  };
+  var p = SCT.makeCustom(input);
+  SCT.registerCustom(p);
+  lsSet('sct.custom.' + p.id, JSON.stringify(p));
+  state.custom.push(p.id);
+  $('#customForm').reset();
+  $('#cfFamily').value = 'floral';
+  $('#cfInt').value = 'EDT';
+  $('#cfMl').value = '50';
+  $('#cfOpened').value = todayISO();
+  err.hidden = true;
+  closeCustomForm();
+  renderShelf();
+  renderLayer();
+  toast(name + josa(name, '을', '를') + ' 선반에 올렸어요');
+}
+
+function saveBoardPng(){
+  drawCard();
+  if (!cardCv || !cardCv.toBlob){ toast('이 환경에서는 PNG 저장이 어려워요'); return; }
+  cardCv.toBlob(function(blob){
+    if (!blob){ toast('보드를 만들지 못했어요'); return; }
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    var d = new Date();
+    var stamp = d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2);
+    a.download = 'scent_board_' + stamp + '.png';
+    a.href = url;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
+    toast('1080×1350 향수 보드 PNG를 저장했어요');
+  }, 'image/png');
+}
+
+/* =====================================================================
+   CANVAS — 1080×1350 샴페인 블러쉬 향수 보드
+   ===================================================================== */
+var cardCv = null, cardCtx = null;
+
+function roundRect(ctx, x, y, w, h, r){
+  var rr = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.lineTo(x + w - rr, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+  ctx.lineTo(x + w, y + h - rr);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+  ctx.lineTo(x + rr, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+  ctx.lineTo(x, y + rr);
+  ctx.quadraticCurveTo(x, y, x + rr, y);
+  ctx.closePath();
+}
+function line(ctx, x1, y1, x2, y2){
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+}
+function bottleShapePath(ctx, fam){
+  if (fam === 'citrus'){
+    ctx.moveTo(37, 46); ctx.quadraticCurveTo(37, 40, 43, 40); ctx.lineTo(57, 40); ctx.quadraticCurveTo(63, 40, 63, 46); ctx.lineTo(63, 120); ctx.quadraticCurveTo(63, 128, 55, 128); ctx.lineTo(45, 128); ctx.quadraticCurveTo(37, 128, 37, 120); ctx.closePath();
+  } else if (fam === 'floral'){
+    ctx.moveTo(50, 40); ctx.bezierCurveTo(66, 40, 74, 56, 74, 76); ctx.bezierCurveTo(74, 102, 66, 128, 50, 128); ctx.bezierCurveTo(34, 128, 26, 102, 26, 76); ctx.bezierCurveTo(26, 56, 34, 40, 50, 40); ctx.closePath();
+  } else if (fam === 'fruity'){
+    ctx.moveTo(50, 42); ctx.bezierCurveTo(64, 42, 70, 56, 70, 78); ctx.bezierCurveTo(70, 104, 62, 128, 50, 128); ctx.bezierCurveTo(38, 128, 30, 104, 30, 78); ctx.bezierCurveTo(30, 56, 36, 42, 50, 42); ctx.closePath();
+  } else if (fam === 'woody'){
+    ctx.moveTo(32, 48); ctx.quadraticCurveTo(32, 42, 38, 42); ctx.lineTo(62, 42); ctx.quadraticCurveTo(68, 42, 68, 48); ctx.lineTo(68, 120); ctx.quadraticCurveTo(68, 128, 60, 128); ctx.lineTo(40, 128); ctx.quadraticCurveTo(32, 128, 32, 120); ctx.closePath();
+  } else if (fam === 'musk'){
+    ctx.moveTo(34, 46); ctx.quadraticCurveTo(34, 40, 40, 40); ctx.lineTo(60, 40); ctx.quadraticCurveTo(66, 40, 66, 46); ctx.lineTo(66, 118); ctx.quadraticCurveTo(66, 128, 56, 128); ctx.lineTo(44, 128); ctx.quadraticCurveTo(34, 128, 34, 118); ctx.closePath();
+  } else {
+    ctx.moveTo(50, 42); ctx.bezierCurveTo(66, 42, 74, 50, 74, 62); ctx.lineTo(74, 114); ctx.quadraticCurveTo(74, 128, 60, 128); ctx.lineTo(40, 128); ctx.quadraticCurveTo(26, 128, 26, 114); ctx.lineTo(26, 62); ctx.bezierCurveTo(26, 50, 34, 42, 50, 42); ctx.closePath();
+  }
+}
+function drawBottle(ctx, cx, baseY, s, p){
+  var fam = p.family;
+  var liq = SCT.LIQUID[fam] || SCT.LIQUID.musk;
+  ctx.save();
+  ctx.translate(cx - 50 * s, baseY - 132 * s);
+  ctx.scale(s, s);
+  ctx.fillStyle = 'rgba(113,47,77,.12)';
+  ctx.beginPath(); ctx.ellipse(50, 132, 24, 3.5, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); bottleShapePath(ctx, fam); ctx.fillStyle = '#FDF7F9'; ctx.fill();
+  ctx.save();
+  ctx.beginPath(); bottleShapePath(ctx, fam); ctx.clip();
+  var lvl = p.intensity === 'EDC' ? 64 : (p.intensity === 'EDT' ? 58 : 52);
+  var lg = ctx.createLinearGradient(0, lvl, 0, 132);
+  lg.addColorStop(0, liq[0]); lg.addColorStop(1, liq[1]);
+  ctx.fillStyle = lg; ctx.fillRect(0, lvl, 100, 140 - lvl);
+  ctx.fillStyle = 'rgba(255,255,255,.30)';
+  roundRect(ctx, fam === 'amber' ? 32 : (fam === 'floral' ? 34 : 40), lvl + 8, 4, 28, 2); ctx.fill();
+  ctx.restore();
+  ctx.beginPath(); bottleShapePath(ctx, fam);
+  ctx.strokeStyle = 'rgba(113,47,77,.30)'; ctx.lineWidth = 1.6; ctx.stroke();
+  ctx.fillStyle = '#FDF7F9'; ctx.fillRect(43, 31, 14, 11);
+  ctx.strokeStyle = 'rgba(113,47,77,.30)'; ctx.lineWidth = 1.6; ctx.strokeRect(43, 31, 14, 11);
+  ctx.fillStyle = '#9C6F4E';
+  roundRect(ctx, 36, 26, 28, 5, 2); ctx.fill();
+  var cg = ctx.createLinearGradient(0, 8, 0, 26);
+  cg.addColorStop(0, '#EAC9AB'); cg.addColorStop(.55, '#C89B7B'); cg.addColorStop(1, '#A27452');
+  ctx.fillStyle = cg; roundRect(ctx, 37, 8, 26, 18, 3); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.22)'; roundRect(ctx, 41, 11, 4, 12, 2); ctx.fill();
+  var lw = SCT.LABEL_W[fam] || 26, lx = 50 - lw / 2;
+  ctx.fillStyle = '#FFFFFF'; roundRect(ctx, lx, 80, lw, 30, 2); ctx.fill();
+  ctx.strokeStyle = 'rgba(113,47,77,.16)'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.fillStyle = 'rgba(43,31,38,.45)';
+  roundRect(ctx, lx + 4, 86, lw - 8, 1.8, .9); ctx.fill();
+  roundRect(ctx, lx + 4, 91, lw - 12, 1.8, .9); ctx.fill();
+  ctx.fillStyle = '#C89B7B';
+  ctx.beginPath(); ctx.arc(50, 101, 2.4, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+function drawSpaced(ctx, text, cx, y, sp){
+  var chars = String(text).split(''), total = 0, i;
+  for (i = 0; i < chars.length; i++) total += ctx.measureText(chars[i]).width + (i < chars.length - 1 ? sp : 0);
+  var x = cx - total / 2;
+  var prev = ctx.textAlign;
+  ctx.textAlign = 'left';
+  for (i = 0; i < chars.length; i++){
+    ctx.fillText(chars[i], x, y);
+    x += ctx.measureText(chars[i]).width + sp;
+  }
+  ctx.textAlign = prev;
+}
+function fitText(ctx, text, cx, y, maxW, size, minSize){
+  var s = size;
+  var fam = ctx.font.replace(/^.*?px\s+/, '');
+  while (s > minSize && ctx.measureText(text).width > maxW){
+    s -= 1;
+    ctx.font = ctx.font.replace(/\d+(?:\.\d+)?px/, s + 'px');
+  }
+  ctx.fillText(text, cx, y);
+  return s;
+}
+function drawLeaf(ctx, x, y, len, ang, color){
+  ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+  ctx.fillStyle = color;
+  ctx.beginPath(); ctx.moveTo(0, 0);
+  ctx.quadraticCurveTo(len * 0.5, -len * 0.42, len, 0);
+  ctx.quadraticCurveTo(len * 0.5, len * 0.42, 0, 0);
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function drawSprig(ctx, x, y, ang, len, color){
+  ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+  ctx.strokeStyle = color; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(len * 0.5, -len * 0.16, len, -len * 0.26); ctx.stroke();
+  for (var i = 1; i <= 5; i++){
+    var t = i / 5.4;
+    var px = len * t;
+    var py = -len * 0.26 * t * t;
+    var side = i % 2 ? -1 : 1;
+    drawLeaf(ctx, px, py, 30 - i * 2.6, side * 0.95 - 0.25, color);
+  }
+  drawLeaf(ctx, len, -len * 0.26, 28, -0.3, color);
+  ctx.restore();
+}
+function drawSeal(ctx, cx, cy, r, score, tone){
+  var plummy = (tone === 'great' || tone === 'good');
+  var col = plummy ? '#712F4D' : (tone === 'fair' ? '#8A5A34' : '#9A3F2F');
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill();
+  ctx.strokeStyle = plummy ? 'rgba(223,181,142,.9)' : 'rgba(247,231,216,.65)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(cx, cy, r - 7, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.font = '700 62px Hahmlet, "Noto Serif CJK KR", serif';
+  ctx.fillText(String(score), cx, cy + 16);
+  ctx.fillStyle = plummy ? '#DFB58E' : '#F7E7D8'; ctx.font = '600 15px "JetBrains Mono", "Liberation Mono", monospace';
+  drawSpaced(ctx, 'HARMONY', cx, cy + 46, 3);
+}
+function measureNoteRow(ctx, ids, size){
+  ctx.font = '600 ' + size + 'px Pretendard, "Noto Sans CJK KR", sans-serif';
+  var w = 0, gap = size * 0.5;
+  ids.forEach(function(id, i){
+    w += size * 0.62 + size * 0.28 + ctx.measureText(SCT.note(id).name).width + (i ? gap : 0);
+  });
+  return w;
+}
+function drawNoteRow(ctx, ids, x, cy, maxW, startSize){
+  var size = startSize;
+  while (size > 16 && measureNoteRow(ctx, ids, size) > maxW) size -= 1;
+  ctx.font = '600 ' + size + 'px Pretendard, "Noto Sans CJK KR", sans-serif';
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  var gap = size * 0.5, cur = x, end = x + maxW;
+  for (var i = 0; i < ids.length; i++){
+    var n = SCT.note(ids[i]);
+    var tw = ctx.measureText(n.name).width;
+    var iw = size * 0.62 + size * 0.28 + tw;
+    if (cur + iw > end){
+      ctx.fillStyle = '#69515E';
+      ctx.fillText('…', cur, cy + 1);
+      break;
+    }
+    ctx.fillStyle = n.color;
+    ctx.beginPath(); ctx.arc(cur + size * 0.31, cy, size * 0.31, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(113,47,77,.18)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = '#2B1F26';
+    ctx.fillText(n.name, cur + size * 0.62 + size * 0.28, cy + 1);
+    cur += iw + gap;
+  }
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+}
+
+function drawCard(){
+  if (!cardCv){ cardCv = $('#cardCv'); if (!cardCv) return; cardCtx = cardCv.getContext('2d'); }
+  if (!cardCtx) return;
+  var W = 1080, H = 1350;
+  var A = SCT.perfumeById(state.a), B = SCT.perfumeById(state.b);
+  if (!A || !B) return;
+  var sc = SCT.scorePair(state.a, state.b);
+  var ctx = cardCtx;
+  ctx.clearRect(0, 0, W, H);
+  /* 배경 — 샴페인 블러쉬 미스트 그라데이션 + 소프트 보케 */
+  ctx.fillStyle = '#FCF3F6'; ctx.fillRect(0, 0, W, H);
+  var bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#FCF3F6');
+  bg.addColorStop(.52, '#F7E9EE');
+  bg.addColorStop(1, '#F0DDE4');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  var aura = function(ax, ay, ar, rgb, alpha){
+    var ag = ctx.createRadialGradient(ax, ay, 0, ax, ay, ar);
+    ag.addColorStop(0, 'rgba(' + rgb + ',' + alpha + ')');
+    ag.addColorStop(1, 'rgba(' + rgb + ',0)');
+    ctx.fillStyle = ag;
+    ctx.beginPath(); ctx.arc(ax, ay, ar, 0, Math.PI * 2); ctx.fill();
+  };
+  aura(1010, 80, 470, '200,155,123', .20);
+  aura(90, 1270, 520, '218,168,186', .26);
+  aura(540, 150, 420, '255,255,255', .46);
+  aura(858, 302, 96, '200,155,123', .12);
+  aura(176, 348, 74, '218,168,186', .18);
+  aura(906, 1108, 118, '218,168,186', .16);
+  aura(214, 1112, 66, '200,155,123', .12);
+
+  /* 이중 헤어라인 로즈골드 포일 프레임 */
+  ctx.strokeStyle = '#C89B7B'; ctx.lineWidth = 2.5; ctx.strokeRect(40, 40, 1000, 1270);
+  ctx.strokeStyle = 'rgba(200,155,123,.45)'; ctx.lineWidth = 1.2; ctx.strokeRect(54, 54, 972, 1242);
+
+  drawSprig(ctx, 88, 118, 0.52, 104, 'rgba(184,134,99,.55)');
+  drawSprig(ctx, 992, 118, Math.PI - 0.52, 104, 'rgba(184,134,99,.55)');
+  drawSprig(ctx, 88, 1286, -0.52, 104, 'rgba(184,134,99,.55)');
+  drawSprig(ctx, 992, 1286, Math.PI + 0.52, 104, 'rgba(184,134,99,.55)');
+
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#7D5236'; ctx.font = '600 20px "JetBrains Mono", "Liberation Mono", monospace';
+  drawSpaced(ctx, 'CHAMPAGNE BLUSH · PERFUME ATELIER', 540, 112, 3.6);
+  ctx.strokeStyle = 'rgba(184,134,99,.55)'; ctx.lineWidth = 1.5;
+  line(ctx, 410, 130, 670, 130);
+  drawLeaf(ctx, 528, 130, 22, -0.5, '#B88663');
+  drawLeaf(ctx, 552, 130, 22, 0.5 + Math.PI, '#B88663');
+
+  ctx.fillStyle = '#2B1F26'; ctx.font = '700 74px Hahmlet, "Noto Serif CJK KR", serif';
+  fitText(ctx, A.short, 540, 232, 880, 74, 40);
+  ctx.fillStyle = '#B88663'; ctx.font = '500 38px "JetBrains Mono", "Liberation Mono", monospace';
+  ctx.fillText('×', 540, 280);
+  ctx.fillStyle = '#2B1F26'; ctx.font = '700 74px Hahmlet, "Noto Serif CJK KR", serif';
+  fitText(ctx, B.short, 540, 344, 880, 74, 40);
+
+  ctx.fillStyle = '#69515E'; ctx.font = '500 22px "JetBrains Mono", "Liberation Mono", monospace';
+  fitText(ctx, SCT.family(A.family).name + ' · ' + A.intensity + '   ×   ' + SCT.family(B.family).name + ' · ' + B.intensity, 540, 396, 880, 22, 15);
+  ctx.strokeStyle = 'rgba(113,47,77,.16)'; ctx.lineWidth = 1.2; line(ctx, 180, 422, 900, 422);
+
+  var baseY = 760, scale = 2.35;
+  drawBottle(ctx, 318, baseY, scale, A);
+  drawBottle(ctx, 762, baseY, scale, B);
+  ctx.strokeStyle = 'rgba(184,134,99,.45)'; ctx.lineWidth = 1.6; line(ctx, 238, 766, 842, 766);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#7D5236'; ctx.font = '600 21px "JetBrains Mono", "Liberation Mono", monospace';
+  ctx.fillText('1 · BASE', 318, 806);
+  ctx.fillText('2 · LAYER', 762, 806);
+  ctx.fillStyle = '#69515E'; ctx.font = '500 21px "JetBrains Mono", "Liberation Mono", monospace';
+  ctx.fillText(SCT.family(A.family).name + ' · ' + A.intensity, 318, 836);
+  ctx.fillText(SCT.family(B.family).name + ' · ' + B.intensity, 762, 836);
+
+  drawSeal(ctx, 540, 586, 76, sc.score, sc.tone);
+  ctx.fillStyle = '#712F4D'; ctx.font = '700 27px Hahmlet, "Noto Serif CJK KR", serif';
+  ctx.fillText(sc.gradeLabel, 540, 706);
+  ctx.fillStyle = '#69515E'; ctx.font = '500 19px "JetBrains Mono", "Liberation Mono", monospace';
+  ctx.fillText('조화 점수 ' + sc.score + ' / 100', 540, 734);
+
+  ctx.fillStyle = '#7D5236'; ctx.font = '600 20px "JetBrains Mono", "Liberation Mono", monospace';
+  drawSpaced(ctx, 'LAYERING PYRAMID', 540, 882, 3.6);
+  ctx.strokeStyle = 'rgba(184,134,99,.4)'; ctx.lineWidth = 1.3; line(ctx, 300, 894, 780, 894);
+
+  var rowY = 906, rowH = 76, gap = 10;
+  SCT.TIER_META.forEach(function(t, i){
+    var y = rowY + i * (rowH + gap);
+    roundRect(ctx, 96, y, 888, rowH, 14);
+    ctx.fillStyle = 'rgba(255,255,255,.94)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(113,47,77,.10)'; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#7D5236'; ctx.font = '600 17px "JetBrains Mono", "Liberation Mono", monospace';
+    ctx.fillText(t.en, 124, y + 31);
+    ctx.fillStyle = '#712F4D'; ctx.font = '600 22px Pretendard, "Noto Sans CJK KR", sans-serif';
+    ctx.fillText(t.ko, 124, y + 60);
+    ctx.strokeStyle = 'rgba(113,47,77,.12)'; ctx.lineWidth = 1; line(ctx, 232, y + 16, 232, y + rowH - 16);
+    var ids = SCT.mergedTier(state.a, state.b, t.id);
+    drawNoteRow(ctx, ids, 252, y + rowH / 2, 708, 26);
+  });
+
+  var seasonNames = sc.seasonTop.map(function(s){ return s.name; }).join(' · ');
+  var tpoNames = sc.tpoTop.slice(0, 2).map(function(t){ return t.short; }).join(' · ');
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#2B1F26'; ctx.font = '600 23px Pretendard, "Noto Sans CJK KR", sans-serif';
+  fitText(ctx, '추천 계절  ' + seasonNames + '      어울리는 순간  ' + tpoNames, 540, 1184, 880, 23, 16);
+  ctx.fillStyle = '#712F4D'; ctx.font = '700 32px Hahmlet, "Noto Serif CJK KR", serif';
+  fitText(ctx, '예상 무드 · ' + sc.mood, 540, 1232, 880, 32, 22);
+  ctx.fillStyle = '#69515E'; ctx.font = '400 18px Pretendard, "Noto Sans CJK KR", sans-serif';
+  fitText(ctx, '개인 피부 체취·온도·분사량에 따라 실제 발향과 다를 수 있는 참고용 가이드예요', 540, 1276, 900, 18, 13);
+}
+
+/* =====================================================================
+   이벤트 바인딩
+   ===================================================================== */
+function bind(){
+  $('#btnTheme').addEventListener('click', toggleTheme);
+  $('.tabbar').addEventListener('click', function(e){
+    var t = closest(e.target, '.tab');
+    if (t) setTab(t.getAttribute('data-go'));
+  });
+  $('#famChips').addEventListener('click', function(e){
+    var c = closest(e.target, '.famChip');
+    if (!c) return;
+    state.family = c.getAttribute('data-family');
+    renderLibrary();
+  });
+  $('#tpoChips').addEventListener('click', function(e){
+    var c = closest(e.target, '.tpoChip');
+    if (!c) return;
+    state.tpo = c.getAttribute('data-tpo');
+    renderLibrary();
+  });
+  $('#pGrid').addEventListener('click', function(e){
+    var el = closest(e.target, '[data-act]');
+    if (!el) return;
+    var act = el.getAttribute('data-act'), id = el.getAttribute('data-id');
+    if (act === 'toggle') toggleDetail(id);
+    else if (act === 'shelf') toggleShelf(id);
+    else if (act === 'base') setSlot('base', id);
+    else if (act === 'layer') setSlot('layer', id);
+  });
+  $('#tpoRec').addEventListener('click', function(e){
+    var b = closest(e.target, '#tpoApply');
+    if (!b) return;
+    applyPair(b.getAttribute('data-a'), b.getAttribute('data-b'), { tab: 'layer', toast: '추천 조합을 불러왔어요' });
+  });
+  $('#btnResetFilter').addEventListener('click', function(){
+    state.family = 'all'; state.tpo = 'all';
+    renderLibrary();
+  });
+  $('#presetChips').addEventListener('click', function(e){
+    var c = closest(e.target, '.presetChip');
+    if (c) applyPreset(c.getAttribute('data-preset'));
+  });
+  $('#slotBase').addEventListener('click', function(){ openPicker('base'); });
+  $('#slotLayer').addEventListener('click', function(){ openPicker('layer'); });
+  $('#pickerClose').addEventListener('click', closePicker);
+  $('#picker').addEventListener('click', function(e){ if (e.target === $('#picker')) closePicker(); });
+  $('#pickList').addEventListener('click', function(e){
+    var r = closest(e.target, '.pickRow');
+    if (!r) return;
+    var id = r.getAttribute('data-id');
+    var mode = state.pickerMode;
+    closePicker();
+    setSlot(mode === 'base' ? 'base' : 'layer', id);
+  });
+  $('#btnFav').addEventListener('click', toggleFav);
+  $('#btnSwap').addEventListener('click', swapSlots);
+  $('#btnToBoard').addEventListener('click', function(){
+    if (!isDesktop()) setTab('card', true);
+    drawCard();
+    window.scrollTo(0, 0);
+    toast('보드에 이 조합을 담았어요');
+  });
+  $('#btnPng').addEventListener('click', saveBoardPng);
+  $('#btnAddCustom').addEventListener('click', toggleCustomForm);
+  $('#cfCancel').addEventListener('click', closeCustomForm);
+  $('#customForm').addEventListener('submit', function(e){ e.preventDefault(); saveCustom(); });
+  $('#shelfList').addEventListener('click', function(e){
+    var el = closest(e.target, '[data-act]');
+    if (!el) return;
+    var act = el.getAttribute('data-act'), id = el.getAttribute('data-id');
+    if (act === 'shelfDel') deleteShelf(id);
+    else if (act === 'shelfBase') setSlot('base', id, { tab: 'layer' });
+    else if (act === 'shelfLayer') setSlot('layer', id, { tab: 'layer' });
+  });
+  $('#favList').addEventListener('click', function(e){
+    var el = closest(e.target, '[data-act]');
+    if (!el) return;
+    var act = el.getAttribute('data-act'), id = el.getAttribute('data-id');
+    if (act === 'favLoad') loadFav(id);
+    else if (act === 'favDel') deleteFav(id);
+  });
+  $('#btnGoLibrary').addEventListener('click', function(){ setTab('library'); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !$('#picker').hidden) closePicker();
+  });
+}
+
+function init(){
+  loadState();
+  applyThemeDOM();
+  ensureBottleDefs();
+  renderChips();
+  bind();
+  renderLibrary();
+  renderLayer();
+  renderShelf();
+  renderFavs();
+  document.documentElement.classList.remove('is-boot');
+  window.__ready = true;
+}
+
+window.SCT = SCT;
+window.__SCT = SCT;
+window.__sct = {
+  state: function(){
+    var sc = SCT.scorePair(state.a, state.b);
+    return {
+      a: state.a, b: state.b, family: state.family, tpo: state.tpo, tab: state.tab, theme: state.theme,
+      score: sc.score, tone: sc.tone, label: sc.gradeLabel, mood: sc.mood,
+      warnings: sc.warnings.map(function(w){ return w.kind; }),
+      spots: sc.spots.map(function(s){ return s.name; }),
+      shared: sc.shared.slice(),
+      sharedNames: sc.shared.map(function(id){ return SCT.note(id).name; }),
+      seasons: sc.seasons,
+      bestSeason: sc.bestSeason,
+      tpoTop: sc.tpoTop.map(function(t){ return t.id; }),
+      expanded: Object.keys(state.expanded).filter(function(k){ return !!state.expanded[k]; }),
+      shelf: Object.keys(state.shelf),
+      custom: state.custom.slice(),
+      favs: state.favs.map(function(f){ return { id: f.id, a: f.a, b: f.b }; })
+    };
+  },
+  score: function(){ return SCT.scorePair(state.a, state.b); },
+  filtered: function(){ return SCT.filterPerfumes(state.family, state.tpo); },
+  allIds: function(){ return SCT.allPerfumes().map(function(p){ return p.id; }); },
+  setPair: function(a, b){ applyPair(a, b, {}); },
+  tpoBest: function(id){ return SCT.bestPairForTpo(id); }
+};
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+
+})();
+</script>
+</body>
+</html>
