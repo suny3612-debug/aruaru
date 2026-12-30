@@ -875,11 +875,20 @@ html[data-theme="dark"] .paletteBtn{ background:var(--card); }
 .segMode{ width:100%; }
 .segMode button{ flex:1 1 0; padding:0 10px; }
 .autoChip{
-  display:flex; align-items:center; justify-content:center; min-height:44px; padding:6px 12px; border-radius:14px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; width:100%; max-width:100%; min-height:44px; padding:8px 12px; border-radius:14px;
   border:1px dashed var(--accent); background:var(--accent-soft); color:var(--accent-ink);
-  font-size:11.5px; font-weight:700; line-height:1.35; text-align:center; cursor:pointer; font-family:inherit;
+  font-size:11.5px; font-weight:700; line-height:1.4; text-align:center; cursor:pointer; font-family:inherit;
+  white-space:normal; word-break:keep-all; overflow-wrap:anywhere;
 }
-.autoChip b{ text-decoration:underline; margin-left:4px; }
+.autoChipMsg{ display:block; max-width:100%; }
+.autoChip b{ display:inline-block; text-decoration:underline; text-underline-offset:2px; margin-left:0; }
+.freeNote{
+  display:flex; align-items:flex-start; gap:6px; margin:0; padding:0 4px;
+  font-size:11.5px; font-weight:600; color:var(--muted); line-height:1.5; letter-spacing:-.01em;
+  word-break:keep-all; overflow-wrap:anywhere;
+}
+.freeNote svg{ width:13px; height:13px; flex:none; margin-top:3px; color:var(--accent-ink); }
+.freeNote span{ min-width:0; }
 .photoStage{ position:relative; width:100%; border-radius:24px; overflow:hidden; border:1px solid var(--hairline); box-shadow:var(--shadow-2); background:var(--stage-2); }
 .photoViewport{
   position:relative; width:100%; aspect-ratio:3 / 4; overflow:hidden; background:radial-gradient(120% 92% at 50% 36%, var(--stage-1) 0%, var(--stage-2) 52%, var(--stage-3) 100%);
@@ -1154,7 +1163,8 @@ html[data-theme="dark"] .flatBoard{ background:linear-gradient(180deg, var(--sur
               <button type="button" role="tab" data-stage="photo" id="stagePhotoBtn" aria-selected="true" aria-controls="photoStage">실착 화보</button>
               <button type="button" role="tab" data-stage="board" id="stageBoardBtn" aria-selected="false" aria-controls="boardStage">5피스 코디 보드</button>
             </div>
-            <button type="button" class="autoChip" id="autoChip" hidden>자유 조합 · 5피스 보드로 표시 중 · <b>화보 30종 보기</b></button>
+            <p class="freeNote" id="freeNote" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg><span>직접 바꾼 조합은 AI 서버 없이 실시간 착용이 어려워 5피스 보드로 표시돼요 · 30종 화보 중 고르려면 아래를 탭하세요</span></p>
+            <button type="button" class="autoChip" id="autoChip" hidden><span class="autoChipMsg">직접 고른 조합은 5피스 보드로 보여드려요 · 무료 오프라인이라 실착 화보는 대표 30종만 제공돼요</span><b>실착 화보 30종 보기</b></button>
           </div>
 
           <!-- A. 실착 화보 — 풀프레임 편집샵 스튜디오 화보 + 핀치/드래그/휠 줌 -->
@@ -2983,7 +2993,9 @@ function updateStage(){
   var chip = $('#autoChip');
   var showChip = (!me && view === 'board' && !hasRealPhoto(ex));
   chip.hidden = !showChip;
-  if (showChip) chip.innerHTML = '자유 조합 · 5피스 보드로 표시 중 · <b>화보 30종 보기</b>';
+  if (showChip) chip.innerHTML = '<span class="autoChipMsg">직접 고른 조합은 5피스 보드로 보여드려요 · 무료 오프라인이라 실착 화보는 대표 30종만 제공돼요</span><b>실착 화보 30종 보기</b>';
+  var freeNote = $('#freeNote');
+  if (freeNote) freeNote.hidden = !showChip;
   $$('#genderSeg button').forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-gender') === state.gender ? 'true' : 'false'); });
   var pb = $('#photoBoardBtn');
   if (pb){
@@ -3020,7 +3032,9 @@ function setStageView(mode){
     toast('실착 화보 «' + ex.name + '» 로 돌아왔어요');
   } else {
     var first = WD.EXAMPLES.filter(function(e){ return e.gender === state.gender; })[0] || WD.EXAMPLES[0];
-    applyExample(first);
+    applyExampleInternal(first, false);
+    renderToday();
+    toast('실착 화보 «' + first.name + '» 로 전환했어요 · 자유 조합 착용 화보는 대표 30종만 제공돼요');
   }
 }
 
@@ -3745,7 +3759,7 @@ function fitItemToModel(id){
   closeSheet();
   renderToday();
   setTab('today');
-  toast('«' + it.name + '»' + WD.competence.josa(it.name, '을/를') + ' 5피스 코디 보드에 담았어요 — 피스를 탭해 색을 바꿀 수 있어요');
+  toast('«' + it.name + '»' + WD.competence.josa(it.name, '을/를') + ' 5피스 보드에 담았어요 · 대표 실착 화보 30종 외 조합은 보드로 보여드려요');
 }
 function fitDraftItem(){
   readItemForm();
@@ -3764,7 +3778,7 @@ function fitDraftItem(){
   applyItemToLook(saved);
   renderToday();
   setTab('today');
-  toast('«' + saved.name + '»' + WD.competence.josa(saved.name, '을/를') + ' 5피스 코디 보드에 담았어요');
+  toast('«' + saved.name + '»' + WD.competence.josa(saved.name, '을/를') + ' 5피스 보드에 담았어요 · 대표 실착 화보 30종 외 조합은 보드로 보여드려요');
 }
 function nearestColorId(hex){
   var t = WD.competence.rgbToHsl.apply(null, hexToRgb(hex));
