@@ -1,0 +1,26 @@
+{
+ "name": "제안서 요구사항 추적표 — RFP 번호 자동 매칭 — ARUARU",
+ "short_name": "요구사항 추적표",
+ "description": "RFP 원문 붙여넣기 → 요구사항 코드·유형·중요도 자동 추출 · 충족률 대시보드 · 필수 누락 경고 · 감점 부검 · CSV·Markdown·A4 PNG 내보내기. 로그인·설치·광고 없이 100% 무료.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "theme_color": "#0F2744",
+ "background_color": "#F6F8FB",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
