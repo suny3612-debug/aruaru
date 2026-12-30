@@ -1,6 +1,6 @@
 /* 향수 노트 & 레이어링 아틀리에 — 오프라인 캐시 Service Worker (ARUARU / GitHub Pages 전용 · 2026-12-30)
    동일 출처 + 자기 스코프(/aruaru/scent-atelier/) 안의 파일만 캐시 · 외부 요청 0건 · ?src=... 쿼리도 캐시 index.html 로 안전 응답 */
-const CACHE = 'aruaru-scent-v1';
+const CACHE = 'aruaru-scent-v2';
 const BASE = new URL('./', self.location.href).pathname;
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 

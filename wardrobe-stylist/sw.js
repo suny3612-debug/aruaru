@@ -1,6 +1,6 @@
 /* 옷장 코디·컬러 조합 플래너 — 오프라인 캐시 Service Worker (ARUARU / GitHub Pages 전용)
    동일 출처 파일만 캐시 · 외부 요청 0건 · ?src=... 쿼리도 캐시 index.html 로 안전 응답 */
-const CACHE = 'aruaru-wardrobe-v4';
+const CACHE = 'aruaru-wardrobe-v5';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './wardrobe_3d_icon_192.png', './wardrobe_3d_icon_512.png', './wardrobe_3d_icon_180.png'];
 
 self.addEventListener('install', function(event){

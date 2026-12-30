@@ -1,8 +1,8 @@
 /* ARUARU 무료 웹툴 13종 — 포털 전용 Service Worker (GitHub Pages /aruaru/ 루트 · 2026-12-30)
    ※ 포털 자체 리소스(./, index.html, manifest, icon-*, og/portal.png)만 캐시/제어
    ※ 하위 앱(/aruaru/<app>/)·그 밖의 경로 요청은 respondWith 하지 않고 브라우저 네트워크로 패스스루
-     → 각 앱의 독립 스코프 SW(aruaru-<app>-v1)와 충돌하지 않음 */
-const CACHE = 'aruaru-portal-v1';
+     → 각 앱의 독립 스코프 SW(aruaru-<app>-v2)와 충돌하지 않음 */
+const CACHE = 'aruaru-portal-v2';
 const BASE = new URL('./', self.location.href).pathname; /* 예: /aruaru/ */
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './og/portal.png'];
 const OWN = [BASE, BASE + 'index.html', BASE + 'manifest.webmanifest', BASE + 'icon-192.png', BASE + 'icon-512.png', BASE + 'apple-touch-icon.png', BASE + 'og/portal.png'];
