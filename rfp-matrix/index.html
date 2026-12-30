@@ -231,9 +231,25 @@ html[data-mode="dark"] .icMoon{ display:none; }
 .row.st-miss .stBtn{ background:var(--miss-soft); color:var(--miss-ink); border-color:var(--miss); }
 .row.st-off .stBtn{ background:var(--off-soft); color:var(--off-ink); border-color:var(--off); }
 .stMiss{ border-style:dashed; }
-.rowMain{ flex:1; min-width:0; display:flex; flex-direction:column; gap:4px; text-align:left; padding:0; border-radius:8px; }
+.rowBody{ flex:1; min-width:0; display:flex; flex-direction:column; gap:4px; }
+.rowMain{ display:flex; flex-direction:column; gap:4px; justify-content:center; text-align:left; padding:0; border-radius:8px; min-height:44px; }
 .rowMain:active{ opacity:.82; }
 .rowTop{ display:flex; flex-wrap:wrap; gap:4px 5px; align-items:center; }
+.rowTop .codeBtn, .rowTop .refChip{ margin-top:-9px; margin-bottom:-9px; }
+.codeBtn{ display:inline-flex; align-items:center; min-height:44px; min-width:44px; padding:0; border-radius:8px; }
+.codeBtn:active .code{ opacity:.75; }
+.refChip{ display:inline-flex; align-items:center; min-height:44px; padding:0; border-radius:999px; }
+.refPill{
+  display:inline-flex; align-items:center; gap:4px; min-height:24px; padding:0 9px; border-radius:999px;
+  border:1px solid var(--hairline-strong); background:var(--surface); color:var(--ink2);
+  font-size:11px; font-weight:800; letter-spacing:-.01em; white-space:nowrap;
+}
+.refPill .ic{ width:13px; height:13px; }
+.refChip:active .refPill{ transform:scale(.95); }
+.refChip.ok .refPill{ background:var(--ok-soft); border-color:var(--ok); color:var(--ok-ink); }
+.refChip.part .refPill{ background:var(--part-soft); border-color:var(--part); color:var(--part-ink); }
+@keyframes refPulse{ 0%{ box-shadow:0 0 0 0 var(--part); } 70%{ box-shadow:0 0 0 5px transparent; } 100%{ box-shadow:0 0 0 0 transparent; } }
+.refChip.part .refPill{ animation:refPulse 1.7s ease-in-out 2; }
 .code{ font-family:var(--font-mono); font-size:11.5px; font-weight:700; color:var(--ink); background:var(--surface); border:1px solid var(--hairline); padding:1px 6px; border-radius:6px; letter-spacing:.01em; }
 .badge{ font-size:10.5px; font-weight:800; padding:1px 6px; border-radius:5px; line-height:1.55; white-space:nowrap; }
 .imp-must{ background:var(--miss-soft); color:var(--miss-ink); }
@@ -472,6 +488,41 @@ html[data-mode="dark"] .icMoon{ display:none; }
 .restoreSum{ display:flex; flex-direction:column; gap:4px; padding:11px 12px; border-radius:12px; background:var(--surface); border:1px solid var(--hairline); font-size:12.5px; }
 .restoreSum b{ font-family:var(--font-mono); }
 
+/* ── v1.1 등장 위치 모아보기 시트 ── */
+.refHead{ display:flex; flex-direction:column; gap:5px; }
+.refTitle{ font-size:13.5px; font-weight:600; line-height:1.45; color:var(--ink); overflow-wrap:anywhere; }
+.refSum{ display:flex; align-items:center; gap:7px; flex-wrap:wrap; padding:9px 11px; border-radius:12px; background:var(--surface); border:1px solid var(--hairline); color:var(--ink2); font-size:12px; }
+.refSum .ic{ width:16px; height:16px; flex:none; }
+.refSum b{ font-size:13px; font-weight:800; color:var(--ink); }
+.refSum.sumOk{ background:var(--ok-soft); border-color:var(--ok); color:var(--ok-ink); }
+.refSum.sumOk b{ color:var(--ok-ink); }
+.refSum.sumPart{ background:var(--part-soft); border-color:var(--part); color:var(--part-ink); }
+.refSum.sumPart b{ color:var(--part-ink); }
+.refSumTag{ margin-left:auto; font-size:11px; font-weight:800; }
+.refList{ display:flex; flex-direction:column; gap:6px; }
+.refRow{ display:flex; align-items:center; gap:8px; padding:8px 9px; border:1px solid var(--hairline); border-radius:12px; background:var(--card); min-width:0; }
+.refRow.isCk{ border-color:var(--ok); box-shadow:inset 4px 0 0 var(--ok); }
+.refMain{ flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; }
+.refLine1{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 5px; }
+.refIdx{ width:18px; height:18px; border-radius:50%; background:var(--surface); color:var(--ink2); font-family:var(--font-mono); font-size:10px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+.refPage{ font-family:var(--font-mono); font-size:12px; font-weight:700; color:var(--ink); }
+.refPageMiss{ color:var(--ink2); }
+.refPlace{ font-size:10.5px; font-weight:800; padding:1px 7px; border-radius:999px; border:1px solid var(--hairline-strong); color:var(--ink2); background:var(--surface); }
+.refCkTag{ font-size:10.5px; font-weight:800; padding:1px 7px; border-radius:999px; background:var(--ok); color:var(--ink-on); }
+.refMemo{ font-size:12px; color:var(--ink2); line-height:1.45; overflow-wrap:anywhere; }
+.refChk{ flex:none; display:inline-flex; align-items:center; gap:4px; min-height:var(--tap); min-width:var(--tap); padding:0 9px; border-radius:10px; border:1px solid var(--hairline-strong); background:var(--card); color:var(--ink2); font-size:11.5px; font-weight:800; white-space:nowrap; }
+.refChk .ic{ width:14px; height:14px; }
+.refChk[aria-pressed="true"]{ background:var(--ok); border-color:var(--ok); color:var(--ink-on); }
+.refChk:active{ transform:scale(.96); }
+.refDel{ flex:none; min-height:var(--tap); min-width:var(--tap); padding:0 8px; border-radius:10px; border:1px solid var(--hairline-strong); background:var(--card); color:var(--miss-ink); font-size:11.5px; font-weight:800; white-space:nowrap; }
+.refDel.armed{ background:var(--miss); border-color:var(--miss); color:var(--ink-on); }
+.refDel:active{ transform:scale(.97); }
+.refAdd{ display:flex; flex-direction:column; gap:8px; padding:11px 12px; border-radius:14px; border:1px dashed var(--hairline-strong); background:var(--surface); }
+.refAddTitle{ display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:800; color:var(--ink); }
+.refAddTitle .ic{ width:15px; height:15px; color:var(--accent-ink); }
+.refAdd .segBtn{ min-width:44px; padding:0 11px; }
+.audRatio{ flex:none; font-family:var(--font-mono); font-size:11px; font-weight:700; padding:2px 7px; border-radius:99px; background:var(--part-soft); color:var(--part-ink); }
+
 /* ── 토스트 ── */
 .toast{
   position:fixed; left:50%; bottom:calc(78px + env(safe-area-inset-bottom)); z-index:95; transform:translate(-50%,14px); opacity:0;
@@ -507,6 +558,9 @@ html[data-mode="dark"] .icMoon{ display:none; }
   .desk{ padding-left:10px; padding-right:10px; }
   .barInner{ padding-left:10px; padding-right:10px; }
   .catRow{ grid-template-columns:38px minmax(0,1fr) 84px; }
+  .refRow{ flex-wrap:wrap; }
+  .refMain{ flex:1 1 100%; }
+  .refChk{ flex:1; justify-content:center; }
 }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
@@ -582,6 +636,8 @@ html[data-mode="dark"] .icMoon{ display:none; }
   <symbol id="i-table" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="15" rx="2.6"/><path d="M4 9.5h16M4 14.5h16M9.5 4.5v15"/></symbol>
   <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
   <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.2A2.2 2.2 0 0 1 5.7 5h3.6l2 2.3h7a2.2 2.2 0 0 1 2.2 2.2v7.3a2.2 2.2 0 0 1-2.2 2.2H5.7a2.2 2.2 0 0 1-2.2-2.2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 0 1-13.2 4.9"/><path d="M4.5 12a7.5 7.5 0 0 1 13.2-4.9"/><path d="M17.9 3.4v3.9h-3.9"/><path d="M6.1 20.6v-3.9h3.9"/></symbol>
 </svg>
 
 <header class="appbar">
@@ -815,6 +871,12 @@ RT.PREFIX_CAT = { SFR: '기능', FUN: '기능', FR: '기능', FNC: '기능', GRP
 RT.STATUS_ICON = { '충족': 'check', '부분': 'half', '미충족': 'x', '제외': 'minus' };
 RT.CAT_ICON = { '기능': 'matrix', '성능': 'audit', '보안': 'audit', '운영': 'folder', '일반': 'page' };
 
+/* ── v1.1 다중 등장 위치(refs) 도메인 상수 ── */
+RT.PLACES = ['본문', '표', '요약', '도식', '별첨', '발표'];
+RT.REFS_MAX = 20;
+RT.REF_MEMO_MAX = 80;
+RT.KEYVAL_MAX = 80;
+
 function pad3(n){ var s = String(n); while (s.length < 3) s = '0' + s; return s; }
 RT.pad3 = pad3;
 
@@ -843,7 +905,9 @@ RT.makeItem = function(o){
     section: o.section || '',
     owner: o.owner || '',
     eval: o.eval || '',
-    note: o.note || ''
+    note: o.note || '',
+    keyval: RT.sanText(o.keyval, RT.KEYVAL_MAX),
+    refs: RT.sanRefs(o.refs)
   };
 };
 
@@ -902,17 +966,66 @@ var S3 = [
   ['OPS-01', '마이그레이션 계획·운영 매뉴얼·관리자 교육 2회', '운영', '권장', '충족', '64', '6.1 이행', 'PMO', '', '이행 일정은 착수 보고회에서 확정']
 ];
 
-function buildSample(pid, rows){
+/* v1.1 — 대표 요구사항의 다중 등장 위치(refs) + 기준값 메모(가상 예시)
+   SFR-001 3/3 완료 · PER-001 1/3 (주의: 다중 위치 동기화 미확인) · SEC-001 0/2 · SFR-005 2/2 완료 */
+var S1_REFS = {
+  'SFR-001': { keyval: '소셜 로그인 3종(카카오·네이버·구글)', refs: [
+    { page: '8', place: '요약', memo: '제안 요약 — 회원가입·로그인 흐름', checked: true },
+    { page: '42', place: '본문', memo: '3.1 회원·인증 절차 및 화면 설계', checked: true },
+    { page: '67', place: '표', memo: '3.6 기능 요구사항 대응표', checked: true }
+  ] },
+  'PER-001': { keyval: '동시접속 5,000명 · 평균 응답 2초 이내', refs: [
+    { page: '12', place: '요약', memo: '제안 요약 — 성능 목표 수치', checked: true },
+    { page: '54', place: '본문', memo: '4.1 성능 설계 — 부하 분산 구성', checked: false },
+    { page: '81', place: '표', memo: '4.1 성능 요구사항 대응표', checked: false }
+  ] },
+  'SEC-001': { keyval: 'TLS 1.2 이상 · 민감정보 암호화', refs: [
+    { page: '19', place: '요약', memo: '보안 대응 요약', checked: false },
+    { page: '92', place: '본문', memo: '5.1 보안 — 암호화 저장·전송', checked: false }
+  ] },
+  'SFR-005': { keyval: 'Android·iOS·반응형 웹 동시 제공', refs: [
+    { page: '38', place: '본문', memo: '3.0 서비스 개요 — 지원 플랫폼', checked: true },
+    { page: '68', place: '도식', memo: '3.6 시스템 구성도 — 앱·웹 계층', checked: true }
+  ] }
+};
+var S2_REFS = {
+  'REQ-101': { keyval: '의도 분류 정확도 90% 이상', refs: [
+    { page: '24', place: '본문', memo: '3.1 챗봇 자연어 이해', checked: true },
+    { page: '45', place: '요약', memo: '제안 요약 — 성능 지표', checked: true }
+  ] },
+  'SEC-302': { keyval: '상담 녹취·대화 로그 보관 후 파기', refs: [
+    { page: '69', place: '본문', memo: '5.2 로그 보관·파기 절차', checked: false },
+    { page: '75', place: '별첨', memo: '별첨 2. 개인정보 처리방침', checked: false }
+  ] }
+};
+var S3_REFS = {
+  'GRP-03': { keyval: 'ERP 연동 API 24종', refs: [
+    { page: '27', place: '본문', memo: '3.3 ERP 연동 인터페이스', checked: true },
+    { page: '49', place: '표', memo: '4.1 연동 API 목록표', checked: true }
+  ] },
+  'PRF-01': { keyval: '전사 3,000명 동시 접속 · 2초 이내', refs: [
+    { page: '48', place: '본문', memo: '4.1 성능 — 동시 접속 기준', checked: true },
+    { page: '52', place: '도식', memo: '4.2 부하 분산 구성도', checked: true }
+  ] }
+};
+
+function buildSample(pid, rows, refMap){
   return rows.map(function(r, i){
-    return { id: pid.replace('sample0', 's') + '-' + pad3(i + 1), code: r[0], title: r[1], cat: r[2], imp: r[3], status: r[4],
-      page: r[5], section: r[6], owner: r[7], eval: r[8], note: r[9] || '' };
+    var it = { id: pid.replace('sample0', 's') + '-' + pad3(i + 1), code: r[0], title: r[1], cat: r[2], imp: r[3], status: r[4],
+      page: r[5], section: r[6], owner: r[7], eval: r[8], note: r[9] || '', keyval: '', refs: [] };
+    var ex = refMap && refMap[r[0]];
+    if (ex){
+      it.keyval = ex.keyval || '';
+      it.refs = ex.refs.map(function(x){ return { page: x.page, place: x.place, memo: x.memo, checked: !!x.checked }; });
+    }
+    return it;
   });
 }
 
 RT.SAMPLES = [
-  { id: 'sample01', name: '공공 스마트 관광 플랫폼 구축 제안', client: '지역관광진흥원 (가상)', due: '2027-01-16', updatedAt: 0, items: buildSample('sample01', S1) },
-  { id: 'sample02', name: '대기업 AI 고객센터 고도화 RFP', client: '한빛금융그룹 디지털전략팀 (가상)', due: '2027-02-05', updatedAt: 0, items: buildSample('sample02', S2) },
-  { id: 'sample03', name: '사내 그룹웨어 리뉴얼 제안서', client: '미래산업 인사총무팀 (가상)', due: '2027-01-30', updatedAt: 0, items: buildSample('sample03', S3) }
+  { id: 'sample01', name: '공공 스마트 관광 플랫폼 구축 제안', client: '지역관광진흥원 (가상)', due: '2027-01-16', updatedAt: 0, items: buildSample('sample01', S1, S1_REFS) },
+  { id: 'sample02', name: '대기업 AI 고객센터 고도화 RFP', client: '한빛금융그룹 디지털전략팀 (가상)', due: '2027-02-05', updatedAt: 0, items: buildSample('sample02', S2, S2_REFS) },
+  { id: 'sample03', name: '사내 그룹웨어 리뉴얼 제안서', client: '미래산업 인사총무팀 (가상)', due: '2027-01-30', updatedAt: 0, items: buildSample('sample03', S3, S3_REFS) }
 ];
 RT.sampleMeta = function(s){ return { id: s.id, name: s.name, client: s.client, due: s.due, updatedAt: s.updatedAt || 0 }; };
 RT.sampleById = function(pid){
@@ -922,7 +1035,10 @@ RT.sampleById = function(pid){
 RT.sampleItems = function(pid){
   var s = RT.sampleById(pid);
   if (!s) return [];
-  return s.items.map(function(it){ return { id: it.id, code: it.code, title: it.title, cat: it.cat, imp: it.imp, status: it.status, page: it.page, section: it.section, owner: it.owner, eval: it.eval, note: it.note }; });
+  return s.items.map(function(it){
+    return { id: it.id, code: it.code, title: it.title, cat: it.cat, imp: it.imp, status: it.status, page: it.page, section: it.section, owner: it.owner, eval: it.eval, note: it.note,
+      keyval: it.keyval || '', refs: (it.refs || []).map(function(r){ return RT.makeRef(r); }) };
+  });
 };
 
 RT.SAMPLE_RFP = [
@@ -1118,11 +1234,50 @@ RT.byOwner = function(items){
   }).sort(function(a, b){ return a.rate - b.rate || b.total - a.total || (a.owner < b.owner ? -1 : a.owner > b.owner ? 1 : 0); });
 };
 
+/* ── v1.1 다중 등장 위치(refs) 헬퍼 ── */
+RT.refsOf = function(it){
+  return (it && Array.isArray(it.refs)) ? it.refs : [];
+};
+RT.refsStat = function(it){
+  var refs = RT.refsOf(it), ck = 0;
+  refs.forEach(function(r){ if (r && r.checked) ck++; });
+  return { n: refs.length, checked: ck };
+};
+/* 대표 쪽수 동기화 — 기존 page 가 refs 안에 있으면 유지, 없으면 첫 ref 쪽수로 */
+RT.repPage = function(it){
+  if (!it) return '';
+  var cur = String(it.page || '').trim();
+  var refs = RT.refsOf(it), i;
+  if (!refs.length) return cur;
+  if (cur){ for (i = 0; i < refs.length; i++) if (String(refs[i].page || '').trim() === cur) return cur; }
+  for (i = 0; i < refs.length; i++) if (String(refs[i].page || '').trim()) return String(refs[i].page).trim();
+  return cur;
+};
+RT.syncRefPage = function(it){
+  if (!it) return;
+  var p = RT.repPage(it);
+  if (p) it.page = p;
+};
+/* 등장 위치 전체 표기 — CSV · Markdown · Tab 공용 (p.12 요약(✓) | p.54 본문 | p.81 표) */
+RT.refsText = function(it){
+  return RT.refsOf(it).map(function(r){
+    return (r.page ? ('p.' + r.page) : '쪽수 미지정') + ' ' + (r.place || '본문') + (r.checked ? '(✓)' : '');
+  }).join(' | ');
+};
+
 /* ── 감점 부검 (제출 전 최종 점검) ── */
 RT.audit = function(items){
   items = items || [];
   var mustMiss = items.filter(function(it){ return it.imp === '필수' && it.status === '미충족'; });
   var mustPage = items.filter(function(it){ return it.imp === '필수' && it.status !== '제외' && it.status !== '미충족' && !String(it.page || '').trim(); });
+  /* 다중 위치 동기화 미확인 — 2곳 이상 등장하는데 일부만 확인(0 < checked < refs.length) → 한쪽만 고치고 빼먹은 위험 */
+  var syncMiss = items.filter(function(it){
+    var refs = RT.refsOf(it);
+    if (refs.length < 2) return false;
+    var ck = 0;
+    refs.forEach(function(r){ if (r && r.checked) ck++; });
+    return ck >= 1 && ck < refs.length;
+  });
   var pageBlank = items.filter(function(it){ return it.status !== '제외' && !String(it.page || '').trim(); });
   var byPage = {};
   items.forEach(function(it){
@@ -1140,6 +1295,7 @@ RT.audit = function(items){
   var groups = [
     { key: 'mustMiss', title: '필수 요구사항 미충족', sev: 'high', items: mustMiss },
     { key: 'mustPage', title: '필수 요구사항 쪽수 미기재', sev: 'high', items: mustPage },
+    { key: 'syncMiss', title: '다중 위치 동기화 미확인', sev: 'high', items: syncMiss },
     { key: 'pageBlank', title: '제안서 쪽수 빈칸', sev: 'mid', items: pageBlank },
     { key: 'dupPage', title: '중복 쪽수 경고', sev: 'mid', items: [], dups: dups },
     { key: 'evalMiss', title: '평가 배점 연결 미확인', sev: 'low', items: evalMiss }
@@ -1201,10 +1357,10 @@ RT.csvCell = function(v){
   return s;
 };
 RT.toCSV = function(items){
-  var head = ['연번', '요구사항 코드', '요구사항', '분류', '중요도', '대응 상태', '제안서 쪽수', '목차/섹션', '담당자', '평가 배점', '비고'];
+  var head = ['연번', '요구사항 코드', '요구사항', '분류', '중요도', '대응 상태', '제안서 쪽수', '목차/섹션', '담당자', '평가 배점', '비고', '등장 위치(전체)'];
   var rows = [head];
   (items || []).forEach(function(it, i){
-    rows.push([String(i + 1), it.code, it.title, it.cat, it.imp, it.status, it.page ? ('p.' + it.page) : '', it.section, it.owner, it.eval, it.note]);
+    rows.push([String(i + 1), it.code, it.title, it.cat, it.imp, it.status, it.page ? ('p.' + it.page) : '', it.section, it.owner, it.eval, it.note, RT.refsText(it)]);
   });
   return '\ufeff' + rows.map(function(r){ return r.map(RT.csvCell).join(','); }).join('\r\n') + '\r\n';
 };
@@ -1217,18 +1373,18 @@ RT.toMarkdown = function(project, items, stats){
   if (stats.alerts.length) lines.push('- 필수 누락 **' + stats.alerts.length + '건**: ' + stats.alerts.map(function(it){ return it.code; }).join(', '));
   else lines.push('- 필수 누락 **0건**');
   lines.push('');
-  lines.push('| 코드 | 요구사항 | 분류 | 중요도 | 대응 상태 | 쪽수 | 섹션 | 담당자 |');
-  lines.push('|---|---|---|---|---|---|---|---|');
+  lines.push('| 코드 | 요구사항 | 분류 | 중요도 | 대응 상태 | 쪽수 | 섹션 | 담당자 | 등장 위치 |');
+  lines.push('|---|---|---|---|---|---|---|---|---|');
   (items || []).forEach(function(it){
-    lines.push('| ' + [mdCell(it.code), mdCell(it.title), it.cat, it.imp, it.status, it.page ? ('p.' + it.page) : '-', mdCell(it.section), mdCell(it.owner)].join(' | ') + ' |');
+    lines.push('| ' + [mdCell(it.code), mdCell(it.title), it.cat, it.imp, it.status, it.page ? ('p.' + it.page) : '-', mdCell(it.section), mdCell(it.owner), mdCell(RT.refsText(it) || '-')].join(' | ') + ' |');
   });
   return lines.join('\n');
 };
 RT.toTSV = function(items){
-  var head = ['코드', '요구사항', '분류', '중요도', '대응 상태', '제안서 쪽수', '목차/섹션', '담당자', '평가 배점', '비고'];
+  var head = ['코드', '요구사항', '분류', '중요도', '대응 상태', '제안서 쪽수', '목차/섹션', '담당자', '평가 배점', '비고', '등장 위치'];
   var lines = [head.join('\t')];
   (items || []).forEach(function(it){
-    lines.push([it.code, it.title, it.cat, it.imp, it.status, it.page ? ('p.' + it.page) : '', it.section, it.owner, it.eval, it.note]
+    lines.push([it.code, it.title, it.cat, it.imp, it.status, it.page ? ('p.' + it.page) : '', it.section, it.owner, it.eval, it.note, RT.refsText(it)]
       .map(function(v){ return String(v == null ? '' : v).replace(/[\t\r\n]+/g, ' '); }).join('\t'));
   });
   return lines.join('\n');
@@ -1259,6 +1415,40 @@ RT.newProjId = function(){
   for (var i = 0; i < 8; i++) s += chars.charAt(Math.floor(Math.random() * chars.length));
   return 'p_' + s;
 };
+RT.newRefId = function(){
+  var chars = 'abcdefghijklmnopqrstuvwxyz0123456789', s = '';
+  for (var i = 0; i < 3; i++) s += chars.charAt(Math.floor(Math.random() * chars.length));
+  return 'r' + Date.now().toString(36) + s;
+};
+/* refs 항목 팩토리 — { id, page, place(enum), memo(≤80), checked(boolean) } */
+RT.makeRef = function(o){
+  o = o || {};
+  return {
+    id: (typeof o.id === 'string' && /^[a-z0-9][a-z0-9_-]{5,23}$/.test(o.id)) ? o.id : RT.newRefId(),
+    page: RT.sanPage(o.page),
+    place: RT.PLACES.indexOf(o.place) >= 0 ? o.place : '본문',
+    memo: RT.sanText(o.memo, RT.REF_MEMO_MAX),
+    checked: o.checked === true
+  };
+};
+/* refs 정규화 — 배열 아님 → [], 최대 20곳, 쪽수 숫자화, place enum, memo 80자 컷, checked 엄격 boolean */
+RT.sanRefs = function(arr){
+  var out = [], used = {};
+  if (!Array.isArray(arr)) return out;
+  for (var i = 0; i < arr.length && out.length < RT.REFS_MAX; i++){
+    var r = arr[i];
+    if (!r || typeof r !== 'object' || Array.isArray(r)) continue;
+    var page = RT.sanPage(r.page);
+    var memo = RT.sanText(r.memo, RT.REF_MEMO_MAX);
+    if (!page && !memo) continue;
+    var ref = RT.makeRef({ page: page, place: r.place, memo: memo, checked: r.checked === true });
+    var base = ref.id, k = 1;
+    while (used[ref.id]){ ref.id = base.slice(0, 18) + '-' + (k++); }
+    used[ref.id] = true;
+    out.push(ref);
+  }
+  return out;
+};
 RT.sanItem = function(raw, idx){
   if (!raw || typeof raw !== 'object') return null;
   var title = RT.sanText(raw.title, 200);
@@ -1270,7 +1460,8 @@ RT.sanItem = function(raw, idx){
   var id = (typeof raw.id === 'string' && /^[a-z0-9][a-z0-9_-]{5,23}$/.test(raw.id)) ? raw.id : RT.newItemId();
   return { id: id, code: code, title: title, cat: cat, imp: imp, status: status,
     page: RT.sanPage(raw.page), section: RT.sanText(raw.section, 60), owner: RT.sanText(raw.owner, 24),
-    eval: RT.sanText(raw.eval, 60), note: RT.sanText(raw.note, 200) };
+    eval: RT.sanText(raw.eval, 60), note: RT.sanText(raw.note, 200),
+    keyval: RT.sanText(raw.keyval, RT.KEYVAL_MAX), refs: RT.sanRefs(raw.refs) };
 };
 RT.sanItems = function(arr){
   var out = [], used = {};
@@ -1661,15 +1852,35 @@ function buildRow(it){
   sb.appendChild(mk('span', '', it.status));
   row.appendChild(sb);
 
-  var main = mk('button', 'rowMain'); main.type = 'button';
-  main.setAttribute('data-edit-btn', it.id);
-  main.setAttribute('aria-label', it.code + ' 요구사항 편집 — ' + it.title);
+  var body = mk('div', 'rowBody');
+  var rs = RT.refsStat(it);
   var top = mk('div', 'rowTop');
-  top.appendChild(mk('span', 'code', it.code));
+  /* 코드 배지 = 등장 위치 모아보기 원탭 트리거 (터치 44px) */
+  var cb = mk('button', 'codeBtn'); cb.type = 'button';
+  cb.setAttribute('data-refs-btn', it.id);
+  cb.setAttribute('aria-label', it.code + ' 등장 위치 모아보기 — ' + rs.n + '곳' + (rs.n ? ' (확인 ' + rs.checked + '곳)' : ''));
+  cb.appendChild(mk('span', 'code', it.code));
+  top.appendChild(cb);
   top.appendChild(mk('span', 'badge ' + (it.imp === '필수' ? 'imp-must' : it.imp === '권장' ? 'imp-rec' : 'imp-opt'), it.imp));
   if (alert) top.appendChild(mk('span', 'badge badgeAlert', '필수 누락'));
   top.appendChild(mk('span', 'catBadge', it.cat));
-  main.appendChild(top);
+  if (rs.n >= 1){
+    var rState = rs.checked === rs.n ? ' ok' : (rs.checked > 0 ? ' part' : '');
+    var rc = mk('button', 'refChip' + rState); rc.type = 'button';
+    rc.setAttribute('data-refs-btn', it.id);
+    rc.setAttribute('data-ref-n', String(rs.n));
+    rc.setAttribute('aria-label', it.code + ' 등장 ' + rs.n + '곳 — 확인 ' + rs.checked + '곳 모아보기');
+    var pill = mk('span', 'refPill');
+    pill.appendChild(ic('pin'));
+    pill.appendChild(mk('span', '', '등장 ' + rs.n + '곳' + (rState === ' part' ? ' · ' + rs.checked + '/' + rs.n : '')));
+    rc.appendChild(pill);
+    top.appendChild(rc);
+  }
+  body.appendChild(top);
+
+  var main = mk('button', 'rowMain'); main.type = 'button';
+  main.setAttribute('data-edit-btn', it.id);
+  main.setAttribute('aria-label', it.code + ' 요구사항 편집 — ' + it.title);
   main.appendChild(mk('p', 'rowTitle', it.title));
   var meta = mk('div', 'rowMeta');
   if (it.page) meta.appendChild(mk('span', '', 'p.' + it.page));
@@ -1678,7 +1889,8 @@ function buildRow(it){
   if (it.owner) meta.appendChild(mk('span', '', it.owner));
   if (it.eval) meta.appendChild(mk('span', 'metaEval', it.eval));
   main.appendChild(meta);
-  row.appendChild(main);
+  body.appendChild(main);
+  row.appendChild(body);
   return row;
 }
 
@@ -1792,7 +2004,7 @@ function renderAudit(){
   });
 
   var au = RT.audit(state.items);
-  $('auditSum').textContent = '자동 점검 5항목 · 발견 ' + au.findings + '건 — ' + (au.findings ? '발견 항목을 누르면 바로 수정할 수 있어요.' : '제출 전 필수 점검을 모두 통과했어요.');
+  $('auditSum').textContent = '자동 점검 ' + au.groups.length + '항목 · 발견 ' + au.findings + '건 — ' + (au.findings ? '발견 항목을 누르면 바로 수정할 수 있어요.' : '제출 전 필수 점검을 모두 통과했어요.');
   var al = $('auditList'); clear(al);
   au.groups.forEach(function(g){
     var n = (g.items ? g.items.length : 0) + (g.dups ? g.dups.length : 0);
@@ -1815,6 +2027,18 @@ function renderAudit(){
         b.setAttribute('data-aud-page', d.page);
         b.appendChild(mk('span', 'code', 'p.' + d.page));
         b.appendChild(mk('span', 'audItemTxt', d.items.length + '건 같은 쪽 — ' + d.items.map(function(x){ return x.code; }).join(' · ')));
+        b.appendChild(ic('chevron-right'));
+        grp.appendChild(b);
+      });
+    } else if (g.key === 'syncMiss'){
+      /* 다중 위치 동기화 미확인 → 클릭 시 바로 등장 위치 모아보기 시트 */
+      g.items.forEach(function(it){
+        var rs = RT.refsStat(it);
+        var b = mk('button', 'audItem'); b.type = 'button';
+        b.setAttribute('data-aud-refs', it.id);
+        b.appendChild(mk('span', 'code', it.code));
+        b.appendChild(mk('span', 'audItemTxt', '확인 ' + rs.checked + '/' + rs.n + ' · ' + RT.refsText(it).replace(/ \| /g, ' · ')));
+        b.appendChild(mk('span', 'audRatio', rs.checked + '/' + rs.n));
         b.appendChild(ic('chevron-right'));
         grp.appendChild(b);
       });
@@ -1991,6 +2215,7 @@ function openSheet(kind, data, title){
   else if (kind === 'copy') fillCopySheet(body, data || {});
   else if (kind === 'png') fillPngSheet(body);
   else if (kind === 'restore') fillRestoreSheet(body, data || {});
+  else if (kind === 'refs') fillRefsSheet(body, data);
   var sh = $('sheet');
   $('scrim').hidden = false; sh.hidden = false;
   requestAnimationFrame(function(){ sh.classList.add('on'); });
@@ -2012,6 +2237,7 @@ function rerenderSheet(){
   else if (k === 'projEdit') fillProjEditSheet(body, sheetState.projEditId);
   else if (k === 'copy') fillCopySheet(body, { mode: sheetState.copyMode });
   else if (k === 'restore') fillRestoreSheet(body, { result: sheetState.restoreResult });
+  else if (k === 'refs') fillRefsSheet(body, sheetState.data);
 }
 
 function arm(b, label, fn){
@@ -2317,9 +2543,158 @@ function fillItemSheet(body, editId){
   foot.appendChild(sv);
   body.appendChild(foot);
   if (it){
+    var refN = RT.refsOf(it).length;
+    var goRefs = btn('등장 위치 관리 (' + refN + '곳)', 'btn btnAccentLine btnBlock', 'pin');
+    goRefs.setAttribute('data-open-refs', it.id);
+    body.appendChild(goRefs);
     var del = btn('요구사항 삭제', 'btn btnDanger btnBlock'); del.setAttribute('data-del-item', '1');
     body.appendChild(del);
   }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   v1.1 등장 위치 모아보기 시트 — refs 목록 · 확인 토글 · 위치 추가 · 전체 다시 체크
+   ══════════════════════════════════════════════════════════════ */
+function afterRefsChange(it, msg){
+  persistItems();
+  renderAll();
+  if (msg) toast(msg);
+  if (sheetState.kind === 'refs') rerenderSheet();
+  if (it) announce(it.code + ' 등장 위치 ' + RT.refsStat(it).n + '곳');
+}
+function fillRefsSheet(body, itemId){
+  var it = findItem(itemId);
+  if (!it){ body.appendChild(mk('p', 'palNote', '요구사항을 찾을 수 없어요.')); return; }
+  if (!Array.isArray(it.refs)) it.refs = [];
+  var refs = it.refs;
+  var rs = RT.refsStat(it);
+  var n = rs.n, ck = rs.checked;
+  $('sheetTitle').textContent = '등장 위치 모아보기';
+
+  /* 헤더: 코드 · 제목 */
+  var head = mk('div', 'refHead');
+  var hr = mk('div', 'rowTop');
+  hr.appendChild(mk('span', 'code', it.code));
+  hr.appendChild(mk('span', 'badge ' + (it.imp === '필수' ? 'imp-must' : it.imp === '권장' ? 'imp-rec' : 'imp-opt'), it.imp));
+  hr.appendChild(mk('span', 'catBadge', it.cat));
+  head.appendChild(hr);
+  head.appendChild(mk('p', 'refTitle', it.title));
+  body.appendChild(head);
+
+  /* 기준값 메모 — 입력 즉시 저장 */
+  var kv = mk('input', 'inp'); kv.id = 'refKeyval'; kv.type = 'text'; kv.maxLength = RT.KEYVAL_MAX;
+  kv.value = it.keyval || ''; kv.placeholder = '예: 동시접속 5,000명 · 보증기간 12개월'; kv.autocomplete = 'off';
+  body.appendChild(field('기준값 메모 (숫자·조건이 바뀌면 전체 재확인)', kv, false));
+
+  /* 요약 배지: 총 N곳 · 확인 X / N곳 (전부 확인 초록 · 일부만 확인 앰버 경고) */
+  var sumCls = !n ? '' : (ck === n ? ' sumOk' : (ck > 0 ? ' sumPart' : ''));
+  var sum = mk('div', 'refSum' + sumCls);
+  sum.appendChild(ic(!n ? 'pin' : (ck === n ? 'check-circle' : (ck > 0 ? 'alert' : 'pin'))));
+  sum.appendChild(mk('b', '', '총 ' + n + '곳'));
+  sum.appendChild(mk('span', 'refSumTxt', '확인 ' + ck + ' / ' + n + '곳'));
+  if (n && ck === n) sum.appendChild(mk('span', 'refSumTag', '모두 확인'));
+  else if (ck > 0 && ck < n) sum.appendChild(mk('span', 'refSumTag', '일부만 확인 — ' + (n - ck) + '곳 남음'));
+  body.appendChild(sum);
+
+  /* 위치 목록 */
+  var list = mk('div', 'refList');
+  if (!n) list.appendChild(mk('p', 'palNote', '아직 등록된 등장 위치가 없어요. 아래에서 쪽수·유형을 골라 추가해 보세요.'));
+  refs.forEach(function(r, i){
+    var row = mk('div', 'refRow' + (r.checked ? ' isCk' : ''));
+    var main = mk('div', 'refMain');
+    var l1 = mk('div', 'refLine1');
+    l1.appendChild(mk('span', 'refIdx', String(i + 1)));
+    l1.appendChild(mk('span', 'refPage' + (r.page ? '' : ' refPageMiss'), r.page ? ('p.' + r.page) : '쪽수 미지정'));
+    l1.appendChild(mk('span', 'refPlace', r.place));
+    if (r.checked) l1.appendChild(mk('span', 'refCkTag', '확인'));
+    main.appendChild(l1);
+    if (r.memo) main.appendChild(mk('p', 'refMemo', r.memo));
+    row.appendChild(main);
+
+    var chk = mk('button', 'refChk'); chk.type = 'button';
+    chk.setAttribute('data-ref-check', r.id);
+    chk.setAttribute('aria-pressed', r.checked ? 'true' : 'false');
+    chk.setAttribute('aria-label', (r.page ? 'p.' + r.page : '위치') + ' 수정 확인 ' + (r.checked ? '됨 — 누르면 해제' : '— 누르면 확인 완료'));
+    chk.appendChild(ic('check'));
+    chk.appendChild(mk('span', '', '수정 확인'));
+    row.appendChild(chk);
+
+    var del = mk('button', 'refDel'); del.type = 'button';
+    del.setAttribute('data-ref-del', r.id);
+    del.setAttribute('aria-label', (r.page ? 'p.' + r.page : '위치') + ' 삭제');
+    del.textContent = '삭제';
+    row.appendChild(del);
+    list.appendChild(row);
+  });
+  body.appendChild(list);
+
+  /* 위치 추가 폼 */
+  var addBox = mk('div', 'refAdd');
+  var at = mk('div', 'refAddTitle');
+  at.appendChild(ic('plus'));
+  at.appendChild(mk('span', '', '위치 추가'));
+  addBox.appendChild(at);
+  var fPage = mk('input', 'inp inpMon'); fPage.id = 'refNewPage'; fPage.type = 'text'; fPage.inputMode = 'numeric'; fPage.maxLength = 8;
+  fPage.placeholder = '쪽수 (예: 12)'; fPage.autocomplete = 'off';
+  addBox.appendChild(field('쪽수', fPage, false));
+  var seg = segField('유형', 'refplace', RT.PLACES, '본문');
+  seg.querySelector('.seg').id = 'refPlaceSeg';
+  addBox.appendChild(seg);
+  var fMemo = mk('input', 'inp'); fMemo.id = 'refNewMemo'; fMemo.type = 'text'; fMemo.maxLength = RT.REF_MEMO_MAX;
+  fMemo.placeholder = '짧은 메모 (예: 4.1 성능 대응표)'; fMemo.autocomplete = 'off';
+  addBox.appendChild(field('메모', fMemo, false));
+  var addBtn = btn('이 위치 추가', 'btn btnPrimary btnBlock', 'plus');
+  addBtn.setAttribute('data-ref-add', '1');
+  addBox.appendChild(addBtn);
+  body.appendChild(addBox);
+
+  /* 숫자 바뀜 → 전체 다시 체크 */
+  if (n){
+    var rst = btn('숫자 바뀜 → 전체 다시 체크', 'btn btnDanger btnBlock', 'sync');
+    rst.setAttribute('data-ref-reset', '1');
+    if (!ck) rst.disabled = true;
+    body.appendChild(rst);
+    body.appendChild(mk('p', 'palNote', '기준값 숫자가 바뀌면 누르세요. 모든 위치가 미확인으로 돌아가고, 바뀐 숫자가 들어간 곳을 다시 확인하면 돼요.'));
+  }
+}
+
+function addRefFromForm(it){
+  var pageInp = $('refNewPage'), memoInp = $('refNewMemo');
+  var page = RT.sanPage(pageInp ? pageInp.value : '');
+  var memo = RT.sanText(memoInp ? memoInp.value : '', RT.REF_MEMO_MAX);
+  var place = '본문';
+  var seg = $('refPlaceSeg');
+  if (seg){
+    var bs = seg.querySelectorAll('.segBtn');
+    for (var i = 0; i < bs.length; i++) if (bs[i].getAttribute('aria-pressed') === 'true') place = bs[i].getAttribute('data-val');
+  }
+  if (!page && !memo){ toast('쪽수나 메모를 입력해 주세요'); try{ if (pageInp) pageInp.focus(); }catch(e){} return; }
+  if (it.refs.length >= RT.REFS_MAX){ toast('등장 위치는 최대 ' + RT.REFS_MAX + '곳까지 추가할 수 있어요'); return; }
+  it.refs.push(RT.makeRef({ page: page, place: place, memo: memo, checked: false }));
+  RT.syncRefPage(it);
+  afterRefsChange(it, (page ? ('p.' + page) : '메모') + ' · ' + place + ' 위치를 추가했어요');
+}
+
+function toggleRefCheck(itId, refId){
+  var it = findItem(itId); if (!it) return;
+  var r = null;
+  RT.refsOf(it).forEach(function(x){ if (x.id === refId) r = x; });
+  if (!r) return;
+  r.checked = !r.checked;
+  afterRefsChange(it, (r.page ? ('p.' + r.page) : '위치') + (r.checked ? ' 수정 확인 완료' : ' 확인 해제'));
+}
+
+function deleteRef(itId, refId){
+  var it = findItem(itId); if (!it) return;
+  it.refs = RT.refsOf(it).filter(function(x){ return x.id !== refId; });
+  RT.syncRefPage(it);
+  afterRefsChange(it, '등장 위치를 삭제했어요');
+}
+
+function resetRefs(itId){
+  var it = findItem(itId); if (!it) return;
+  RT.refsOf(it).forEach(function(x){ x.checked = false; });
+  afterRefsChange(it, '숫자 바뀜 — 모든 위치를 다시 체크 대기로 되돌렸어요');
 }
 
 function saveItemSheet(editId){
@@ -2785,7 +3160,14 @@ function renderSummaryCanvas(){
     g.fillStyle = it.imp === '필수' ? V.ink : V.ink2; g.fillText(it.imp, 954, midY + 4.5);
 
     g.textAlign = 'right';
-    if (it.page){ cvFont(g, 600, Math.min(13.5, fs - 2.5), F_MONO); g.fillStyle = V.ink; g.fillText('p.' + it.page, 1072, midY + 4.5); }
+    var refN = RT.refsOf(it).length;
+    if (it.page){
+      cvFont(g, 600, Math.min(13.5, fs - 2.5), F_MONO); g.fillStyle = V.ink;
+      g.fillText(refN >= 2 ? ('p.' + it.page + ' 외 ' + (refN - 1)) : ('p.' + it.page), 1072, midY + 4.5);
+    } else if (refN >= 1){
+      cvFont(g, 600, Math.min(13.5, fs - 2.5), F_MONO); g.fillStyle = V.ink;
+      g.fillText('등장 ' + refN + '곳', 1072, midY + 4.5);
+    }
     else { cvFont(g, 700, ps, F_SANS); g.fillStyle = V.missInk; g.fillText('미기재', 1072, midY + 4.5); }
     g.textAlign = 'left';
 
@@ -2856,6 +3238,16 @@ function handleSheetClick(e){
   if (b){ loadSamples(); return; }
   b = t.closest('[data-owner-pick]');
   if (b){ var inp = $('efOwner'); if (inp){ inp.value = b.getAttribute('data-owner-pick'); inp.focus(); } return; }
+  b = t.closest('[data-open-refs]');
+  if (b){ openSheet('refs', b.getAttribute('data-open-refs'), '등장 위치 모아보기'); return; }
+  b = t.closest('[data-ref-check]');
+  if (b && sheetState.kind === 'refs'){ toggleRefCheck(sheetState.data, b.getAttribute('data-ref-check')); return; }
+  b = t.closest('[data-ref-del]');
+  if (b && sheetState.kind === 'refs'){ var rdel = b.getAttribute('data-ref-del'); var rit = sheetState.data; arm(b, '정말 삭제?', function(){ deleteRef(rit, rdel); }); return; }
+  b = t.closest('[data-ref-add]');
+  if (b && sheetState.kind === 'refs'){ var ait = findItem(sheetState.data); if (ait) addRefFromForm(ait); return; }
+  b = t.closest('[data-ref-reset]');
+  if (b && sheetState.kind === 'refs'){ resetRefs(sheetState.data); return; }
   b = t.closest('[data-save-item]');
   if (b){ saveItemSheet(sheetState.editId || null); return; }
   b = t.closest('[data-del-item]');
@@ -2920,6 +3312,8 @@ function bindEvents(){
     var t = e.target; if (!t || !t.closest) return;
     var sb = t.closest('[data-st-btn]');
     if (sb){ cycleStatus(sb.getAttribute('data-st-btn')); return; }
+    var rf = t.closest('[data-refs-btn]');
+    if (rf){ openSheet('refs', rf.getAttribute('data-refs-btn'), '등장 위치 모아보기'); return; }
     var ed = t.closest('[data-edit-btn]');
     if (ed){ openSheet('itemEdit', ed.getAttribute('data-edit-btn'), '요구사항 편집'); }
   });
@@ -2974,6 +3368,8 @@ function bindEvents(){
   /* 점검(감사) 목록 */
   on($('auditList'), 'click', function(e){
     var t = e.target; if (!t || !t.closest) return;
+    var ar = t.closest('[data-aud-refs]');
+    if (ar){ openSheet('refs', ar.getAttribute('data-aud-refs'), '등장 위치 모아보기'); return; }
     var ai = t.closest('[data-aud-item]');
     if (ai){ openSheet('itemEdit', ai.getAttribute('data-aud-item'), '요구사항 편집'); return; }
     var ap = t.closest('[data-aud-page]');
@@ -3015,6 +3411,12 @@ function bindEvents(){
 
   /* 시트 공통 */
   on($('sheetBody'), 'click', handleSheetClick);
+  on($('sheetBody'), 'input', function(e){
+    var t = e.target; if (!t || t.id !== 'refKeyval' || sheetState.kind !== 'refs') return;
+    var it = findItem(sheetState.data); if (!it) return;
+    it.keyval = RT.sanText(t.value, RT.KEYVAL_MAX);
+    persistItems();
+  });
   on($('sheetClose'), 'click', closeSheet);
   on($('scrim'), 'click', closeSheet);
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !$('sheet').hidden) closeSheet(); });
