@@ -1,0 +1,26 @@
+{
+ "name": "옷장 코디·컬러 조합 플래너 — ARUARU",
+ "short_name": "옷장 코디",
+ "description": "AI 실착 화보 30선(여성 24·남성 6) · 5피스 실사 플랫레이 코디 보드 · 48색+시스루 · 컬러 테마 5종 · 이너 컬러 매칭 가이드 · 72종 실사 의류·99피스 옷장 · 내 사진. 로그인·설치·광고 없이 100% 무료.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "theme_color": "#B85D3B",
+ "background_color": "#FBF9F6",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

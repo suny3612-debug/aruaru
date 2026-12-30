@@ -1,0 +1,26 @@
+{
+ "name": "주간보고 한장 — ARUARU",
+ "short_name": "주간보고 한장",
+ "description": "한 줄 메모를 A4 주간 업무 보고 1장으로. 완료·진행·이슈 자동 분류, 템플릿 3종 A4 미리보기, PNG 1240×1754·텍스트·PDF 내보내기, 테마 5종·다크 모드. 로그인·설치 없이 무료, 기록은 기기 안에만 저장.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "theme_color": "#3355D8",
+ "background_color": "#F5F7FB",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

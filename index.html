@@ -5,32 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FFFFFF">
-<title>ARUARU — 무료 미니앱 10</title>
-<meta name="description" content="로그인·설치·광고 없이 100% 무료. 실무 5종(제안서 체크리스트·컬러·폰트·이미지 규격·사진 정리·아이디어 보드)과 라이프 5종(화장대 루틴·퍼스널 컬러·여행 짐 싸기·향수 레이어링·네일 시안)을 브라우저에서 바로 씁니다.">
+<title>ARUARU — 무료 미니앱 13</title>
+<meta name="description" content="로그인·설치·광고 없이 100% 무료. 실무 6종(제안서 체크리스트·컬러·폰트·이미지 규격·사진 정리·아이디어 보드·주간보고 한장)과 라이프 7종(화장대 루틴·퍼스널 컬러·여행 짐 싸기·향수 레이어링·네일 시안·옷장 코디·가계부·구독료 점검)을 브라우저에서 바로 씁니다.">
 <link rel="canonical" href="https://suny3612-debug.github.io/aruaru/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ARUARU">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="ARUARU 무료 웹툴 10종">
-<meta property="og:description" content="로그인·설치·광고 없이 100% 무료. 실무 5종 + 라이프 5종을 한눈에.">
+<meta property="og:title" content="ARUARU 무료 웹툴 13종">
+<meta property="og:description" content="로그인·설치·광고 없이 100% 무료. 실무 6종 + 라이프 7종을 한눈에.">
 <meta property="og:url" content="https://suny3612-debug.github.io/aruaru/">
 <meta property="og:image" content="https://suny3612-debug.github.io/aruaru/og/portal.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ARUARU 무료 웹툴 10종 — 실무 5종과 라이프 5종">
+<meta property="og:image:alt" content="ARUARU 무료 웹툴 13종 — 실무 6종과 라이프 7종">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ARUARU 무료 웹툴 10종">
-<meta name="twitter:description" content="로그인·설치·광고 없이 100% 무료. 실무 5종 + 라이프 5종을 한눈에.">
+<meta name="twitter:title" content="ARUARU 무료 웹툴 13종">
+<meta name="twitter:description" content="로그인·설치·광고 없이 100% 무료. 실무 6종 + 라이프 7종을 한눈에.">
 <meta name="twitter:image" content="https://suny3612-debug.github.io/aruaru/og/portal.png">
-<meta name="twitter:image:alt" content="ARUARU 무료 웹툴 10종 — 실무 5종과 라이프 5종">
+<meta name="twitter:image:alt" content="ARUARU 무료 웹툴 13종 — 실무 6종과 라이프 7종">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231C1C1E'/%3E%3Cpath d='M18 44 32 18l14 26h-7.4l-2.6-5.2H27.9L25.3 44H18zm12.2-11h3.6L32 29l-1.8 4z' fill='%23FFFFFF'/%3E%3C/svg%3E">
 <style>
 /* ==================================================================
-   ARUARU — 무료 미니앱 10 포털 (GitHub Pages)
+   ARUARU — 무료 미니앱 13 포털 (GitHub Pages)
    - 화이트 / 차콜 모던 카드 그리드 · 외부 요청 0 · 외부 폰트 0 · UI 이모지 0
-   - B안: 실무 5종 / 라이프 5종 2구획 · 필터 칩 · ?src= sessionStorage 전파
-   - 01~05·07 Netlify 공개 주소 · 06·08~10 같은 저장소 상대 경로(Pages)
+   - B안: 실무 6종 / 라이프 7종 2구획 · 필터 칩 · ?src= sessionStorage 전파
+   - 01~05·07 Netlify 공개 주소 · 06·08~13 같은 저장소 상대 경로(Pages)
    ================================================================== */
 :root{
   color-scheme: light;
@@ -219,6 +219,56 @@ h1 .en{display:block;font-size:.44em;letter-spacing:.02em;font-weight:600;color:
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
 </style>
+<!-- ARUARU_PWA_HEAD -->
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ARUARU 13종">
+<meta name="mobile-web-app-capable" content="yes">
+<!-- /ARUARU_PWA_HEAD -->
+<!-- ARUARU_PWA_STYLE -->
+<style id="pwaStyle">
+#pwaScrim{ position:fixed; inset:0; z-index:9998; background:rgba(15,12,10,.44); }
+#pwaScrim[hidden],#pwaSheet[hidden]{ display:none !important; }
+#pwaSheet{ position:fixed; left:0; right:0; bottom:0; z-index:9999; margin:0 auto; max-width:560px; background:#FFFFFF; color:var(--ink);
+  border-radius:22px 22px 0 0; padding:16px 18px calc(20px + env(safe-area-inset-bottom));
+  box-shadow:0 -12px 34px rgba(0,0,0,.22); max-height:82vh; overflow:auto;
+  transform:translateY(104%); transition:transform .28s cubic-bezier(.2,.8,.2,1); box-sizing:border-box; }
+#pwaSheet.on{ transform:translateY(0); }
+#pwaSheet *{ box-sizing:border-box; }
+.pwaGrab{ width:38px; height:4px; border-radius:99px; background:var(--line-strong); margin:0 auto 12px; }
+.pwaHead{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+.pwaTitle{ margin:0; font-family:var(--font); font-size:17px; font-weight:700; letter-spacing:-.02em; color:var(--ink); }
+.pwaClose{ display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; flex:none; border-radius:50%; border:0; background:transparent; color:var(--ink); cursor:pointer; }
+.pwaClose svg{ width:18px; height:18px; }
+.pwaNote{ margin:0 0 12px; font-size:12px; line-height:1.55; color:var(--muted); }
+.pwaSteps{ list-style:none; margin:0 0 14px; padding:0; display:flex; flex-direction:column; gap:8px; }
+.pwaSteps li{ display:flex; align-items:flex-start; gap:10px; padding:10px 12px; border-radius:14px; background:var(--bg-soft); border:1px solid var(--line); font-size:12.5px; line-height:1.5; font-weight:600; color:var(--ink); }
+.pwaSteps b{ display:inline-flex; align-items:center; justify-content:center; flex:none; width:22px; height:22px; border-radius:50%; background:var(--ink); color:#FFFFFF; font-size:11px; font-weight:700; }
+.pwaSteps strong{ font-weight:800; color:var(--ink); }
+.pwaPill{ display:inline-flex; align-items:center; justify-content:center; min-height:24px; padding:0 10px; border-radius:999px; background:var(--chip); color:var(--ink-2); font-size:11px; font-weight:700; margin-right:6px; }
+.pwaOk{ display:flex; align-items:center; justify-content:center; width:100%; min-height:46px; border-radius:14px; border:0; background:var(--ink); color:#FFFFFF; font-size:13.5px; font-weight:800; cursor:pointer; }
+/* 개별 앱 — 복귀 바 우측 '앱 추가' 알약 (터치 영역 44px · 시각 알약 30px) */
+.pwaWrap{ display:none; }
+.pwaWrap.on{ display:inline-flex; align-items:center; }
+.pwaWrap.pwaCta{ margin:16px 0 0; }
+.pwaWrap.pwaCta.on{ display:flex; }
+.pwaWrap.pwaRow.on{ display:flex; justify-content:flex-end; width:100%; margin:2px 0 0; }
+.pwaPillBtn{ display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 2px; border:0; background:transparent; cursor:pointer; font:inherit; line-height:1; -webkit-tap-highlight-color:transparent; }
+.pwaPillIn{ display:inline-flex; align-items:center; gap:5px; line-height:1; min-height:30px; padding:0 11px; border-radius:999px; background:var(--chip); color:var(--ink-2); font-size:11.5px; font-weight:800; letter-spacing:.01em; white-space:nowrap; border:1px solid transparent; }
+.pwaPillBtn:hover .pwaPillIn{ border-color:var(--ink); }
+.pwaPillBtn:active .pwaPillIn{ transform:scale(.97); }
+.pwaPillBtn:focus-visible{ outline:2px solid var(--ink); outline-offset:1px; border-radius:999px; }
+.pwaPillBtn svg{ width:13px; height:13px; flex:none; }
+/* 포털 — 히어로 액션 바(필터 칩 바로 위) */
+.pwaCtaBtn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:0 20px; border-radius:999px; border:1px solid var(--accent); background:var(--accent); color:var(--on-accent); font:inherit; font-size:13.5px; font-weight:700; letter-spacing:-.01em; line-height:1; cursor:pointer; box-shadow:0 10px 24px -14px rgba(28,28,30,.55); max-width:100%; white-space:nowrap; }
+.pwaCtaBtn:active{ transform:scale(.98); }
+.pwaCtaBtn:focus-visible{ outline:none; box-shadow:0 0 0 3px rgba(28,28,30,.22); }
+.pwaCtaBtn svg{ width:16px; height:16px; flex:none; }
+@media (max-width:360px){ .pwaCtaBtn{ font-size:12.5px; padding:0 14px; gap:6px; } }
+</style>
+<!-- /ARUARU_PWA_STYLE -->
 </head>
 <body>
 <div class="wrap">
@@ -230,12 +280,12 @@ h1 .en{display:block;font-size:.44em;letter-spacing:.02em;font-weight:600;color:
       </span>
       ARUARU
     </div>
-    <div class="topMeta"><span class="dot" aria-hidden="true"></span>FREE · NO LOGIN · 10 APPS</div>
+    <div class="topMeta"><span class="dot" aria-hidden="true"></span>FREE · NO LOGIN · 13 APPS</div>
   </header>
 
   <section class="hero">
     <p class="eyebrow">ARUARU FREE MINI APPS</p>
-    <h1>필요할 때 바로 꺼내 쓰는, 작은 도구 열 가지<span class="en">Ten free tools that live right in your browser</span></h1>
+    <h1>필요할 때 바로 꺼내 쓰는, 작은 도구 열세 가지<span class="en">Thirteen free tools that live right in your browser</span></h1>
     <p class="lead">설치도, 회원가입도, 로그인도 없습니다. 열면 바로 동작하고, <strong>모든 계산과 이미지 처리는 내 기기 안에서만</strong> 이뤄집니다. 밖으로 보내는 파일은 하나도 없습니다.</p>
     <div class="facts" aria-label="이용 안내">
       <span class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>기기 내 처리</span>
@@ -245,16 +295,21 @@ h1 .en{display:block;font-size:.44em;letter-spacing:.02em;font-weight:600;color:
     </div>
   </section>
 
+  <!-- ARUARU_PWA_TRIGGER -->
+<div id="pwaAddWrap" class="pwaWrap pwaCta" data-pwa-wrap>
+  <button type="button" id="pwaAddBtn" data-pwa-add class="pwaCtaBtn" aria-haspopup="dialog" aria-controls="pwaSheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.6"/><path d="M12 8v5M9.5 10.5h5"/><path d="M10.6 18.4h2.8"/></svg><span>홈 화면·바탕화면에 추가</span></button>
+</div>
+<!-- /ARUARU_PWA_TRIGGER -->
   <nav class="jump" aria-label="구획 필터">
-    <button class="jumpChip is-on" type="button" data-filter="all" aria-pressed="true">전체 <span class="cnt">10</span></button>
-    <button class="jumpChip" type="button" data-filter="work" aria-pressed="false">실무 <span class="cnt">5</span></button>
-    <button class="jumpChip" type="button" data-filter="life" aria-pressed="false">라이프 <span class="cnt">5</span></button>
+    <button class="jumpChip is-on" type="button" data-filter="all" aria-pressed="true">전체 <span class="cnt">13</span></button>
+    <button class="jumpChip" type="button" data-filter="work" aria-pressed="false">실무 <span class="cnt">6</span></button>
+    <button class="jumpChip" type="button" data-filter="life" aria-pressed="false">라이프 <span class="cnt">7</span></button>
   </nav>
 
   <section class="group" id="work" data-group="work" aria-labelledby="hWork">
     <div class="sectionHead">
-      <h2 id="hWork">실무 5종 · 직장인 · 마케터</h2>
-      <span>WORK 01 — 05</span>
+      <h2 id="hWork">실무 6종 · 직장인 · 마케터</h2>
+      <span>WORK 01 — 05 · 13</span>
     </div>
     <ul class="grid">
       <li>
@@ -307,13 +362,23 @@ h1 .en{display:block;font-size:.44em;letter-spacing:.02em;font-weight:600;color:
           <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
         </a>
       </li>
+      <li>
+        <a class="card" href="./weekly-onepage/">
+          <span class="num">13</span>
+          <span class="body">
+            <span class="titleRow"><h3>주간보고 한장</h3><span class="badge local">Pages</span></span>
+            <p class="desc">한 줄 메모 → A4 주간 업무 보고 1장 · PNG.</p>
+          </span>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+      </li>
     </ul>
   </section>
 
   <section class="group" id="life" data-group="life" aria-labelledby="hLife">
     <div class="sectionHead">
-      <h2 id="hLife">라이프 5종 · 코디 · 뷰티 · 여행</h2>
-      <span>LIFE 06 — 10</span>
+      <h2 id="hLife">라이프 7종 · 코디 · 뷰티 · 여행 · 머니</h2>
+      <span>LIFE 06 — 12</span>
     </div>
     <ul class="grid">
       <li>
@@ -366,6 +431,26 @@ h1 .en{display:block;font-size:.44em;letter-spacing:.02em;font-weight:600;color:
           <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
         </a>
       </li>
+      <li>
+        <a class="card" href="./wardrobe-stylist/">
+          <span class="num">11</span>
+          <span class="body">
+            <span class="titleRow"><h3>옷장 코디·컬러 조합 플래너</h3><span class="badge local">Pages</span></span>
+            <p class="desc">실착 화보 30선 · 5피스 보드 · 48색 · 핀치 줌 · 홈 화면 앱 설치.</p>
+          </span>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="./money-leak-check/">
+          <span class="num">12</span>
+          <span class="body">
+            <span class="titleRow"><h3>주간 가계부·구독료 누수 점검기</h3><span class="badge local">Pages</span></span>
+            <p class="desc">구독료 누수 탐지 · 주간 지출 · 절약 목표.</p>
+          </span>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+      </li>
     </ul>
   </section>
 
@@ -383,7 +468,7 @@ h1 .en{display:block;font-size:.44em;letter-spacing:.02em;font-weight:600;color:
     </div>
     <p class="tip">홈 화면에 추가하면 앱처럼 1초 실행 · 모든 입력값은 이 기기 브라우저에만 저장돼요.</p>
     <div class="footList">
-      <span>무료 미니앱 10</span>
+      <span>무료 미니앱 13</span>
       <span>·</span>
       <span>로그인 없음</span>
       <span>·</span>
@@ -461,5 +546,98 @@ h1 .en{display:block;font-size:.44em;letter-spacing:.02em;font-weight:600;color:
   }catch(e){}
 })();
 </script>
+<!-- ARUARU_PWA_SHEET -->
+<div id="pwaScrim" hidden></div>
+<div id="pwaSheet" role="dialog" aria-modal="true" aria-labelledby="pwaSheetTitle" hidden></div>
+<!-- /ARUARU_PWA_SHEET -->
+<!-- ARUARU_PWA_SCRIPT -->
+<script id="pwaScript">
+/* ARUARU GitHub Pages 전용 PWA(홈 화면·바탕화면 바로가기) — https/localhost 에서만 노출 · standalone 이면 숨김 · 외부 요청 0 */
+(function(){
+  var btns = document.querySelectorAll('[data-pwa-add]');
+  var wraps = document.querySelectorAll('[data-pwa-wrap]');
+  var scrim = document.getElementById('pwaScrim');
+  var sheet = document.getElementById('pwaSheet');
+  if (!btns.length || !wraps.length || !scrim || !sheet) return;
+  var APP = 'ARUARU 13종';
+  function setOn(on){ for (var i = 0; i < wraps.length; i++) wraps[i].classList.toggle('on', !!on); }
+
+  var standalone = false;
+  try { standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; } catch (e) {}
+  var secure = location.protocol === 'https:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  var eligible = secure && !standalone;
+  var deferredPrompt = null;
+  var ua = navigator.userAgent || '';
+  var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /android/i.test(ua);
+
+  if (eligible) setOn(true);
+
+  function openSheet(){
+    var title, note, steps;
+    if (isIOS){
+      title = '아이폰 홈 화면에 추가';
+      note = 'Safari 하단 공유 버튼을 누르면 3단계로 홈 화면에 앱 바로가기가 생겨요.';
+      steps = ['화면 하단의 <strong>공유 버튼</strong>을 누르세요.', '목록을 내려 <strong>홈 화면에 추가</strong>를 탭하세요.', '오른쪽 위 <strong>추가</strong>를 누르면 홈 화면에 <strong>' + APP + '</strong> 아이콘이 생겨요.'];
+    } else if (isAndroid){
+      title = '안드로이드 홈 화면에 추가';
+      note = 'Chrome 메뉴에서 앱처럼 설치하거나 홈 화면에 바로가기를 만들 수 있어요.';
+      steps = ['주소창 오른쪽 위 <strong>점 3개 메뉴</strong>를 누르세요.', '<strong>앱 설치</strong> 또는 <strong>홈 화면에 추가</strong>를 선택하세요.', '<strong>설치</strong>를 누르면 앱처럼 열리고 오프라인에서도 실행돼요.'];
+    } else {
+      title = 'PC 바탕화면·작업표시줄에 추가';
+      note = 'Chrome·Edge 주소창의 설치 아이콘이나 메뉴에서 바로가기를 만들면 브라우저를 열지 않고 앱처럼 실행돼요.';
+      steps = ['주소창 오른쪽의 <strong>설치 아이콘</strong>을 누르거나 <strong>점 3개 메뉴</strong>를 여세요.', '<strong>앱 설치</strong> · <strong>이 사이트를 앱으로 설치</strong> · <strong>바로가기 만들기</strong>를 선택하세요.', '<strong>설치</strong>를 누르면 바탕화면·작업표시줄에 <strong>' + APP + '</strong> 아이콘이 생겨요.'];
+    }
+    var stepsHtml = '';
+    for (var i = 0; i < steps.length; i++) stepsHtml += '<li><b>' + (i + 1) + '</b><span>' + steps[i] + '</span></li>';
+    sheet.innerHTML = '<div class="pwaGrab" aria-hidden="true"></div>' +
+      '<div class="pwaHead"><h3 class="pwaTitle" id="pwaSheetTitle">' + title + '</h3>' +
+      '<button type="button" class="pwaClose" id="pwaSheetClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+      '<p class="pwaNote">' + note + '</p>' +
+      '<ol class="pwaSteps">' + stepsHtml + '</ol>' +
+      '<p class="pwaNote"><span class="pwaPill">오프라인 OK</span>한 번 열어 두면 인터넷 없이도 실행되고, 로그인이나 설치 프로그램은 필요 없어요.</p>' +
+      '<button type="button" class="pwaOk" id="pwaSheetOk">확인</button>';
+    scrim.hidden = false; sheet.hidden = false;
+    requestAnimationFrame(function(){ sheet.classList.add('on'); });
+    var c = document.getElementById('pwaSheetClose'); if (c) c.focus({preventScroll:true});
+  }
+  function closeSheet(){
+    sheet.classList.remove('on');
+    scrim.hidden = true;
+    window.setTimeout(function(){ sheet.hidden = true; sheet.innerHTML = ''; }, 280);
+  }
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+    if (eligible) setOn(true);
+  });
+  window.addEventListener('appinstalled', function(){
+    deferredPrompt = null;
+    setOn(false);
+  });
+  function onAddClick(){
+    if (deferredPrompt && typeof deferredPrompt.prompt === 'function'){
+      var dp = deferredPrompt; deferredPrompt = null;
+      try { dp.prompt(); if (dp.userChoice && dp.userChoice.catch) dp.userChoice.catch(function(){}); } catch (e) {}
+      return;
+    }
+    openSheet();
+  }
+  for (var bi = 0; bi < btns.length; bi++) btns[bi].addEventListener('click', onAddClick);
+  scrim.addEventListener('click', closeSheet);
+  sheet.addEventListener('click', function(e){
+    var t = e.target;
+    if (t && t.closest && (t.closest('#pwaSheetClose') || t.closest('#pwaSheetOk'))) closeSheet();
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
+  window.__pwa = { eligible: eligible, standalone: standalone, hasPrompt: function(){ return !!deferredPrompt; } };
+  if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)){
+    window.addEventListener('load', function(){
+      try { navigator.serviceWorker.register('./sw.js', {scope: './'}).catch(function(){}); } catch (e) {}
+    });
+  }
+})();
+</script>
+<!-- /ARUARU_PWA_SCRIPT -->
 </body>
 </html>
