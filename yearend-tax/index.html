@@ -251,11 +251,43 @@ html[data-theme="dark"] .icMoon{ display:none; }
 .coach .ic{ width:15px; height:15px; margin-top:1px; color:var(--accent-ink); }
 .coachTxt{ min-width:0; flex:1; }
 
+/* ── 귀속연도 스위처 ── */
+.yearBarWrap{ display:flex; flex-direction:column; align-items:center; gap:6px; min-width:0; }
+.yearBar{ display:flex; align-items:center; justify-content:center; gap:8px; }
+.yearNav{
+  position:relative; flex:none; display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%;
+  border:1px solid var(--edge-hi); background:var(--surface-grad-sm); color:var(--ink); font-size:14px; box-shadow:var(--neu-out-sm);
+  transition:box-shadow .14s ease, transform .12s ease, opacity .15s ease;
+}
+.yearNav::after{ content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:var(--tap); height:var(--tap); }
+.yearNav:active{ box-shadow:var(--neu-in-sm); transform:scale(.96); }
+.yearNav .ic{ width:16px; height:16px; vertical-align:0; }
+.yearNav[disabled]{ opacity:.35; box-shadow:none; }
+.yearSelWrap{ flex:0 1 auto; }
+.yearSel{ height:36px; padding:0 34px 0 16px; font-size:14px; font-weight:800; border-radius:999px; min-width:150px; text-align:center; text-align-last:center; }
+.yearSelWrap::after{ right:15px; }
+.ruleNote{ align-self:center; max-width:100%; padding:5px 11px; border-radius:999px; background:var(--accent-soft); color:var(--accent-ink); font-size:11.5px; font-weight:700; line-height:1.45; text-align:center; }
+.ruleNote.plain{ background:var(--bg); color:var(--ink2); box-shadow:var(--neu-in-sm); }
+
+/* ── 연도 비교 ── */
+.cmpCard{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; padding:8px 10px; border-radius:16px; background:var(--surface-grad-sm); border:1px solid var(--edge-hi); box-shadow:var(--neu-out-sm); min-width:0; }
+.cmpLabel{ flex:none; font-size:11.5px; font-weight:700; color:var(--ink2); white-space:nowrap; padding-left:2px; }
+.cmpList{ display:flex; flex-wrap:wrap; gap:6px; min-width:0; flex:1 1 auto; justify-content:flex-end; }
+.cmpBtn{ position:relative; display:inline-flex; align-items:center; gap:4px; height:32px; padding:0 10px; border-radius:999px; border:1px solid var(--edge-hi); background:var(--bg); box-shadow:var(--neu-in-sm); font-size:12px; font-weight:700; color:var(--ink2); white-space:nowrap; }
+.cmpBtn::after{ content:""; position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); height:var(--tap); }
+.cmpBtn:active{ transform:scale(.97); }
+.cmpBtn b{ font-family:var(--font-mono); font-weight:800; color:var(--ink); }
+.cmpBtn.active{ background:var(--accent-soft); color:var(--accent-ink); box-shadow:var(--neu-in-sm), 0 0 0 1.5px rgba(var(--acc-glow),.5); }
+.cmpBtn.active b{ color:var(--accent-ink); }
+
 /* ── 예시 채우기 ── */
-.exRow{ display:flex; align-items:center; gap:6px; min-width:0; }
-.exLabel{ flex:none; font-size:11.5px; font-weight:700; color:var(--ink2); padding-left:2px; }
+.exWrap{ display:flex; flex-direction:column; gap:5px; min-width:0; }
+.exHead{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 2px; }
+.exLabel{ flex:none; font-size:11.5px; font-weight:700; color:var(--ink2); }
+.exScroll{ display:flex; gap:6px; overflow-x:auto; padding:2px 2px 6px; min-width:0; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.exScroll::-webkit-scrollbar{ display:none; }
 .preset{
-  position:relative; flex:1 1 0; min-width:0; display:inline-flex; align-items:center; justify-content:center; height:36px; padding:0 4px; border-radius:14px;
+  position:relative; flex:none; display:inline-flex; align-items:center; justify-content:center; height:34px; padding:0 13px; border-radius:14px;
   border:1px solid var(--edge-hi); background:var(--surface-grad-sm); box-shadow:var(--neu-out-sm);
   font-size:12.5px; font-weight:700; color:var(--ink); white-space:nowrap;
   transition:box-shadow .14s ease, transform .12s ease, background .16s ease, color .16s ease;
@@ -263,6 +295,26 @@ html[data-theme="dark"] .icMoon{ display:none; }
 .preset::after{ content:""; position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); height:var(--tap); }
 .preset:active{ transform:scale(.97); box-shadow:var(--neu-in-sm); }
 .preset.active{ background:var(--accent-soft); color:var(--accent-ink); box-shadow:var(--neu-in-sm), 0 0 0 1.5px rgba(var(--acc-glow),.5); }
+
+/* ── 예시 편집 시트 ── */
+.prList{ display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+.prRow{ display:flex; align-items:center; gap:8px; padding:9px 10px 9px 13px; border-radius:16px; background:var(--surface-grad-sm); border:1px solid var(--edge-hi); box-shadow:var(--neu-out-sm); min-width:0; }
+.prInfo{ display:flex; flex-direction:column; gap:1px; min-width:0; flex:1 1 auto; }
+.prName{ font-size:13.5px; font-weight:800; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.prMeta{ font-size:11px; font-weight:600; color:var(--ink2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.prBtns{ display:flex; align-items:center; gap:5px; flex:none; }
+.prBtn{ position:relative; display:inline-flex; align-items:center; justify-content:center; height:32px; padding:0 10px; border-radius:999px; border:1px solid var(--edge-hi); background:var(--bg); box-shadow:var(--neu-in-sm); font-size:12px; font-weight:700; color:var(--ink); white-space:nowrap; }
+.prBtn::after{ content:""; position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); height:var(--tap); }
+.prBtn:active{ transform:scale(.97); }
+.prBtn.armed{ background:linear-gradient(135deg, var(--danger-from), var(--danger-to)); border-color:transparent; color:var(--on-danger); box-shadow:0 4px 10px rgba(var(--danger-glow),.34); }
+.prActions{ display:flex; flex-direction:column; gap:8px; margin-top:12px; }
+.prForm{ margin-top:14px; padding:12px 13px; border-radius:18px; background:var(--surface-grad-sm); border:1px solid var(--edge-hi); box-shadow:var(--neu-out-sm); }
+.prFormHead{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:8px; }
+.prFormHead h3{ font-size:14px; font-weight:800; letter-spacing:-.02em; }
+.prGrid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 10px; margin-top:8px; }
+.prGrid .fieldLabel{ margin-bottom:4px; }
+.prGrid .selWrap{ display:block; }
+.prGrid .sel{ width:100%; }
 
 /* ── 기본 정보 · 사용액 입력 ── */
 .fieldVal{ font-size:13px; font-weight:800; color:var(--accent-ink); white-space:nowrap; }
@@ -576,6 +628,11 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2"/><circle cx="12" cy="7.6" r=".9"/></symbol>
   <symbol id="i-percent" viewBox="0 0 24 24"><path d="M6.5 17.5L17.5 6.5"/><circle cx="7.8" cy="7.8" r="2"/><circle cx="16.2" cy="16.2" r="2"/></symbol>
   <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.4l2.7 2.7L16.2 9.4"/></symbol>
+  <symbol id="i-chevL" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-chevR" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4.2 4.2v4.4h4.4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l4.2-1 10.6-10.6a2 2 0 0 0 0-2.8l-.4-.4a2 2 0 0 0-2.8 0L5 15.8 4 20z"/><path d="M14.2 6.2l3.6 3.6"/></symbol>
 </svg>
 
 <header class="appbar">
@@ -584,7 +641,7 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
       <span class="brandMark" aria-hidden="true"><svg class="ic"><use href="#i-receipt"></use></svg></span>
       <span class="brandTxt">
         <span class="brandName">연말정산·카드 25% 공제</span>
-        <span class="brandSub">YEAR-END TAX · 2026</span>
+        <span class="brandSub" id="brandSub">YEAR-END TAX · 2026</span>
       </span>
     </div>
     <div class="barActions">
@@ -595,6 +652,18 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
 </header>
 
 <main class="layout">
+  <!-- ░░ 귀속연도 스위처 (자동 감지 + 자유 이동) ░░ -->
+  <div class="yearBarWrap">
+    <div class="yearBar" role="group" aria-label="귀속연도 선택">
+      <button class="yearNav" id="yearPrev" type="button" aria-label="이전 귀속연도"><svg class="ic" aria-hidden="true"><use href="#i-chevL"></use></svg></button>
+      <span class="selWrap yearSelWrap">
+        <select class="sel yearSel" id="yearSel" aria-label="귀속연도"></select>
+      </span>
+      <button class="yearNav" id="yearNext" type="button" aria-label="다음 귀속연도"><svg class="ic" aria-hidden="true"><use href="#i-chevR"></use></svg></button>
+    </div>
+    <p class="ruleNote" id="ruleNote" hidden></p>
+  </div>
+
   <!-- ░░ 탭 1 · 카드 25% 계산 ░░ -->
   <section class="panel" id="panel-card" role="tabpanel" aria-labelledby="tab-card">
     <div class="card heroCard" id="heroCard">
@@ -620,15 +689,21 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
       <p class="disc">참고용 추정치예요. 실제 환급액은 국세청 홈택스·원천징수영수증 기준으로 확인하세요.</p>
     </div>
 
-    <div class="exRow" role="group" aria-label="예시로 채우기">
-      <span class="exLabel">예시 채우기</span>
-      <button class="preset" type="button" data-ex="4000">4,000만</button>
-      <button class="preset" type="button" data-ex="6000">6,000만</button>
-      <button class="preset" type="button" data-ex="8000">8,000만</button>
+    <div class="exWrap">
+      <div class="exHead">
+        <span class="exLabel">예시 채우기</span>
+        <button class="pillBtn" id="presetEditBtn" type="button" aria-haspopup="dialog" aria-controls="presetSheet"><svg class="ic" aria-hidden="true"><use href="#i-pencil"></use></svg>예시 편집</button>
+      </div>
+      <div class="exScroll" id="exScroll" role="group" aria-label="예시로 채우기"></div>
+    </div>
+
+    <div class="cmpCard" id="cmpCard" hidden>
+      <span class="cmpLabel">연도 비교</span>
+      <div class="cmpList" id="cmpList"></div>
     </div>
 
     <div class="card">
-      <div class="cardHead"><h2>기본 정보</h2><span class="cardSub">2026년 귀속 · 2027년 1~2월 정산</span></div>
+      <div class="cardHead"><h2>기본 정보</h2><span class="cardSub" id="periodSub">2026년 귀속 · 2027년 1~2월 정산</span></div>
       <label class="fieldLabel" for="salaryInput">총급여 (만원)</label>
       <div class="inpWrap">
         <input class="inp mono" id="salaryInput" type="text" inputmode="numeric" maxlength="6" placeholder="예: 6000" autocomplete="off" enterkeyhint="done" aria-label="총급여 (만원)">
@@ -636,7 +711,7 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
       </div>
       <input class="range" id="salaryRange" type="range" min="2000" max="15000" step="100" value="2000" aria-label="총급여 슬라이더 (만원)">
       <div class="rangeEnds"><span>2,000만</span><span id="salaryReadout" class="mono">입력 전</span><span>1억 5,000만</span></div>
-      <div class="fieldLabel segLabel">기본공제대상 자녀 수 <span class="cardSub">(2026.1.1 사용분~ 한도 확대)</span></div>
+      <div class="fieldLabel segLabel">기본공제대상 자녀 수 <span class="cardSub" id="childSub">(2026.1.1 사용분~ 한도 확대)</span></div>
       <div class="seg" id="childSeg" role="group" aria-label="자녀 수">
         <button class="segBtn active" type="button" data-child="0" aria-pressed="true">0명</button>
         <button class="segBtn" type="button" data-child="1" aria-pressed="false">1명</button>
@@ -766,7 +841,7 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
       </div>
       <p class="hint" style="margin-top:8px">소득공제는 세금을 깎는 게 아니라 과세표준을 줄여요. 줄어든 과세표준에 내 세율(＋지방소득세 10%)을 곱해 참고 절세액을 계산합니다. 참고용 추정치이며 실제 환급액은 국세청 홈택스·원천징수영수증 기준입니다.</p>
       <button class="btn primary wide" id="btnCopy" type="button" style="margin-top:10px"><svg class="ic" aria-hidden="true"><use href="#i-copy"></use></svg>계산 결과 복사</button>
-      <p class="hint" style="margin-top:8px">2026년 귀속 기준 · 조세특례제한법 제126조의2 · 국세청 연말정산 안내(2026.12) 반영</p>
+      <p class="hint" id="basisNote" style="margin-top:8px">2026년 귀속 기준 · 조세특례제한법 제126조의2 · 국세청 연말정산 안내(2026.12) 반영</p>
     </div>
   </section>
 
@@ -785,7 +860,7 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
           </div>
         </div>
         <div class="heroMain">
-          <span class="heroLabel">연말정산 누락 점검표</span>
+          <span class="heroLabel" id="chkHeroLabel">2026년 귀속 누락 점검표</span>
           <span class="chkFrac" id="chkFrac">0 / 14 항목 확인</span>
           <span class="chkSub" id="chkSub">아직 확인 안 한 항목 14개</span>
         </div>
@@ -817,7 +892,7 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
     </div>
 
     <div class="card">
-      <div class="cardHead"><h2>2027년 자동차세 연납</h2><span class="cardSub">1.16(토) ~ 2.1(월)</span></div>
+      <div class="cardHead"><h2 id="carTitle">2027년 자동차세 연납</h2><span class="cardSub" id="carWin">1.16(토) ~ 2.1(월)</span></div>
       <label class="fieldLabel" for="carInput">연세액 (원 · 자동차세 본세 + 지방교육세 30% 합계)</label>
       <div class="inpWrap">
         <input class="inp mono" id="carInput" type="text" inputmode="numeric" maxlength="9" placeholder="예: 49400" autocomplete="off" enterkeyhint="done" aria-label="자동차세 연세액 (원)">
@@ -833,35 +908,35 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
       <div class="carBest"><svg class="ic" aria-hidden="true"><use href="#i-percent"></use></svg><span id="carBest">연세액을 넣으면 월별 절약액을 비교해 드려요</span></div>
       <div class="carBars" id="carBars">
         <div class="barRow" data-month="1">
-          <div class="barLbl"><span class="barM">1월</span><span class="barP mono">4.58%</span></div>
+          <div class="barLbl"><span class="barM">1월</span><span class="barP mono" id="carP1">4.58%</span></div>
           <div class="barTrack"><div class="barFill" id="carBar1"></div></div>
           <span class="barAmt mono" id="carAmt1">—</span>
         </div>
         <div class="barRow dim" data-month="3">
-          <div class="barLbl"><span class="barM">3월</span><span class="barP mono">3.77%</span></div>
+          <div class="barLbl"><span class="barM">3월</span><span class="barP mono" id="carP3">3.77%</span></div>
           <div class="barTrack"><div class="barFill" id="carBar3"></div></div>
           <span class="barAmt mono" id="carAmt3">—</span>
         </div>
         <div class="barRow dim" data-month="6">
-          <div class="barLbl"><span class="barM">6월</span><span class="barP mono">2.50%</span></div>
+          <div class="barLbl"><span class="barM">6월</span><span class="barP mono" id="carP6">2.52%</span></div>
           <div class="barTrack"><div class="barFill" id="carBar6"></div></div>
           <span class="barAmt mono" id="carAmt6">—</span>
         </div>
         <div class="barRow dim" data-month="9">
-          <div class="barLbl"><span class="barM">9월</span><span class="barP mono">1.25%</span></div>
+          <div class="barLbl"><span class="barM">9월</span><span class="barP mono" id="carP9">1.26%</span></div>
           <div class="barTrack"><div class="barFill" id="carBar9"></div></div>
           <span class="barAmt mono" id="carAmt9">—</span>
         </div>
       </div>
       <p class="hint" id="carNote" style="margin-top:8px">1월 공제율은 약 4.58%(334/365 × 5%) · 지방교육세 30%도 함께 줄어든 금액이에요.</p>
-      <div class="noteWell">
+      <div class="noteWell" id="carWhere">
         <strong>납부처</strong> — 서울 등록 차량은 <strong>서울시 이택스(etax.seoul.go.kr) · STAX</strong>, 그 외 지역은 <strong>위택스(wetax.go.kr)</strong>에서 2027.1.16(토)~2.1(월)에 신청·납부하세요.<br>
         <strong>주의</strong> — 자동이체·카드 자동납부에는 연납 할인이 적용되지 않아요. 1월 연납 후 이사·폐차하면 남은 기간은 환급 신청할 수 있어요.
       </div>
     </div>
 
     <div class="card">
-      <div class="cardHead"><h2>2027년 세금 · 정산 D-day</h2><span class="cardSub">오늘 기준 자동 계산</span></div>
+      <div class="cardHead"><h2 id="ddTitle">2027년 세금 · 정산 D-day</h2><span class="cardSub">오늘 기준 자동 계산</span></div>
       <div class="ddList" id="ddList"></div>
     </div>
   </section>
@@ -912,13 +987,66 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
   </div>
 </div>
 
+<div class="scrim" id="presetScrim" hidden>
+  <div class="sheet" id="presetSheet" role="dialog" aria-modal="true" aria-labelledby="presetTitle">
+    <div class="sheetGrip" aria-hidden="true"></div>
+    <div class="sheetHead">
+      <h2 id="presetTitle">예시 편집</h2>
+      <button class="iconBtn" id="presetClose" type="button" aria-label="예시 편집 닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <p class="sheetSub">예시의 금액을 고치거나 내 조건으로 새 예시를 저장해 둘 수 있어요. 예시는 모든 귀속연도에서 같이 쓰고 이 기기에만 저장돼요.</p>
+    <div class="prList" id="presetList"></div>
+    <div class="prActions">
+      <button class="btn primary wide" id="btnAddPreset" type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg>현재 입력을 내 예시로 저장</button>
+      <button class="btn wide" id="btnRestorePresets" type="button"><svg class="ic" aria-hidden="true"><use href="#i-rotate"></use></svg>기본 6종 복원</button>
+    </div>
+    <div class="prForm" id="presetForm" hidden>
+      <div class="prFormHead"><h3 id="pfTitle">예시 수정</h3><span class="cardSub" id="pfSub"></span></div>
+      <label class="fieldLabel" for="pfLabel">이름 (칩에 표시)</label>
+      <input class="inp" id="pfLabel" type="text" maxlength="10" placeholder="예: 내 상황" autocomplete="off" enterkeyhint="done">
+      <label class="fieldLabel" for="pfSalary" style="margin-top:8px">총급여 (만원)</label>
+      <input class="inp mono" id="pfSalary" type="text" inputmode="numeric" maxlength="6" placeholder="6000" autocomplete="off" enterkeyhint="done">
+      <div class="fieldLabel segLabel">자녀 수</div>
+      <div class="seg" id="pfChild" role="group" aria-label="예시 자녀 수">
+        <button class="segBtn active" type="button" data-pfchild="0" aria-pressed="true">0명</button>
+        <button class="segBtn" type="button" data-pfchild="1" aria-pressed="false">1명</button>
+        <button class="segBtn" type="button" data-pfchild="2" aria-pressed="false">2명+</button>
+      </div>
+      <div class="prGrid">
+        <div><label class="fieldLabel" for="pfCredit">신용카드</label><input class="inp mono pfNum" id="pfCredit" type="text" inputmode="numeric" maxlength="6" placeholder="0" autocomplete="off" enterkeyhint="done"></div>
+        <div><label class="fieldLabel" for="pfDebit">체크·현금</label><input class="inp mono pfNum" id="pfDebit" type="text" inputmode="numeric" maxlength="6" placeholder="0" autocomplete="off" enterkeyhint="done"></div>
+        <div><label class="fieldLabel" for="pfCulture">문화체육</label><input class="inp mono pfNum" id="pfCulture" type="text" inputmode="numeric" maxlength="6" placeholder="0" autocomplete="off" enterkeyhint="done"></div>
+        <div><label class="fieldLabel" for="pfMarket">전통시장</label><input class="inp mono pfNum" id="pfMarket" type="text" inputmode="numeric" maxlength="6" placeholder="0" autocomplete="off" enterkeyhint="done"></div>
+        <div><label class="fieldLabel" for="pfTransit">대중교통</label><input class="inp mono pfNum" id="pfTransit" type="text" inputmode="numeric" maxlength="6" placeholder="0" autocomplete="off" enterkeyhint="done"></div>
+        <div><label class="fieldLabel" for="pfRate">세율 구간</label><span class="selWrap"><select class="sel" id="pfRate" aria-label="예시 세율 구간">
+          <option value="auto">자동 추정</option>
+          <option value="6">6% 구간</option>
+          <option value="15">15% 구간</option>
+          <option value="24">24% 구간</option>
+          <option value="35">35% 구간</option>
+          <option value="38">38% 구간</option>
+          <option value="40">40% 구간</option>
+          <option value="42">42% 구간</option>
+          <option value="45">45% 구간</option>
+        </select></span></div>
+      </div>
+      <div class="sheetActions">
+        <button class="btn primary" id="pfSave" type="button">저장</button>
+        <button class="btn" id="pfCancel" type="button">취소</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"><span class="toastIco" id="toastIco" hidden><svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="toastMsg" id="toastMsg"></span><button class="toastAct" id="toastAct" type="button" hidden></button></div>
 
 <script>
 (function(){
   'use strict';
-  var KEY = { theme:'yt_theme', accent:'yt_accent', salary:'yt_salary', child:'yt_child', credit:'yt_credit', debit:'yt_debit', culture:'yt_culture', market:'yt_market', transit:'yt_transit', rate:'yt_rate', local:'yt_local', car:'yt_car', chk:'yt_chk_' };
-  var TITLE = '연말정산·카드 25% 공제 계산기';
+  var KEY = { theme:'yt_theme', accent:'yt_accent', year:'yt_year', presets:'yt_presets_v1' };
+  var LEGACY_YEAR = 2026;
+  var LEGACY_FIELDS = { salary:'yt_salary', child:'yt_child', credit:'yt_credit', debit:'yt_debit', culture:'yt_culture', market:'yt_market', transit:'yt_transit', rate:'yt_rate', local:'yt_local', car:'yt_car' };
+  var MIN_YEAR = 2024;
   var PAL = {
     copper:{ ko:'코퍼 오렌지', mood:'기본 · 따뜻한 구리', light:['#E27A3C','#C2581E'], dark:['#F0945D','#D96B2B'] },
     navy:{ ko:'로열 네이비', mood:'네이비 · 신뢰', light:['#3F63A8','#27447A'], dark:['#86A8E6','#5B82CC'] },
@@ -946,29 +1074,17 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
     { id:'medical', title:'의료비 (실손보험 차감!)', tip:'홈택스 → 의료비', desc:'총급여 3% 초과분 15% 세액공제. 실손보험금을 받은 금액은 반드시 빼고 신고해야 해요!' },
     { id:'family', title:'출산·입양 세액공제', tip:'회사 제출', desc:'출산·입양 자녀 세액공제는 매년 1월 회사에 신청해요. 자녀 수에 따라 금액이 달라져요.' }
   ];
-  var EVENTS = [
-    { s:[2027,1,15], e:[2027,1,15], title:'홈택스 연말정산 간소화 자료 오픈', desc:'지급명세서·카드·의료비 사용액을 한 번에 확인해요.' },
-    { s:[2027,1,16], e:[2027,2,1], title:'자동차세 1월 연납', desc:'약 4.58% 할인 · 1/31이 일요일이라 2/1(월)까지예요.' },
-    { s:[2027,3,10], e:[2027,3,10], title:'연말정산 지급명세서 제출', desc:'회사가 국세청에 제출해요. 그 전에 서류·공제 항목을 내세요.' },
-    { s:[2027,5,1], e:[2027,5,31], title:'종합소득세 확정신고', desc:'부업·임대·사업 소득이 있으면 대상이에요.' },
-    { s:[2027,6,16], e:[2027,6,30], title:'자동차세 1기분 납부', desc:'1~6월분 · 1월에 연납했다면 차액이 자동 반영돼요.' },
-    { s:[2027,7,1], e:[2027,7,31], title:'재산세 납부 (7월)', desc:'주택분 1기분 · 건축물·토지는 9월에 고지돼요.' },
-    { s:[2027,12,16], e:[2027,12,31], title:'자동차세 2기분 납부', desc:'7~12월분 · 1월 연납 시 고지서에서 차감돼요.' }
+  var DEFAULT_PRESETS = [
+    { id:'p3000', label:'3,000만', salary:3000, child:0, credit:500, debit:400, culture:30, market:20, transit:50, rate:'auto' },
+    { id:'p4000', label:'4,000만', salary:4000, child:0, credit:900, debit:600, culture:50, market:50, transit:70, rate:'auto' },
+    { id:'p5000', label:'5,000만', salary:5000, child:1, credit:1100, debit:800, culture:60, market:100, transit:80, rate:'auto' },
+    { id:'p6000', label:'6,000만', salary:6000, child:1, credit:1400, debit:900, culture:80, market:120, transit:100, rate:'auto' },
+    { id:'p8000', label:'8,000만', salary:8000, child:2, credit:2200, debit:1200, culture:100, market:200, transit:150, rate:'auto' },
+    { id:'p10000', label:'1억', salary:10000, child:1, credit:3000, debit:1500, culture:120, market:250, transit:200, rate:'auto' }
   ];
   var CAR_CHIPS = [23400, 37440, 49400, 61750];
-  var CAR_RATES = [ { m:1, r:4.58 }, { m:3, r:3.77 }, { m:6, r:2.50 }, { m:9, r:1.25 } ];
+  var CAR_MONTHS = [ { m:1, mi:0 }, { m:3, mi:2 }, { m:6, mi:5 }, { m:9, mi:8 } ];
   var RING_C = 2 * Math.PI * 40;
-  var EX = {
-    '4000': { salary:4000, child:0, credit:800, debit:500, culture:40, market:30, transit:70 },
-    '6000': { salary:6000, child:1, credit:1400, debit:900, culture:80, market:120, transit:100 },
-    '8000': { salary:8000, child:2, credit:2200, debit:1200, culture:100, market:200, transit:150 }
-  };
-  var S = {
-    theme:'light', accent:'copper',
-    salary:0, children:0, credit:0, debit:0, culture:0, market:0, transit:0,
-    rateSel:'auto', local:true, car:0, checks:{}, filter:'all', tab:'card',
-    toastTimer:0, toastAction:null, dayKey:''
-  };
 
   function $(id){ return document.getElementById(id); }
   function pad2(n){ return (n < 10 ? '0' : '') + n; }
@@ -983,6 +1099,7 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
     return (Math.abs(m) >= 1 ? m.toFixed(1) : (Math.round(m * 100) / 100)) + '만';
   }
   function fmtAmount(n){ return fmtWon(n) + '원'; }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
   function icon(id, cls){
     var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', cls || 'ic sm'); s.setAttribute('aria-hidden', 'true');
     var u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); u.setAttribute('href', id); s.appendChild(u); return s;
@@ -993,7 +1110,69 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
   function lsSet(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
   function lsDel(k){ try { localStorage.removeItem(k); } catch (e) {} }
 
+  /* ── 귀속연도별 저장 (yt_y_<YYYY>_<field> · 기존 yt_* 키는 2026년으로 지연 마이그레이션) ── */
+  function legacyKey(field){ return field.indexOf('chk_') === 0 ? 'yt_' + field : LEGACY_FIELDS[field]; }
+  function yGet(y, field){
+    var v = lsGet('yt_y_' + y + '_' + field);
+    if (v !== null) return v;
+    if (y === LEGACY_YEAR) { var lk = legacyKey(field); if (lk) { var lv = lsGet(lk); if (lv !== null) return lv; } }
+    return null;
+  }
+  function ySet(y, field, v){ lsSet('yt_y_' + y + '_' + field, v); }
+  function yDel(y, field){ lsDel('yt_y_' + y + '_' + field); }
+
+  /* ── 날짜 헬퍼 ── */
+  function todayKey(){ var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function daysTo(y, m, d){
+    var now = new Date(); var t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()); var t1 = new Date(y, m - 1, d);
+    return Math.round((t1 - t0) / 86400000);
+  }
+  function dateLabel(y, m, d){ return m + '.' + d + ' (' + WD[new Date(y, m - 1, d).getDay()] + ')'; }
+  function autoTaxYear(){ var d = new Date(); var m = d.getMonth() + 1; return (m >= 1 && m <= 3) ? d.getFullYear() - 1 : d.getFullYear(); }
+  function leapYear(y){ return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
+  function daysInYear(y){ return leapYear(y) ? 366 : 365; }
+  function monthCum(y){
+    if (leapYear(y)) return [31,60,91,121,152,182,213,244,274,305,335,366];
+    return [31,59,90,120,151,181,212,243,273,304,334,365];
+  }
+  function carRates(payYear){
+    var total = daysInYear(payYear), cum = monthCum(payYear);
+    return CAR_MONTHS.map(function (x) {
+      var days = total - cum[x.mi];
+      var raw = days / total * 5;
+      return { m:x.m, days:days, total:total, raw:raw, pct: Math.round(raw * 100) / 100 };
+    });
+  }
+  function janDeadline(payYear){
+    var d31 = new Date(payYear, 0, 31); var wd = d31.getDay();
+    var end = new Date(payYear, 0, 31), ext = '';
+    if (wd === 6) { end = new Date(payYear, 1, 2); ext = '토요일'; }
+    else if (wd === 0) { end = new Date(payYear, 1, 1); ext = '일요일'; }
+    return { start: new Date(payYear, 0, 16), end: end, ext: ext, d31wd: wd };
+  }
+  function md(d){ return (d.getMonth() + 1) + '.' + d.getDate(); }
+  function mdw(d){ return md(d) + '(' + WD[d.getDay()] + ')'; }
+
+  /* ── 귀속연도별 세법 룰 테이블 (TAX_RULES) ── */
+  function rulesFor(y){
+    if (y >= 2026) {
+      return { year:y, provisional:(y > 2026), childAdd:true, health:true,
+        basicLow:[3000000, 3500000, 4000000], basicHigh:[2500000, 2750000, 3000000],
+        addLow:3000000, addHigh:2000000, baseYear:2026 };
+    }
+    return { year:y, provisional:false, childAdd:false, health:(y >= 2025),
+      basicLow:[3000000, 3000000, 3000000], basicHigh:[2500000, 2500000, 2500000],
+      addLow:3000000, addHigh:2000000, baseYear:y };
+  }
+
   /* ── DOM 캐시 ── */
+  var brandSubEl = $('brandSub'), periodSubEl = $('periodSub'), childSubEl = $('childSub'), basisNoteEl = $('basisNote'), chkHeroLabelEl = $('chkHeroLabel');
+  var ruleNoteEl = $('ruleNote'), yearSelEl = $('yearSel'), yearPrevEl = $('yearPrev'), yearNextEl = $('yearNext');
+  var cmpCardEl = $('cmpCard'), cmpListEl = $('cmpList');
+  var exScrollEl = $('exScroll'), presetEditBtn = $('presetEditBtn');
+  var presetScrim = $('presetScrim'), presetListEl = $('presetList'), presetFormEl = $('presetForm'), pfTitleEl = $('pfTitle'), pfSubEl = $('pfSub');
+  var pfLabelEl = $('pfLabel'), pfSalaryEl = $('pfSalary'), pfChildSeg = $('pfChild'), pfRateEl = $('pfRate');
+  var pfInputs = { credit:$('pfCredit'), debit:$('pfDebit'), culture:$('pfCulture'), market:$('pfMarket'), transit:$('pfTransit') };
   var salaryInput = $('salaryInput'), salaryRange = $('salaryRange'), salaryReadout = $('salaryReadout');
   var childBtns = Array.prototype.slice.call(document.querySelectorAll('#childSeg [data-child]'));
   var CATS = [
@@ -1010,14 +1189,15 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
   var rCredit = $('rCredit'), rDebit = $('rDebit'), rCulture = $('rCulture'), rCultureLbl = $('rCultureLbl'), rMarket = $('rMarket'), rTransit = $('rTransit'), rThr = $('rThr'), rRaw = $('rRaw'), rBasic = $('rBasic'), rAdd = $('rAdd'), rTotal = $('rTotal'), rBasicLimit = $('rBasicLimit'), rAddCap = $('rAddCap');
   var gBasic = $('gBasic'), gAdd = $('gAdd'), gBasicTxt = $('gBasicTxt'), gAddTxt = $('gAddTxt');
   var rateSel = $('rateSel'), localSw = $('localSw'), saveValEl = $('saveVal'), saveMetaEl = $('saveMeta'), btnCopy = $('btnCopy');
-  var exBtns = Array.prototype.slice.call(document.querySelectorAll('.preset[data-ex]'));
   var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab'));
   var tabIndEl = $('tabInd');
   var panelCard = $('panel-card'), panelCheck = $('panel-check'), panelTax = $('panel-tax');
   var chkPct = $('chkPct'), chkArc = $('chkArc'), chkFrac = $('chkFrac'), chkSub = $('chkSub'), chkBar = $('chkBar');
-  var chkListEl = $('chkList'), chkFilter = $('chkFilter'), fAll = $('fAll'), fTodo = $('fTodo'), fDone = $('fDone');
+  var chkListEl = $('chkList'), fAll = $('fAll'), fTodo = $('fTodo'), fDone = $('fDone');
   var chkFilterBtns = Array.prototype.slice.call(document.querySelectorAll('#chkFilter [data-filter]'));
   var carInput = $('carInput'), carChips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-car]')), carBest = $('carBest');
+  var carTitleEl = $('carTitle'), carWinEl = $('carWin'), carNoteEl = $('carNote'), carWhereEl = $('carWhere'), ddTitleEl = $('ddTitle');
+  var carPEls = { 1:$('carP1'), 3:$('carP3'), 6:$('carP6'), 9:$('carP9') };
   var carAmt = { 1:$('carAmt1'), 3:$('carAmt3'), 6:$('carAmt6'), 9:$('carAmt9') };
   var carBar = { 1:$('carBar1'), 3:$('carBar3'), 6:$('carBar6'), 9:$('carBar9') };
   var ddListEl = $('ddList'), ddHeroLabel = $('ddHeroLabel'), ddHeroBadge = $('ddHeroBadge'), ddHeroTitle = $('ddHeroTitle'), ddHeroDate = $('ddHeroDate'), ddHeroDesc = $('ddHeroDesc');
@@ -1025,45 +1205,77 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
   var sumScrim = $('sumScrim'), sumTextEl = $('sumText'), sumStateEl = $('sumState'), sumCopyBtn = $('sumCopy');
   var toastEl = $('toast'), toastMsgEl = $('toastMsg'), toastActEl = $('toastAct'), toastIco = $('toastIco');
 
+  /* ── 상태 ── */
+  var S = {
+    theme:'light', accent:'copper', year:LEGACY_YEAR, minYear:MIN_YEAR, maxYear:2029,
+    salary:0, children:0, credit:0, debit:0, culture:0, market:0, transit:0,
+    rateSel:'auto', local:true, car:0, checks:{}, filter:'all', tab:'card',
+    presets:[], editIdx:-2, armPreset:'', armTimer:0,
+    toastTimer:0, toastAction:null, dayKey:''
+  };
+
   /* ── 상태 읽기 (쓰기 0건) ── */
   function loadState(){
+    S.minYear = MIN_YEAR;
+    S.maxYear = new Date().getFullYear() + 2;
+    if (S.maxYear < LEGACY_YEAR) S.maxYear = LEGACY_YEAR;
     var th = lsGet(KEY.theme);
     if (th !== 'light' && th !== 'dark') th = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
     S.theme = th;
     var ac = lsGet(KEY.accent); if (!PAL[ac]) ac = 'copper'; S.accent = ac;
-    S.salary = parseInt(lsGet(KEY.salary), 10); if (!(S.salary >= 0 && S.salary <= 99999)) S.salary = 0;
-    var ch = parseInt(lsGet(KEY.child), 10); S.children = (ch === 1 || ch === 2) ? ch : 0;
-    ['credit','debit','culture','market','transit'].forEach(function (k) {
-      var v = parseInt(lsGet(KEY[k]), 10); S[k] = (v >= 0 && v <= 99999) ? v : 0;
-    });
-    var rs = lsGet(KEY.rate);
-    S.rateSel = (rs === 'auto') ? 'auto' : (RATES.indexOf(parseInt(rs, 10)) >= 0 ? String(parseInt(rs, 10)) : 'auto');
-    S.local = lsGet(KEY.local) !== '0';
-    var cv = parseInt(lsGet(KEY.car), 10); S.car = (cv >= 0 && cv <= 999999999) ? cv : 0;
-    CHECKS.forEach(function (c) { S.checks[c.id] = lsGet(KEY.chk + c.id) === '1'; });
+    var sy = parseInt(lsGet(KEY.year), 10);
+    if (sy >= S.minYear && sy <= S.maxYear) S.year = sy; else S.year = clamp(autoTaxYear(), S.minYear, S.maxYear);
+    loadYearData();
+    loadPresets();
     S.dayKey = todayKey();
   }
-
-  /* ── 날짜 헬퍼 ── */
-  function todayKey(){ var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
-  function daysTo(y, m, d){
-    var now = new Date(); var t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()); var t1 = new Date(y, m - 1, d);
-    return Math.round((t1 - t0) / 86400000);
+  function loadYearData(){
+    var y = S.year;
+    var sal = parseInt(yGet(y, 'salary'), 10); S.salary = (sal >= 0 && sal <= 99999) ? sal : 0;
+    var ch = parseInt(yGet(y, 'child'), 10); S.children = (ch === 1 || ch === 2) ? ch : 0;
+    ['credit','debit','culture','market','transit'].forEach(function (k) {
+      var v = parseInt(yGet(y, k), 10); S[k] = (v >= 0 && v <= 99999) ? v : 0;
+    });
+    var rs = yGet(y, 'rate');
+    S.rateSel = (rs === 'auto') ? 'auto' : (RATES.indexOf(parseInt(rs, 10)) >= 0 ? String(parseInt(rs, 10)) : 'auto');
+    var lv = yGet(y, 'local'); S.local = (lv === '0') ? false : true;
+    var cv = parseInt(yGet(y, 'car'), 10); S.car = (cv >= 0 && cv <= 999999999) ? cv : 0;
+    var chk = {};
+    CHECKS.forEach(function (c) { chk[c.id] = yGet(y, 'chk_' + c.id) === '1'; });
+    S.checks = chk;
   }
-  function dateLabel(y, m, d){ return m + '.' + d + ' (' + WD[new Date(y, m - 1, d).getDay()] + ')'; }
+  function savedYears(){
+    var set = {};
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i) || '';
+        var m = /^yt_y_(\d{4})_/.exec(k);
+        if (m) { set[parseInt(m[1], 10)] = true; continue; }
+        if (/^yt_(salary|child|credit|debit|culture|market|transit|rate|local|car|chk_.+)$/.test(k)) set[LEGACY_YEAR] = true;
+      }
+    } catch (e) {}
+    var out = []; for (var y in set) if (Object.prototype.hasOwnProperty.call(set, y)) out.push(parseInt(y, 10));
+    return out.sort(function (a, b) { return a - b; });
+  }
+  function snapshot(y){
+    function n(f){ var v = parseInt(yGet(y, f), 10); return (v >= 0 && v <= 99999) ? v : 0; }
+    var ch = parseInt(yGet(y, 'child'), 10);
+    return { salary:n('salary'), children:(ch === 1 || ch === 2) ? ch : 0, credit:n('credit'), debit:n('debit'), culture:n('culture'), market:n('market'), transit:n('transit') };
+  }
 
-  /* ── 공식 산식 (2026년 귀속 · 조특법 제126조의2 · 국세청 안내) ── */
-  function compute(){
-    var sal = S.salary * 10000;
-    var cr = S.credit * 10000, db = S.debit * 10000, cu0 = S.culture * 10000, mk = S.market * 10000, tr = S.transit * 10000;
+  /* ── 공식 산식 (조특법 제126조의2 · 귀속연도별 TAX_RULES) ── */
+  function computeFrom(d, y){
+    var rules = rulesFor(y);
+    var sal = d.salary * 10000;
+    var cr = d.credit * 10000, db = d.debit * 10000, cu0 = d.culture * 10000, mk = d.market * 10000, tr = d.transit * 10000;
     var over70 = sal > 70000000;
     var threshold = Math.round(sal * 0.25);
     var cu = over70 ? 0 : cu0;
     var counted = cr + db + cu + mk + tr;
-    var ch = S.children;
-    var basicLimit = over70 ? [2500000, 2750000, 3000000][ch] : [3000000, 3500000, 4000000][ch];
-    var addCap = over70 ? 2000000 : 3000000;
-    var R = { sal:sal, over70:over70, threshold:threshold, counted:counted, cu:cu, cuIgnored:over70 ? cu0 : 0, basicLimit:basicLimit, addCap:addCap,
+    var ch = d.children;
+    var basicLimit = over70 ? rules.basicHigh[ch] : rules.basicLow[ch];
+    var addCap = over70 ? rules.addHigh : rules.addLow;
+    var R = { year:y, rules:rules, sal:sal, ch:ch, over70:over70, threshold:threshold, counted:counted, cu:cu, cuIgnored:over70 ? cu0 : 0, basicLimit:basicLimit, addCap:addCap,
       cr:cr, db:db, cu0:cu0, mk:mk, tr:tr, gross:0, thrDed:0, raw:0, basic:0, add:0, total:0, pool:0, excess:0,
       branch:'', state:'nosal', remain:0, pct:0, gCredit:0, gDebit:0, gCulture:0, gMarket:0, gTransit:0 };
     if (sal <= 0) return R;
@@ -1089,6 +1301,7 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
     else R.state = 'open';
     return R;
   }
+  function compute(){ return computeFrom(S, S.year); }
   function estRate(sal, ch){
     if (sal <= 0) return 15;
     var ded;
@@ -1109,7 +1322,7 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
   }
   function rateInfo(R){
     var auto = S.rateSel === 'auto';
-    var rate = auto ? estRate(R.sal, S.children) : parseInt(S.rateSel, 10);
+    var rate = auto ? estRate(R.sal, R.ch) : parseInt(S.rateSel, 10);
     if (RATES.indexOf(rate) < 0) rate = 15;
     var eff = rate * (S.local ? 1.1 : 1);
     return { auto:auto, rate:rate, eff:eff, saving: Math.round(R.total * eff / 100) };
@@ -1131,7 +1344,7 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
     r.value = String(rv);
     setRangeFill(r, v / c.max * 100);
   }
-  function paintCoach(R, save){
+  function paintCoach(R){
     var msg;
     if (R.state === 'nosal') msg = '총급여를 먼저 입력하면 25% 문턱과 예상 소득공제를 계산해 드려요.';
     else if (R.state === 'below' && R.counted === 0 && R.cuIgnored > 0) msg = '총급여 7,000만 원 초과라 문화체육은 공제되지 않아요. 신용·체크/현금 입력에 합쳐 주세요.';
@@ -1144,8 +1357,8 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
   function recalc(){
     var R = compute();
     var ri = rateInfo(R);
+    var rules = rulesFor(S.year);
 
-    /* 히어로 */
     heroDedEl.textContent = fmtWon(R.total);
     heroSplitEl.textContent = '기본 ' + manText(R.basic) + ' + 추가 ' + manText(R.add);
     heroSaveEl.textContent = fmtWon(ri.saving) + '원';
@@ -1154,9 +1367,8 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
     var frac = clamp(pct / 100, 0, 1);
     ringArc.style.strokeDashoffset = String((RING_C * (1 - frac)).toFixed(2));
     ringArc.style.opacity = frac > 0 ? '1' : '0';
-    paintCoach(R, ri);
+    paintCoach(R);
 
-    /* 사용액 구성 */
     var scaleMax = Math.max(R.counted, R.threshold, 1);
     var amounts = { credit:R.cr, debit:R.db, culture:(R.over70 ? 0 : R.cu0), market:R.mk, transit:R.tr };
     ['credit','debit','culture','market','transit'].forEach(function (k) {
@@ -1170,11 +1382,12 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
     thrSub.textContent = '문턱 ' + manText(R.threshold);
     thrLine.style.left = (R.sal > 0 ? clamp(R.threshold / scaleMax * 100, 0, 100) : 0).toFixed(2) + '%';
     cultureNote.classList.toggle('warn', R.over70);
-    cultureNote.textContent = R.over70
-      ? '총급여 7,000만 원 초과라 문화체육 30%가 빠져요. 이 금액은 신용카드(15%)·체크/현금(30%) 입력에 합쳐 주세요.'
-      : '도서·신문·공연·영화·박물관·미술관·수영장·헬스장(2025.7.1~). 총급여 7,000만 원 초과 시 30%가 빠지니 신용(15%)·체크/현금(30%)에 합쳐 입력하세요.';
+    if (R.over70) cultureNote.textContent = '총급여 7,000만 원 초과라 문화체육 30%가 빠져요. 이 금액은 신용카드(15%)·체크/현금(30%) 입력에 합쳐 주세요.';
+    else {
+      var culBase = rules.health ? '도서·신문·공연·영화·박물관·미술관·수영장·헬스장(2025.7.1~)' : '도서·신문·공연·영화·박물관·미술관(수영장·헬스장은 2025.7.1~)';
+      cultureNote.textContent = culBase + '. 총급여 7,000만 원 초과 시 30%가 빠지니 신용(15%)·체크/현금(30%)에 합쳐 입력하세요.';
+    }
 
-    /* 공제 내역 */
     rCredit.textContent = '+ ' + fmtAmount(R.gCredit);
     rDebit.textContent = '+ ' + fmtAmount(R.gDebit);
     rCulture.textContent = R.over70 ? (R.cu0 > 0 ? '제외' : '+ 0원') : ('+ ' + fmtAmount(R.gCulture));
@@ -1193,12 +1406,13 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
     gBasicTxt.textContent = manText(R.basic) + ' / ' + manText(R.basicLimit);
     gAddTxt.textContent = manText(R.add) + ' / ' + manText(R.addCap);
 
-    /* 절세액 */
     saveValEl.textContent = fmtWon(ri.saving) + '원';
     saveMetaEl.textContent = (ri.auto ? '자동 추정 ' : '') + '세율 ' + ri.rate + '%' + (S.local ? ' + 지방소득세 ' + (Math.round(ri.rate * 0.1 * 10) / 10) + '%' : ' (지방세 미포함)');
     rateSel.value = S.rateSel;
     localSw.setAttribute('aria-checked', S.local ? 'true' : 'false');
-    exBtns.forEach(function (b) { var e = EX[b.getAttribute('data-ex')]; b.classList.toggle('active', !!e && e.salary === S.salary && e.child === S.children && e.credit === S.credit && e.debit === S.debit && e.culture === S.culture && e.market === S.market && e.transit === S.transit); });
+
+    paintCmp();
+    renderPresets();
     return R;
   }
   function syncAllInputsFromState(){
@@ -1211,12 +1425,13 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
   function buildSummary(){
     var R = compute(); var ri = rateInfo(R);
     var lines = [];
-    lines.push('[연말정산·카드 25% 공제 계산 · 2026년 귀속]');
+    lines.push('[연말정산·카드 25% 공제 계산 · ' + S.year + '년 귀속]');
     lines.push('총급여 ' + commafy(S.salary) + '만 원 · 자녀 ' + (S.children === 2 ? '2명 이상' : S.children + '명'));
     lines.push('사용액: 신용 ' + commafy(S.credit) + '만 · 체크/현금 ' + commafy(S.debit) + '만 · 문화체육 ' + commafy(R.over70 ? 0 : S.culture) + '만 · 전통시장 ' + commafy(S.market) + '만 · 대중교통 ' + commafy(S.transit) + '만');
     lines.push('25% 문턱 ' + manText(R.threshold) + ' → 공제가능액 ' + manText(R.raw));
     lines.push('기본 공제 ' + manText(R.basic) + ' + 추가 공제 ' + manText(R.add) + ' = 총 소득공제 ' + fmtWon(R.total) + '원');
     lines.push('참고 예상 절세액 약 ' + fmtWon(ri.saving) + '원 (세율 ' + ri.rate + '%' + (S.local ? ' + 지방소득세' : '') + ')');
+    if (rulesFor(S.year).provisional) lines.push('※ ' + S.year + '년 세법 미확정 · 2026년 기준 임시 적용');
     lines.push('※ 참고용 추정치이며 실제 환급액은 국세청 홈택스·원천징수영수증 기준입니다.');
     return lines.join('\n');
   }
@@ -1286,36 +1501,63 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
   }
   function toggleCheck(id){
     S.checks[id] = !S.checks[id];
-    if (S.checks[id]) lsSet(KEY.chk + id, '1'); else lsDel(KEY.chk + id);
+    if (S.checks[id]) ySet(S.year, 'chk_' + id, '1'); else yDel(S.year, 'chk_' + id);
     paintChecks();
     var total = CHECKS.length, done = 0; CHECKS.forEach(function (c) { if (S.checks[c.id]) done++; });
     if (done === total) showToast('14개 항목 모두 확인했어요!', null, null, 2600, true);
   }
 
-  /* ── 탭 3 · 자동차세 연납 & D-day ── */
+  /* ── 탭 3 · 자동차세 연납 & D-day (납부연도 = 귀속연도 + 1 · 윤년·말일 연장 자동) ── */
   function paintCar(){
+    var payYear = S.year + 1;
+    var jan = janDeadline(payYear);
+    var rates = carRates(payYear);
+    var rmap = {}; rates.forEach(function (r) { rmap[r.m] = r; });
+    carTitleEl.textContent = payYear + '년 자동차세 연납';
+    carWinEl.textContent = mdw(jan.start) + ' ~ ' + mdw(jan.end);
+    [1,3,6,9].forEach(function (m) { if (carPEls[m]) carPEls[m].textContent = rmap[m].pct.toFixed(2) + '%'; });
+    carNoteEl.textContent = '1월 공제율은 약 ' + rmap[1].pct.toFixed(2) + '%(' + rmap[1].days + '/' + rmap[1].total + ' × 5%) · ' + (leapYear(payYear) ? '윤년 366일' : '평년 365일') + ' 기준 · ' + S.year + '년 귀속 → ' + payYear + '년 납부 기준이에요. 지방교육세 30%도 함께 줄어드는 금액이에요.';
+    carWhereEl.innerHTML = '<strong>납부처</strong> — 서울 등록 차량은 <strong>서울시 이택스(etax.seoul.go.kr) · STAX</strong>, 그 외 지역은 <strong>위택스(wetax.go.kr)</strong>에서 ' + payYear + '.' + md(jan.start) + '~' + md(jan.end) + '에 신청·납부하세요.<br><strong>주의</strong> — 자동이체·카드 자동납부에는 연납 할인이 적용되지 않아요. 1월 연납 후 이사·폐차하면 남은 기간은 환급 신청할 수 있어요.';
     carChips.forEach(function (b) { var on = parseInt(b.getAttribute('data-car'), 10) === S.car; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     if (S.car > 0) {
-      var best = Math.round(S.car * 4.58 / 100);
+      var jr = rates[0];
+      var best = Math.round(S.car * jr.days * 0.05 / jr.total);
       carBest.innerHTML = '1월 연납 시 약 <b>' + fmtWon(best) + '원</b> 절약';
-      CAR_RATES.forEach(function (c) {
-        carBar[c.m].style.width = (c.r / 4.58 * 100).toFixed(1) + '%';
-        carAmt[c.m].textContent = fmtWon(Math.round(S.car * c.r / 100)) + '원';
+      rates.forEach(function (c) {
+        carBar[c.m].style.width = (c.days / jr.days * 100).toFixed(1) + '%';
+        carAmt[c.m].textContent = fmtWon(Math.round(S.car * c.days * 0.05 / c.total)) + '원';
       });
     } else {
       carBest.textContent = '연세액을 넣으면 월별 절약액을 비교해 드려요';
-      CAR_RATES.forEach(function (c) { carBar[c.m].style.width = '0%'; carAmt[c.m].textContent = '—'; });
+      rates.forEach(function (c) { carBar[c.m].style.width = '0%'; carAmt[c.m].textContent = '—'; });
     }
   }
+  function buildEvents(payYear){
+    var jan = janDeadline(payYear);
+    var janRate = carRates(payYear)[0].pct.toFixed(2);
+    var endTxt = jan.ext ? ('1/31이 ' + jan.ext + '이라 ' + mdw(jan.end) + '까지예요.') : ('1/31(' + WD[jan.d31wd] + ')까지예요.');
+    return [
+      { s:[payYear,1,15], e:[payYear,1,15], title:'홈택스 연말정산 간소화 자료 오픈', desc:'지급명세서·카드·의료비 사용액을 한 번에 확인해요.' },
+      { s:[payYear,1,16], e:[payYear, jan.end.getMonth() + 1, jan.end.getDate()], title:'자동차세 1월 연납', desc:'약 ' + janRate + '% 할인 · ' + endTxt },
+      { s:[payYear,3,10], e:[payYear,3,10], title:'연말정산 지급명세서 제출', desc:'회사가 국세청에 제출해요. 그 전에 서류·공제 항목을 내세요.' },
+      { s:[payYear,5,1], e:[payYear,5,31], title:'종합소득세 확정신고', desc:'부업·임대·사업 소득이 있으면 대상이에요.' },
+      { s:[payYear,6,16], e:[payYear,6,30], title:'자동차세 1기분 납부', desc:'1~6월분 · 1월에 연납했다면 차액이 자동 반영돼요.' },
+      { s:[payYear,7,1], e:[payYear,7,31], title:'재산세 납부 (7월)', desc:'주택분 1기분 · 건축물·토지는 9월에 고지돼요.' },
+      { s:[payYear,12,16], e:[payYear,12,31], title:'자동차세 2기분 납부', desc:'7~12월분 · 1월 연납 시 고지서에서 차감돼요.' }
+    ];
+  }
   function paintDDay(){
-    var now = new Date(); var today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    var payYear = S.year + 1;
+    ddTitleEl.textContent = payYear + '년 세금 · 정산 D-day';
+    var EVENTS = buildEvents(payYear);
     var rows = EVENTS.map(function (ev) {
       var dS = daysTo(ev.s[0], ev.s[1], ev.s[2]);
       var dE = daysTo(ev.e[0], ev.e[1], ev.e[2]);
       var st = (dS > 0) ? 'up' : (dE >= 0 ? 'now' : 'past');
       var tag = st === 'up' ? ('D-' + dS) : (st === 'now' ? '진행 중' : '지남');
-      var dateTxt = (ev.s[1] === ev.e[1] && ev.s[2] === ev.e[2]) ? dateLabel(ev.s[0], ev.s[1], ev.s[2]) : (ev.s[1] + '.' + ev.s[2] + ' ~ ' + ev.e[1] + '.' + ev.e[2]);
-      var dayTxt = (ev.s[1] === ev.e[1] && ev.s[2] === ev.e[2]) ? (ev.s[0] + '년') : ('2027년');
+      var single = (ev.s[1] === ev.e[1] && ev.s[2] === ev.e[2]);
+      var dateTxt = single ? dateLabel(ev.s[0], ev.s[1], ev.s[2]) : (ev.s[1] + '.' + ev.s[2] + ' ~ ' + ev.e[1] + '.' + ev.e[2]);
+      var dayTxt = single ? (ev.s[0] + '년') : (String(payYear) + '년');
       return { ev:ev, st:st, tag:tag, dateTxt:dateTxt, dayTxt:dayTxt, dS:dS, dE:dE };
     });
     var next = null;
@@ -1328,12 +1570,12 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
       ddHeroDate.textContent = (next.st === 'now' && next.dE === 0) ? (next.dateTxt + ' · 오늘 마감') : ((next.ev.s[1] === next.ev.e[1] && next.ev.s[2] === next.ev.e[2]) ? (next.ev.s[0] + '.' + pad2(next.ev.s[1]) + '.' + pad2(next.ev.s[2]) + ' (' + WD[new Date(next.ev.s[0], next.ev.s[1] - 1, next.ev.s[2]).getDay()] + ')') : next.dateTxt);
       ddHeroDesc.textContent = next.ev.desc;
     } else {
-      ddHeroLabel.textContent = '2027년 세금 일정';
-      ddHeroBadge.textContent = '완료';
+      ddHeroLabel.textContent = payYear + '년 세금 일정';
+      ddHeroBadge.textContent = '지남';
       ddHeroBadge.className = 'ddHeroBadge quiet';
-      ddHeroTitle.textContent = '올해 세금 일정을 모두 지났어요';
-      ddHeroDate.textContent = '내년 1월 홈택스·연납 일정 확인';
-      ddHeroDesc.textContent = '연말정산 간소화 오픈과 자동차세 1월 연납은 매년 1월에 다시 시작돼요.';
+      ddHeroTitle.textContent = payYear + '년 세금 일정을 모두 지났어요';
+      ddHeroDate.textContent = '귀속연도를 바꿔 다른 해 일정을 볼 수 있어요';
+      ddHeroDesc.textContent = '연납·신고 일정은 귀속연도 다음 해에 열려요.';
     }
     ddListEl.textContent = '';
     rows.forEach(function (r) {
@@ -1350,6 +1592,217 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
       ddListEl.appendChild(card);
     });
   }
+
+  /* ── 귀속연도 UI · 전환 · 연도 비교 ── */
+  function buildYearOptions(){
+    yearSelEl.textContent = '';
+    for (var y = S.minYear; y <= S.maxYear; y++) {
+      var o = document.createElement('option'); o.value = String(y);
+      o.textContent = y + '년 귀속' + (y > 2026 ? ' · 미확정' : '');
+      yearSelEl.appendChild(o);
+    }
+  }
+  function paintYearUI(){
+    document.documentElement.setAttribute('data-year', String(S.year));
+    brandSubEl.textContent = 'YEAR-END TAX · ' + S.year;
+    periodSubEl.textContent = S.year + '년 귀속 · ' + (S.year + 1) + '년 1~2월 정산';
+    var rules = rulesFor(S.year);
+    childSubEl.textContent = rules.childAdd ? '(2026.1.1 사용분~ 한도 확대)' : ('(' + S.year + '년 귀속은 자녀 수 가산 전)');
+    chkHeroLabelEl.textContent = S.year + '년 귀속 누락 점검표';
+    basisNoteEl.textContent = S.year === 2026
+      ? '2026년 귀속 기준 · 조세특례제한법 제126조의2 · 국세청 연말정산 안내(2026.12) 반영'
+      : (rules.provisional ? S.year + '년 귀속은 세법 미확정 · 2026년 기준 임시 적용(실제 공제는 확정 세법·홈택스 기준)' : S.year + '년 귀속 기준 · 조세특례제한법 제126조의2(기본 300만/250만 · 자녀 수 가산 전)');
+    if (rules.provisional) { ruleNoteEl.hidden = false; ruleNoteEl.className = 'ruleNote'; ruleNoteEl.textContent = S.year + '년 세법 미확정 · 2026년 기준 임시 적용'; }
+    else if (!rules.childAdd) { ruleNoteEl.hidden = false; ruleNoteEl.className = 'ruleNote plain'; ruleNoteEl.textContent = S.year + '년 귀속은 자녀 수 가산 전 기준(기본 300만/250만)이에요'; }
+    else { ruleNoteEl.hidden = true; ruleNoteEl.textContent = ''; }
+    yearSelEl.value = String(S.year);
+    yearPrevEl.disabled = S.year <= S.minYear;
+    yearNextEl.disabled = S.year >= S.maxYear;
+    yearPrevEl.setAttribute('aria-disabled', S.year <= S.minYear ? 'true' : 'false');
+    yearNextEl.setAttribute('aria-disabled', S.year >= S.maxYear ? 'true' : 'false');
+  }
+  function setYear(y, silent){
+    y = parseInt(y, 10);
+    if (!(y >= S.minYear && y <= S.maxYear) || y === S.year) return false;
+    S.year = y;
+    lsSet(KEY.year, String(y));
+    loadYearData();
+    syncAllInputsFromState();
+    paintSalaryUI();
+    CATS.forEach(paintCatUI);
+    rateSel.value = S.rateSel;
+    localSw.setAttribute('aria-checked', S.local ? 'true' : 'false');
+    paintYearUI();
+    recalc();
+    paintChecks();
+    paintCar();
+    paintDDay();
+    hideToast();
+    if (!silent) showToast(y + '년 귀속으로 바꿨어요', null, null, 1600, true);
+    return true;
+  }
+  function paintCmp(){
+    var years = savedYears().filter(function (y) {
+      var s = snapshot(y);
+      return s.salary > 0 || s.credit > 0 || s.debit > 0 || s.culture > 0 || s.market > 0 || s.transit > 0;
+    });
+    if (years.length < 2) { cmpCardEl.hidden = true; cmpListEl.textContent = ''; return; }
+    cmpCardEl.hidden = false;
+    cmpListEl.textContent = '';
+    years.forEach(function (y) {
+      var s = snapshot(y); var R = computeFrom(s, y);
+      var b = mk('button', 'cmpBtn' + (y === S.year ? ' active' : ''));
+      b.type = 'button'; b.setAttribute('data-cmp-year', String(y)); b.setAttribute('aria-pressed', y === S.year ? 'true' : 'false');
+      b.appendChild(mk('span', '', y + '년'));
+      b.appendChild(mk('b', '', manText(R.total)));
+      cmpListEl.appendChild(b);
+    });
+  }
+
+  /* ── 예시 프리셋 (기본 6종 + 수정·추가·삭제·복원 · yt_presets_v1) ── */
+  function sanitizePreset(it){
+    if (!it || typeof it !== 'object') return null;
+    var label = (typeof it.label === 'string') ? it.label.trim().slice(0, 10) : '';
+    if (!label) return null;
+    function num(v){ var n = parseInt(v, 10); return (n >= 0 && n <= 99999) ? n : 0; }
+    var ch = parseInt(it.child, 10); ch = (ch === 1 || ch === 2) ? ch : 0;
+    var rt = String(it.rate == null ? 'auto' : it.rate);
+    if (rt !== 'auto' && RATES.indexOf(parseInt(rt, 10)) < 0) rt = 'auto';
+    var id = String(it.id || '');
+    if (!/^[a-z0-9_]{3,24}$/.test(id)) id = 'p' + Math.floor(Math.random() * 1e9).toString(36);
+    return { id:id, label:label, salary:num(it.salary), child:ch, credit:num(it.credit), debit:num(it.debit), culture:num(it.culture), market:num(it.market), transit:num(it.transit), rate: rt === 'auto' ? 'auto' : String(parseInt(rt, 10)) };
+  }
+  function loadPresets(){
+    var raw = lsGet(KEY.presets);
+    var arr = null;
+    if (raw) { try { arr = JSON.parse(raw); } catch (e) { arr = null; } }
+    var out = [];
+    if (Array.isArray(arr)) {
+      arr.slice(0, 8).forEach(function (it) {
+        var p = sanitizePreset(it);
+        if (p && !out.some(function (x) { return x.id === p.id; })) out.push(p);
+      });
+    }
+    if (!out.length) out = clone(DEFAULT_PRESETS);
+    S.presets = out;
+  }
+  function persistPresets(){ lsSet(KEY.presets, JSON.stringify(S.presets)); }
+  function presetMatches(p){
+    if (!p) return false;
+    var rt = p.rate && p.rate !== 'auto' ? p.rate : 'auto';
+    return p.salary === S.salary && p.child === S.children && p.credit === S.credit && p.debit === S.debit && p.culture === S.culture && p.market === S.market && p.transit === S.transit && rt === S.rateSel;
+  }
+  function renderPresets(){
+    exScrollEl.textContent = '';
+    S.presets.forEach(function (p) {
+      var on = presetMatches(p);
+      var b = mk('button', 'preset' + (on ? ' active' : '')); b.type = 'button';
+      b.setAttribute('data-ex', p.id); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = p.label;
+      exScrollEl.appendChild(b);
+    });
+  }
+  function applyPreset(id){
+    var p = null;
+    for (var i = 0; i < S.presets.length; i++) if (S.presets[i].id === id) p = S.presets[i];
+    if (!p) return;
+    S.salary = p.salary; S.children = p.child; S.credit = p.credit; S.debit = p.debit; S.culture = p.culture; S.market = p.market; S.transit = p.transit;
+    S.rateSel = (p.rate && p.rate !== 'auto') ? p.rate : 'auto';
+    ySet(S.year, 'salary', String(S.salary)); ySet(S.year, 'child', String(S.children));
+    ['credit','debit','culture','market','transit'].forEach(function (k) { ySet(S.year, k, String(S[k])); });
+    ySet(S.year, 'rate', S.rateSel);
+    syncAllInputsFromState(); paintSalaryUI(); CATS.forEach(paintCatUI);
+    rateSel.value = S.rateSel;
+    recalc();
+    showToast(p.label + ' 예시로 채웠어요', null, null, 1800, true);
+  }
+  function askPresetSheet(){ renderPresetSheet(); openScrim(presetScrim); try { $('presetClose').focus({ preventScroll: true }); } catch (e) {} }
+  function closePresetSheet(){ closeScrim(presetScrim); hidePresetForm(); }
+  function renderPresetSheet(){
+    presetListEl.textContent = '';
+    S.presets.forEach(function (p, idx) {
+      var row = mk('div', 'prRow');
+      var info = mk('div', 'prInfo');
+      info.appendChild(mk('span', 'prName', p.label));
+      info.appendChild(mk('span', 'prMeta', '총급여 ' + commafy(p.salary) + '만 · 자녀 ' + (p.child === 2 ? '2명+' : p.child + '명') + ' · 신용 ' + commafy(p.credit) + ' / 체크 ' + commafy(p.debit)));
+      row.appendChild(info);
+      var btns = mk('div', 'prBtns');
+      var ed = mk('button', 'prBtn'); ed.type = 'button'; ed.setAttribute('data-pr-edit', String(idx)); ed.textContent = '수정'; ed.setAttribute('aria-label', p.label + ' 예시 수정');
+      btns.appendChild(ed);
+      var armed = S.armPreset === p.id;
+      var dl = mk('button', 'prBtn' + (armed ? ' armed' : '')); dl.type = 'button'; dl.setAttribute('data-pr-del', p.id);
+      if (armed) dl.textContent = '삭제 확인'; else { dl.textContent = '삭제'; dl.setAttribute('aria-label', p.label + ' 예시 삭제'); }
+      btns.appendChild(dl);
+      row.appendChild(btns);
+      presetListEl.appendChild(row);
+    });
+    var addBtn = $('btnAddPreset');
+    if (S.presets.length >= 8) { addBtn.disabled = true; addBtn.style.opacity = '.5'; } else { addBtn.disabled = false; addBtn.style.opacity = ''; }
+  }
+  function hidePresetForm(){ presetFormEl.hidden = true; S.editIdx = -2; }
+  function showPresetForm(idx){
+    S.editIdx = idx;
+    var src;
+    if (idx >= 0 && idx < S.presets.length) {
+      src = S.presets[idx]; pfTitleEl.textContent = '예시 수정'; pfSubEl.textContent = src.label;
+    } else {
+      src = { label:'내 예시', salary:S.salary, child:S.children, credit:S.credit, debit:S.debit, culture:S.culture, market:S.market, transit:S.transit, rate:S.rateSel };
+      pfTitleEl.textContent = '내 예시 추가'; pfSubEl.textContent = '현재 입력값을 불러왔어요';
+    }
+    pfLabelEl.value = src.label;
+    pfSalaryEl.value = src.salary > 0 ? String(src.salary) : '';
+    ['credit','debit','culture','market','transit'].forEach(function (k) { pfInputs[k].value = src[k] > 0 ? String(src[k]) : ''; });
+    var cArr = Array.prototype.slice.call(pfChildSeg.querySelectorAll('[data-pfchild]'));
+    cArr.forEach(function (b) { var on = parseInt(b.getAttribute('data-pfchild'), 10) === (src.child || 0); b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    pfRateEl.value = (src.rate && src.rate !== 'auto') ? src.rate : 'auto';
+    presetFormEl.hidden = false;
+    try { pfLabelEl.focus({ preventScroll: true }); } catch (e) {}
+    try { presetFormEl.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+  }
+  function savePresetForm(){
+    var label = pfLabelEl.value.trim().slice(0, 10);
+    if (!label) { try { pfLabelEl.focus(); } catch (e) {} showToast('예시 이름을 먼저 적어 주세요', null, null, 1800, false); return; }
+    function num(el){ var d = el.value.replace(/[^0-9]/g, ''); var n = d ? parseInt(d, 10) : 0; if (n > 99999) n = 99999; return n; }
+    var ch = 0;
+    Array.prototype.slice.call(pfChildSeg.querySelectorAll('[data-pfchild]')).forEach(function (b) { if (b.getAttribute('aria-pressed') === 'true') ch = parseInt(b.getAttribute('data-pfchild'), 10) || 0; });
+    var rate = pfRateEl.value; if (rate !== 'auto' && RATES.indexOf(parseInt(rate, 10)) < 0) rate = 'auto';
+    var p = { id:'', label:label, salary:num(pfSalaryEl), child:ch, credit:num(pfInputs.credit), debit:num(pfInputs.debit), culture:num(pfInputs.culture), market:num(pfInputs.market), transit:num(pfInputs.transit), rate: rate === 'auto' ? 'auto' : String(parseInt(rate, 10)) };
+    var wasEdit = (S.editIdx >= 0 && S.editIdx < S.presets.length);
+    if (wasEdit) { p.id = S.presets[S.editIdx].id; S.presets[S.editIdx] = p; }
+    else {
+      if (S.presets.length >= 8) { showToast('예시는 최대 8개까지 저장할 수 있어요', null, null, 2000, false); return; }
+      p.id = 'p' + Math.floor(Date.now()).toString(36) + Math.floor(Math.random() * 1296).toString(36);
+      S.presets.push(p);
+    }
+    persistPresets();
+    hidePresetForm();
+    renderPresetSheet();
+    renderPresets();
+    recalc();
+    showToast(wasEdit ? '예시를 저장했어요' : '내 예시로 저장했어요', null, null, 1800, true);
+  }
+  function deletePreset(id){
+    S.presets = S.presets.filter(function (p) { return p.id !== id; });
+    if (!S.presets.length) S.presets = clone(DEFAULT_PRESETS);
+    disarmPreset();
+    persistPresets();
+    renderPresetSheet();
+    renderPresets();
+    recalc();
+    showToast('예시를 삭제했어요', null, null, 1700, true);
+  }
+  function restorePresets(){
+    S.presets = clone(DEFAULT_PRESETS);
+    disarmPreset();
+    persistPresets();
+    hidePresetForm();
+    renderPresetSheet();
+    renderPresets();
+    recalc();
+    showToast('기본 6종 예시로 복원했어요', null, null, 1900, true);
+  }
+  function disarmPreset(){ S.armPreset = ''; if (S.armTimer) { clearTimeout(S.armTimer); S.armTimer = 0; } }
+  function armPreset(id){ disarmPreset(); S.armPreset = id; S.armTimer = setTimeout(function () { S.armPreset = ''; S.armTimer = 0; if (!presetScrim.hidden) renderPresetSheet(); }, 3200); }
 
   /* ── 테마 시트 ── */
   function renderThemeSheet(){
@@ -1444,21 +1897,10 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
       var digits = el.value.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '').slice(0, maxDigits);
       if (el.value !== digits) el.value = digits;
       S[key] = digits ? parseInt(digits, 10) : 0;
-      lsSet(KEY[key], String(S[key]));
+      ySet(S.year, key, String(S[key]));
       if (after) after();
     });
     el.addEventListener('keydown', function (e) { if (e.key === 'Enter') { try { el.blur(); } catch (err) {} } });
-  }
-  function applyExample(k){
-    var e = EX[k]; if (!e) return;
-    S.salary = e.salary; S.children = e.child; S.credit = e.credit; S.debit = e.debit; S.culture = e.culture; S.market = e.market; S.transit = e.transit;
-    lsSet(KEY.salary, String(S.salary)); lsSet(KEY.child, String(S.children));
-    ['credit','debit','culture','market','transit'].forEach(function (kk) { lsSet(KEY[kk], String(S[kk])); });
-    syncAllInputsFromState();
-    paintSalaryUI();
-    CATS.forEach(paintCatUI);
-    recalc();
-    showToast(commafy(e.salary) + '만 예시로 채웠어요', null, null, 1800, true);
   }
 
   function bind(){
@@ -1469,16 +1911,23 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
     lightSeg.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('[data-light]') : null; if (b) setTheme(b.getAttribute('data-light')); });
     accentGridEl.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('.accentOpt') : null; if (b) setAccent(b.getAttribute('data-accent')); });
 
+    /* 귀속연도 */
+    yearSelEl.addEventListener('change', function () { setYear(yearSelEl.value); });
+    yearPrevEl.addEventListener('click', function () { if (S.year > S.minYear) setYear(S.year - 1); });
+    yearNextEl.addEventListener('click', function () { if (S.year < S.maxYear) setYear(S.year + 1); });
+    cmpListEl.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('.cmpBtn') : null; if (b) setYear(b.getAttribute('data-cmp-year')); });
+
+    /* 탭 1 입력 */
     bindNumberInput(salaryInput, 'salary', 5, function () { paintSalaryUI(); recalc(); });
     salaryRange.addEventListener('input', function () {
       var v = parseInt(salaryRange.value, 10); if (!(v >= 2000 && v <= 15000)) return;
-      S.salary = v; salaryInput.value = String(v); lsSet(KEY.salary, String(v));
+      S.salary = v; salaryInput.value = String(v); ySet(S.year, 'salary', String(v));
       paintSalaryUI(); recalc();
     });
     childBtns.forEach(function (b) {
       b.addEventListener('click', function () {
         var v = parseInt(b.getAttribute('data-child'), 10); if (v !== 0 && v !== 1 && v !== 2) return;
-        S.children = v; lsSet(KEY.child, String(v));
+        S.children = v; ySet(S.year, 'child', String(v));
         paintSalaryUI(); recalc();
       });
     });
@@ -1486,14 +1935,40 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
       bindNumberInput($(c.input), c.key, 5, function () { paintCatUI(c); recalc(); });
       $(c.range).addEventListener('input', function () {
         var v = parseInt($(c.range).value, 10); if (!(v >= 0 && v <= c.max)) return;
-        S[c.key] = v; $(c.input).value = v > 0 ? String(v) : ''; lsSet(KEY[c.key], String(v));
+        S[c.key] = v; $(c.input).value = v > 0 ? String(v) : ''; ySet(S.year, c.key, String(v));
         paintCatUI(c); recalc();
       });
     });
-    exBtns.forEach(function (b) { b.addEventListener('click', function () { applyExample(b.getAttribute('data-ex')); }); });
 
-    rateSel.addEventListener('change', function () { S.rateSel = rateSel.value; lsSet(KEY.rate, S.rateSel); recalc(); });
-    localSw.addEventListener('click', function () { S.local = !S.local; lsSet(KEY.local, S.local ? '1' : '0'); recalc(); });
+    /* 예시 프리셋 */
+    exScrollEl.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('.preset') : null; if (b) applyPreset(b.getAttribute('data-ex')); });
+    presetEditBtn.addEventListener('click', askPresetSheet);
+    $('presetClose').addEventListener('click', closePresetSheet);
+    presetScrim.addEventListener('click', function (e) { if (e.target === presetScrim) closePresetSheet(); });
+    presetListEl.addEventListener('click', function (e) {
+      var ed = e.target.closest ? e.target.closest('[data-pr-edit]') : null;
+      if (ed) { showPresetForm(parseInt(ed.getAttribute('data-pr-edit'), 10)); return; }
+      var dl = e.target.closest ? e.target.closest('[data-pr-del]') : null;
+      if (dl) {
+        var id = dl.getAttribute('data-pr-del');
+        if (S.armPreset === id) deletePreset(id); else { armPreset(id); renderPresetSheet(); }
+      }
+    });
+    $('btnAddPreset').addEventListener('click', function () { if (S.presets.length >= 8) { showToast('예시는 최대 8개까지 저장할 수 있어요', null, null, 2000, false); return; } showPresetForm(-1); });
+    $('btnRestorePresets').addEventListener('click', restorePresets);
+    pfChildSeg.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-pfchild]') : null; if (!b) return;
+      Array.prototype.slice.call(pfChildSeg.querySelectorAll('[data-pfchild]')).forEach(function (x) { var on = x === b; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    });
+    Array.prototype.slice.call(document.querySelectorAll('.pfNum, #pfSalary')).forEach(function (el) {
+      el.addEventListener('input', function () { var d = el.value.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '').slice(0, 5); if (el.value !== d) el.value = d; });
+    });
+    $('pfSave').addEventListener('click', savePresetForm);
+    $('pfCancel').addEventListener('click', hidePresetForm);
+
+    /* 세율 · 지방세 · 복사 */
+    rateSel.addEventListener('change', function () { S.rateSel = rateSel.value; ySet(S.year, 'rate', S.rateSel); recalc(); });
+    localSw.addEventListener('click', function () { S.local = !S.local; ySet(S.year, 'local', S.local ? '1' : '0'); recalc(); });
     btnCopy.addEventListener('click', function () { tryCopy(buildSummary(), false); });
     sumScrim.addEventListener('click', function (e) { if (e.target === sumScrim) closeScrim(sumScrim); });
     $('sumClose').addEventListener('click', function () { closeScrim(sumScrim); });
@@ -1514,9 +1989,10 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
     carChips.forEach(function (b) {
       b.addEventListener('click', function () {
         var v = parseInt(b.getAttribute('data-car'), 10); if (!(v > 0)) return;
-        S.car = v; carInput.value = String(v); lsSet(KEY.car, String(v));
+        S.car = v; carInput.value = String(v); ySet(S.year, 'car', String(v));
         paintCar();
-        showToast(fmtWon(v) + '원으로 채웠어요 · 1월 연납 시 약 ' + fmtWon(Math.round(v * 4.58 / 100)) + '원 절약', null, null, 2200, true);
+        var jr = carRates(S.year + 1)[0];
+        showToast(fmtWon(v) + '원으로 채웠어요 · ' + (S.year + 1) + '년 1월 연납 시 약 ' + fmtWon(Math.round(v * jr.days * 0.05 / jr.total)) + '원 절약', null, null, 2200, true);
       });
     });
 
@@ -1525,6 +2001,7 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
       if (e.key !== 'Escape') return;
       if (!themeScrim.hidden) closeScrim(themeScrim);
       if (!sumScrim.hidden) closeScrim(sumScrim);
+      if (!presetScrim.hidden) closePresetSheet();
     });
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) return;
@@ -1547,8 +2024,10 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
     CATS.forEach(paintCatUI);
     rateSel.value = S.rateSel;
     localSw.setAttribute('aria-checked', S.local ? 'true' : 'false');
+    buildYearOptions();
     bind();
     renderThemeSheet();
+    paintYearUI();
     recalc();
     paintChecks();
     paintCar();
