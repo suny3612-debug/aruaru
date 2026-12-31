@@ -1471,9 +1471,15 @@ html[data-theme="dark"] .toastIco{ color:#0A102E; }
     try { $('sumCopy').focus({ preventScroll: true }); } catch (e) {}
   }
   function tryCopy(text, fromSheet, title){
+    var hasAsync = !!(navigator.clipboard && typeof navigator.clipboard.writeText === 'function');
     copyText(text).then(function (ok) {
       if (ok) {
         if (fromSheet) $('sumState').textContent = '복사했어요. 붙여 넣어 보세요.';
+        else if (!hasAsync) {
+          /* 클립보드 API가 없는 화면(피클 미니앱 WebView 등)은 선택 가능한 평문 요약 시트를 함께 보여 줌 */
+          openSummary(title || '계산 결과 요약', text);
+          $('sumState').textContent = '복사했어요. 붙여 넣어 보세요. 안 되면 위 요약을 길게 눌러 직접 복사해 주세요.';
+        }
         showToast('계산 결과를 복사했어요', null, null, 2200, true);
       } else {
         if (!fromSheet) openSummary(title || '계산 결과 요약', text);
