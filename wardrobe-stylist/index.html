@@ -1230,6 +1230,43 @@ input[type="search"], input[type="text"]{ min-height:36px; padding:7px 12px; fon
 @media (prefers-reduced-motion: reduce){
   *, *::before, *::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
 }
+
+/* ══════════ v4.5 텍스트↔도형 황금 비율 ([#32574] — 높이÷폰트 2.4~2.8×) ══════════
+   "텍스트 크기를 키울 부분은 키우고, 도형 크기를 조절할 부분은 조절"
+   · 1계층 주요 CTA · 메인 세그먼트 : 폰트 13.5~14px · 700 · 높이 36~38px · radius 11~12px (세그먼트 트레이 padding 4px)
+   · 2계층 필터·기온·무드·옷 종류·이너 매칭 칩 : 폰트 12.5px · 높이 30~32px · padding 5px 12px · line-height 1.2
+   · 3계층 카드 보조 버튼 : 폰트 12~12.5px · 높이 30~32px · 가로 패딩 균형(줄바꿈 없음) */
+
+/* ── 1계층 — 메인 세그먼트 (여성/남성/내 사진 · 실착 화보/5피스 코디 보드) ── */
+#genderSeg, #stageSeg{ padding:4px; gap:3px; border-radius:16px; }
+#genderSeg button, #stageSeg button{ height:36px; min-height:36px; padding:0 14px; border-radius:12px; font-size:14px; font-weight:700; line-height:1.2; }
+#genderSeg button{ padding:0 10px; }
+
+/* ── 1계층 — 주요 CTA (이 색으로 옷장 코디 찾기 · 실착 화보로 보기 · 다른 코디 셔플 · 홈 화면 추가) ── */
+#harmonyCard [data-act="color-to-outfit"]{ height:38px; min-height:38px; padding:9px 16px; border-radius:12px; font-size:14px; font-weight:700; line-height:1.2; }
+#itemGrid [data-fititem], #sheetBody [data-act="item-fit"]{ height:36px; min-height:36px; padding:8px 14px; border-radius:11px; font-size:13.5px; font-weight:700; line-height:1.2; }
+.actRow .btn.btnMain{ height:38px; min-height:38px; padding:9px 16px; border-radius:12px; font-size:14px; font-weight:700; }
+.pwaBar .pwaBtn{ min-height:36px; padding:7px 14px; font-size:13.5px; font-weight:700; }
+.pwaSheet .pwaAct, .pwaSheet .pwaOk{ font-size:13.5px; }
+.btn{ font-size:13.5px; }   /* 36 ÷ 13.5 = 2.67 */
+.btnSm{ font-size:12.5px; } /* 32 ÷ 12.5 = 2.56 */
+
+/* ── 2계층 — 필터·기온·무드·옷 종류·이너 매칭 칩 ── */
+.chip, .tempRow .chip{ font-size:12.5px; line-height:1.2; }
+.chipSm{ font-size:12px; }
+.innerChip{ font-size:12px; }
+.ckOut{ font-size:12.5px; }
+.stSeg button, .stZoomCtl button, .miniSeg button, .palModeSeg button{ font-size:12.5px; }
+.freeBar .autoChip{ font-size:12.5px; }
+.ckGenderSeg button{ font-size:12.5px; }
+.zoomBadge{ font-size:11.5px; }
+
+/* ── 3계층 — 카드 보조 버튼 (입었어요 +1 · 이 옷으로 코디 · 수정 · 삭제 · 원위치 · 5피스 보드로 보기) ── */
+.wearRow .btn{ height:32px; min-height:32px; padding:5px 12px; font-size:12.5px; }
+.itemBtns .btn{ height:32px; min-height:32px; padding:5px 10px; font-size:12.5px; }
+.stageBtns .btn{ height:32px; min-height:32px; padding:5px 12px; font-size:12.5px; }
+.actRow .btn{ font-size:12.5px; }
+.savedBtns .btn{ font-size:12px; }
 </style>
 <style id="pwaStyle">
 .pwaBar{ display:none; max-width:1180px; margin:0 auto; padding:10px 16px 0; }
@@ -4121,7 +4158,7 @@ function renderItemSheet(){
   var tpoBtns = WD.TPO.map(function(t){ return '<button type="button" class="chip" data-drtpo="' + t.id + '" aria-pressed="' + (d.tpos.indexOf(t.id) >= 0) + '">' + esc(t.ko) + '</button>'; }).join('');
   var toneOpts = WD.TONES.filter(function(t){ return t.id !== 'all'; }).map(function(t){ return '<option value="' + t.id + '"' + (d.tone === t.id ? ' selected' : '') + '>' + esc(t.ko) + '</option>'; }).join('');
   $('#sheetBody').innerHTML =
-    (d.id ? '<button type="button" class="btn btnPrimary" style="width:100%;min-height:48px;margin-bottom:10px" data-act="item-fit"><span>실착 화보로 보기</span></button>' : '') +
+    (d.id ? '<button type="button" class="btn btnPrimary" style="width:100%;margin-bottom:10px" data-act="item-fit"><span>실착 화보로 보기</span></button>' : '') +
     '<div class="formGrid">' +
       '<div class="field"><label for="itName">옷 이름</label><input type="text" id="itName" maxlength="30" placeholder="예) 오트밀 캐시미어 니트" value="' + esc(d.name) + '"></div>' +
       '<div class="field"><label>카테고리</label><div class="miniSeg" id="itCatSeg" role="group" aria-label="카테고리">' + catBtns + '</div></div>' +
