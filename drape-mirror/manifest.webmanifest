@@ -1,0 +1,26 @@
+{
+ "name": "퍼스널 컬러 드레이프 미러 — ARUARU",
+ "short_name": "드레이프 미러",
+ "description": "실크 드레이프 천과 실사 모델·내 사진으로 피부톤이 화사해 보이는 컬러를 찾는 셀프 퍼스널 컬러 스튜디오. 로그인·설치 없이 무료.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "theme_color": "#E8ECF2",
+ "background_color": "#E8ECF2",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
