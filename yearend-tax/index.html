@@ -44,7 +44,7 @@
 </script>
 <style>
 /* ──────────────────────────────────────────────────────────────
-   연말정산·카드 25% 공제 계산기 · ARUARU 17번 신작 · v1.0
+   연말정산·카드 25% 공제 계산기 · ARUARU 17번 신작 · v2.1
    Cool Ceramic Neumorphism + Copper Orange
    — 쿨 포슬린 세라믹 92% 무채색 + 단 하나의 코퍼 오렌지 포인트
    ────────────────────────────────────────────────────────────── */
@@ -219,6 +219,42 @@ html[data-theme="dark"] .icMoon{ display:none; }
 .segBtn:active{ transform:scale(.97); }
 .segBtn.active{ background:var(--puck-grad); color:var(--accent-ink); box-shadow:var(--neu-out-sm); }
 .segNum{ font-family:var(--font-mono); font-size:11px; font-weight:700; opacity:.85; }
+
+/* ── 기본공제대상 자녀 수 수기 스테퍼 (오목 웰 − · 숫자 · + 명) + 빠른 선택 칩 (0~5명) ── */
+.childStep{ display:flex; align-items:center; gap:8px; min-width:0; }
+.stepBtn{
+  position:relative; flex:none; display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:50%;
+  border:1px solid var(--edge-hi); background:var(--surface-grad-sm); color:var(--ink); font-size:20px; font-weight:800; line-height:1; box-shadow:var(--neu-out-sm);
+  transition:box-shadow .14s ease, transform .12s ease, opacity .15s ease;
+}
+.stepBtn:active{ box-shadow:var(--neu-in-sm); transform:scale(.96); }
+.stepBtn[disabled]{ opacity:.35; box-shadow:none; }
+.stepWell{
+  flex:1 1 auto; min-width:0; display:flex; align-items:center; justify-content:center; gap:2px; height:46px; padding:0 10px;
+  border-radius:16px; background:var(--bg); box-shadow:var(--neu-in-sm);
+}
+.stepWell:focus-within{ box-shadow:var(--neu-in-sm), 0 0 0 2px rgba(var(--acc-glow),.38); }
+.stepNum{
+  width:58px; height:44px; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; text-align:center;
+  font-size:20px; font-weight:800; line-height:1.2; color:var(--accent-ink); -webkit-appearance:none; -moz-appearance:textfield; appearance:textfield;
+  font-variant-numeric:tabular-nums;
+}
+.stepNum:focus{ outline:none; }
+.stepNum::-webkit-outer-spin-button,.stepNum::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+.stepUnit{ flex:none; font-size:13px; font-weight:700; color:var(--ink2); }
+.childChips{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; min-width:0; }
+.childChip{
+  position:relative; flex:1 1 0; min-width:0; display:inline-flex; align-items:center; justify-content:center; height:34px; padding:0 2px; border-radius:12px;
+  border:1px solid var(--edge-hi); background:var(--surface-grad-sm); box-shadow:var(--neu-out-sm);
+  font-size:12.5px; font-weight:700; color:var(--ink); white-space:nowrap; transition:transform .12s ease, box-shadow .14s ease, background .16s ease, color .16s ease;
+}
+.childChip::after{ content:""; position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); height:var(--tap); }
+.childChip:active{ transform:scale(.97); box-shadow:var(--neu-in-sm); }
+.childChip.active{ background:var(--accent-soft); color:var(--accent-ink); box-shadow:var(--neu-in-sm), 0 0 0 1.5px rgba(var(--acc-glow),.5); }
+.childHint{
+  margin-top:8px; padding:9px 11px; border-radius:14px; background:var(--bg); box-shadow:var(--neu-in-sm);
+  font-size:11.5px; line-height:1.55; font-weight:600; color:var(--ink2);
+}
 
 /* ── 슬라이더 (오목 홈 + 그라데이션 채움 + 세라믹 퍽 썸) ── */
 .range{ -webkit-appearance:none; appearance:none; width:100%; height:44px; margin:0; background:transparent; font-size:15.5px; cursor:pointer; touch-action:pan-y; }
@@ -712,11 +748,23 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
       <input class="range" id="salaryRange" type="range" min="2000" max="15000" step="100" value="2000" aria-label="총급여 슬라이더 (만원)">
       <div class="rangeEnds"><span>2,000만</span><span id="salaryReadout" class="mono">입력 전</span><span>1억 5,000만</span></div>
       <div class="fieldLabel segLabel">기본공제대상 자녀 수 <span class="cardSub" id="childSub">(2026.1.1 사용분~ 한도 확대)</span></div>
-      <div class="seg" id="childSeg" role="group" aria-label="자녀 수">
-        <button class="segBtn active" type="button" data-child="0" aria-pressed="true">0명</button>
-        <button class="segBtn" type="button" data-child="1" aria-pressed="false">1명</button>
-        <button class="segBtn" type="button" data-child="2" aria-pressed="false">2명+</button>
+      <div class="childStep" role="group" aria-label="기본공제대상 자녀 수 수기 입력">
+        <button class="stepBtn" id="childMinus" type="button" aria-label="자녀 수 1명 줄이기">−</button>
+        <div class="stepWell">
+          <input class="stepNum mono" id="childInput" type="number" min="0" max="20" step="1" inputmode="numeric" value="0" autocomplete="off" enterkeyhint="done" aria-label="기본공제대상 자녀 수 (0~20명)">
+          <span class="stepUnit">명</span>
+        </div>
+        <button class="stepBtn" id="childPlus" type="button" aria-label="자녀 수 1명 늘리기">+</button>
       </div>
+      <div class="childChips" id="childChips" role="group" aria-label="자녀 수 빠른 선택">
+        <button class="childChip" type="button" data-cchip="0" aria-pressed="false">0명</button>
+        <button class="childChip" type="button" data-cchip="1" aria-pressed="false">1명</button>
+        <button class="childChip" type="button" data-cchip="2" aria-pressed="false">2명</button>
+        <button class="childChip" type="button" data-cchip="3" aria-pressed="false">3명</button>
+        <button class="childChip" type="button" data-cchip="4" aria-pressed="false">4명</button>
+        <button class="childChip" type="button" data-cchip="5" aria-pressed="false">5명</button>
+      </div>
+      <p class="childHint" id="childHint" hidden></p>
     </div>
 
     <div class="card">
@@ -1006,11 +1054,14 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
       <input class="inp" id="pfLabel" type="text" maxlength="10" placeholder="예: 내 상황" autocomplete="off" enterkeyhint="done">
       <label class="fieldLabel" for="pfSalary" style="margin-top:8px">총급여 (만원)</label>
       <input class="inp mono" id="pfSalary" type="text" inputmode="numeric" maxlength="6" placeholder="6000" autocomplete="off" enterkeyhint="done">
-      <div class="fieldLabel segLabel">자녀 수</div>
-      <div class="seg" id="pfChild" role="group" aria-label="예시 자녀 수">
-        <button class="segBtn active" type="button" data-pfchild="0" aria-pressed="true">0명</button>
-        <button class="segBtn" type="button" data-pfchild="1" aria-pressed="false">1명</button>
-        <button class="segBtn" type="button" data-pfchild="2" aria-pressed="false">2명+</button>
+      <label class="fieldLabel segLabel" for="pfChildInput">자녀 수 <span class="cardSub">(0~20명 수기 입력)</span></label>
+      <div class="childStep" role="group" aria-label="예시 자녀 수 수기 입력">
+        <button class="stepBtn" id="pfChildMinus" type="button" aria-label="예시 자녀 수 1명 줄이기">−</button>
+        <div class="stepWell">
+          <input class="stepNum mono" id="pfChildInput" type="number" min="0" max="20" step="1" inputmode="numeric" value="0" autocomplete="off" enterkeyhint="done" aria-label="예시 자녀 수 (0~20명)">
+          <span class="stepUnit">명</span>
+        </div>
+        <button class="stepBtn" id="pfChildPlus" type="button" aria-label="예시 자녀 수 1명 늘리기">+</button>
       </div>
       <div class="prGrid">
         <div><label class="fieldLabel" for="pfCredit">신용카드</label><input class="inp mono pfNum" id="pfCredit" type="text" inputmode="numeric" maxlength="6" placeholder="0" autocomplete="off" enterkeyhint="done"></div>
@@ -1171,10 +1222,13 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
   var cmpCardEl = $('cmpCard'), cmpListEl = $('cmpList');
   var exScrollEl = $('exScroll'), presetEditBtn = $('presetEditBtn');
   var presetScrim = $('presetScrim'), presetListEl = $('presetList'), presetFormEl = $('presetForm'), pfTitleEl = $('pfTitle'), pfSubEl = $('pfSub');
-  var pfLabelEl = $('pfLabel'), pfSalaryEl = $('pfSalary'), pfChildSeg = $('pfChild'), pfRateEl = $('pfRate');
+  var pfLabelEl = $('pfLabel'), pfSalaryEl = $('pfSalary'), pfRateEl = $('pfRate');
+  var pfChildInput = $('pfChildInput'), pfChildMinus = $('pfChildMinus'), pfChildPlus = $('pfChildPlus');
   var pfInputs = { credit:$('pfCredit'), debit:$('pfDebit'), culture:$('pfCulture'), market:$('pfMarket'), transit:$('pfTransit') };
   var salaryInput = $('salaryInput'), salaryRange = $('salaryRange'), salaryReadout = $('salaryReadout');
-  var childBtns = Array.prototype.slice.call(document.querySelectorAll('#childSeg [data-child]'));
+  var CHILD_MAX = 20;
+  var childInput = $('childInput'), childMinus = $('childMinus'), childPlus = $('childPlus'), childChipsEl = $('childChips'), childHintEl = $('childHint');
+  var childChips = Array.prototype.slice.call(document.querySelectorAll('#childChips [data-cchip]'));
   var CATS = [
     { key:'credit', input:'creditInput', range:'creditRange', max:5000 },
     { key:'debit', input:'debitInput', range:'debitRange', max:5000 },
@@ -1205,6 +1259,16 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
   var sumScrim = $('sumScrim'), sumTextEl = $('sumText'), sumStateEl = $('sumState'), sumCopyBtn = $('sumCopy');
   var toastEl = $('toast'), toastMsgEl = $('toastMsg'), toastActEl = $('toastAct'), toastIco = $('toastIco');
 
+  /* ── 자녀 수 0~20 정수 헬퍼 (수기 입력 · 클램프) ── */
+  function clampChild(v){ return clamp(v, 0, CHILD_MAX); }
+  function parseChildInt(raw){
+    var s = String(raw == null ? '' : raw).trim();
+    if (s === '') return 0;
+    var n = Number(s);
+    if (!isFinite(n)) return 0;
+    return clampChild(Math.floor(n));
+  }
+
   /* ── 상태 ── */
   var S = {
     theme:'light', accent:'copper', year:LEGACY_YEAR, minYear:MIN_YEAR, maxYear:2029,
@@ -1232,7 +1296,7 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
   function loadYearData(){
     var y = S.year;
     var sal = parseInt(yGet(y, 'salary'), 10); S.salary = (sal >= 0 && sal <= 99999) ? sal : 0;
-    var ch = parseInt(yGet(y, 'child'), 10); S.children = (ch === 1 || ch === 2) ? ch : 0;
+    var ch = parseInt(yGet(y, 'child'), 10); S.children = isNaN(ch) ? 0 : clampChild(ch);
     ['credit','debit','culture','market','transit'].forEach(function (k) {
       var v = parseInt(yGet(y, k), 10); S[k] = (v >= 0 && v <= 99999) ? v : 0;
     });
@@ -1260,7 +1324,7 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
   function snapshot(y){
     function n(f){ var v = parseInt(yGet(y, f), 10); return (v >= 0 && v <= 99999) ? v : 0; }
     var ch = parseInt(yGet(y, 'child'), 10);
-    return { salary:n('salary'), children:(ch === 1 || ch === 2) ? ch : 0, credit:n('credit'), debit:n('debit'), culture:n('culture'), market:n('market'), transit:n('transit') };
+    return { salary:n('salary'), children:isNaN(ch) ? 0 : clampChild(ch), credit:n('credit'), debit:n('debit'), culture:n('culture'), market:n('market'), transit:n('transit') };
   }
 
   /* ── 공식 산식 (조특법 제126조의2 · 귀속연도별 TAX_RULES) ── */
@@ -1272,8 +1336,9 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
     var threshold = Math.round(sal * 0.25);
     var cu = over70 ? 0 : cu0;
     var counted = cr + db + cu + mk + tr;
-    var ch = d.children;
-    var basicLimit = over70 ? rules.basicHigh[ch] : rules.basicLow[ch];
+    var ch = clampChild(d.children);
+    var chIdx = ch >= 2 ? 2 : ch; /* 조특법 §126조의2: 자녀 2명 이상은 기본 한도 동일(2026년 귀속 400만/300만) */
+    var basicLimit = over70 ? rules.basicHigh[chIdx] : rules.basicLow[chIdx];
     var addCap = over70 ? rules.addHigh : rules.addLow;
     var R = { year:y, rules:rules, sal:sal, ch:ch, over70:over70, threshold:threshold, counted:counted, cu:cu, cuIgnored:over70 ? cu0 : 0, basicLimit:basicLimit, addCap:addCap,
       cr:cr, db:db, cu0:cu0, mk:mk, tr:tr, gross:0, thrDed:0, raw:0, basic:0, add:0, total:0, pool:0, excess:0,
@@ -1335,7 +1400,45 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
     var rv = clamp(S.salary > 0 ? S.salary : 2000, 2000, 15000);
     salaryRange.value = String(rv);
     setRangeFill(salaryRange, S.salary > 0 ? ((rv - 2000) / 13000 * 100) : 0);
-    childBtns.forEach(function (b) { var on = parseInt(b.getAttribute('data-child'), 10) === S.children; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    paintChildUI(true);
+  }
+  function childLimitWon(){
+    var rules = rulesFor(S.year);
+    var over70 = (S.salary * 10000) > 70000000;
+    if (rules.childAdd) return over70 ? rules.basicHigh[2] : rules.basicLow[2];
+    return over70 ? rules.basicHigh[0] : rules.basicLow[0];
+  }
+  function paintChildUI(syncInput){
+    var n = S.children;
+    if (syncInput) childInput.value = String(n);
+    childMinus.disabled = n <= 0; childPlus.disabled = n >= CHILD_MAX;
+    childMinus.setAttribute('aria-disabled', n <= 0 ? 'true' : 'false');
+    childPlus.setAttribute('aria-disabled', n >= CHILD_MAX ? 'true' : 'false');
+    childChips.forEach(function (b) {
+      var on = parseInt(b.getAttribute('data-cchip'), 10) === n;
+      b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var rules = rulesFor(S.year);
+    if (n >= 3) {
+      var lim = manText(childLimitWon());
+      childHintEl.hidden = false;
+      childHintEl.textContent = rules.childAdd
+        ? ('실제 입력한 ' + n + '명으로 저장·비교·복사됩니다. 카드 소득공제 기본 한도는 법정 기준상 2명 이상 동일(' + lim + ')해요.')
+        : ('실제 입력한 ' + n + '명으로 저장·비교·복사됩니다. ' + S.year + '년 귀속은 자녀 수 가산 시행 전 기준(기본 ' + lim + ')이에요.');
+    } else {
+      childHintEl.hidden = true;
+      childHintEl.textContent = '';
+    }
+  }
+  function saveChild(n){
+    S.children = clampChild(n);
+    ySet(S.year, 'child', String(S.children));
+  }
+  function setChild(n, skipInput){
+    saveChild(n);
+    if (!skipInput) childInput.value = String(S.children);
+    paintChildUI(false);
+    recalc();
   }
   function paintCatUI(c){
     var v = S[c.key];
@@ -1426,7 +1529,7 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
     var R = compute(); var ri = rateInfo(R);
     var lines = [];
     lines.push('[연말정산·카드 25% 공제 계산 · ' + S.year + '년 귀속]');
-    lines.push('총급여 ' + commafy(S.salary) + '만 원 · 자녀 ' + (S.children === 2 ? '2명 이상' : S.children + '명'));
+    lines.push('총급여 ' + commafy(S.salary) + '만 원 · 자녀 ' + S.children + '명' + (S.children >= 3 ? ' (카드 기본한도 2명 이상 동일)' : ''));
     lines.push('사용액: 신용 ' + commafy(S.credit) + '만 · 체크/현금 ' + commafy(S.debit) + '만 · 문화체육 ' + commafy(R.over70 ? 0 : S.culture) + '만 · 전통시장 ' + commafy(S.market) + '만 · 대중교통 ' + commafy(S.transit) + '만');
     lines.push('25% 문턱 ' + manText(R.threshold) + ' → 공제가능액 ' + manText(R.raw));
     lines.push('기본 공제 ' + manText(R.basic) + ' + 추가 공제 ' + manText(R.add) + ' = 총 소득공제 ' + fmtWon(R.total) + '원');
@@ -1665,7 +1768,7 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
     var label = (typeof it.label === 'string') ? it.label.trim().slice(0, 10) : '';
     if (!label) return null;
     function num(v){ var n = parseInt(v, 10); return (n >= 0 && n <= 99999) ? n : 0; }
-    var ch = parseInt(it.child, 10); ch = (ch === 1 || ch === 2) ? ch : 0;
+    var ch = parseInt(it.child, 10); ch = isNaN(ch) ? 0 : clampChild(ch);
     var rt = String(it.rate == null ? 'auto' : it.rate);
     if (rt !== 'auto' && RATES.indexOf(parseInt(rt, 10)) < 0) rt = 'auto';
     var id = String(it.id || '');
@@ -1724,7 +1827,7 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
       var row = mk('div', 'prRow');
       var info = mk('div', 'prInfo');
       info.appendChild(mk('span', 'prName', p.label));
-      info.appendChild(mk('span', 'prMeta', '총급여 ' + commafy(p.salary) + '만 · 자녀 ' + (p.child === 2 ? '2명+' : p.child + '명') + ' · 신용 ' + commafy(p.credit) + ' / 체크 ' + commafy(p.debit)));
+      info.appendChild(mk('span', 'prMeta', '총급여 ' + commafy(p.salary) + '만 · 자녀 ' + p.child + '명 · 신용 ' + commafy(p.credit) + ' / 체크 ' + commafy(p.debit)));
       row.appendChild(info);
       var btns = mk('div', 'prBtns');
       var ed = mk('button', 'prBtn'); ed.type = 'button'; ed.setAttribute('data-pr-edit', String(idx)); ed.textContent = '수정'; ed.setAttribute('aria-label', p.label + ' 예시 수정');
@@ -1739,6 +1842,18 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
     var addBtn = $('btnAddPreset');
     if (S.presets.length >= 8) { addBtn.disabled = true; addBtn.style.opacity = '.5'; } else { addBtn.disabled = false; addBtn.style.opacity = ''; }
   }
+  function pfChildVal(){ return parseChildInt(pfChildInput.value); }
+  function paintPfChild(){
+    var n = pfChildVal();
+    pfChildMinus.disabled = n <= 0; pfChildPlus.disabled = n >= CHILD_MAX;
+    pfChildMinus.setAttribute('aria-disabled', n <= 0 ? 'true' : 'false');
+    pfChildPlus.setAttribute('aria-disabled', n >= CHILD_MAX ? 'true' : 'false');
+  }
+  function setPfChild(n, skipInput){
+    n = clampChild(n);
+    if (!skipInput) pfChildInput.value = String(n);
+    paintPfChild();
+  }
   function hidePresetForm(){ presetFormEl.hidden = true; S.editIdx = -2; }
   function showPresetForm(idx){
     S.editIdx = idx;
@@ -1752,8 +1867,9 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
     pfLabelEl.value = src.label;
     pfSalaryEl.value = src.salary > 0 ? String(src.salary) : '';
     ['credit','debit','culture','market','transit'].forEach(function (k) { pfInputs[k].value = src[k] > 0 ? String(src[k]) : ''; });
-    var cArr = Array.prototype.slice.call(pfChildSeg.querySelectorAll('[data-pfchild]'));
-    cArr.forEach(function (b) { var on = parseInt(b.getAttribute('data-pfchild'), 10) === (src.child || 0); b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    var srcChild = parseInt(src.child, 10); srcChild = isNaN(srcChild) ? 0 : clampChild(srcChild);
+    pfChildInput.value = String(srcChild);
+    paintPfChild();
     pfRateEl.value = (src.rate && src.rate !== 'auto') ? src.rate : 'auto';
     presetFormEl.hidden = false;
     try { pfLabelEl.focus({ preventScroll: true }); } catch (e) {}
@@ -1763,8 +1879,7 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
     var label = pfLabelEl.value.trim().slice(0, 10);
     if (!label) { try { pfLabelEl.focus(); } catch (e) {} showToast('예시 이름을 먼저 적어 주세요', null, null, 1800, false); return; }
     function num(el){ var d = el.value.replace(/[^0-9]/g, ''); var n = d ? parseInt(d, 10) : 0; if (n > 99999) n = 99999; return n; }
-    var ch = 0;
-    Array.prototype.slice.call(pfChildSeg.querySelectorAll('[data-pfchild]')).forEach(function (b) { if (b.getAttribute('aria-pressed') === 'true') ch = parseInt(b.getAttribute('data-pfchild'), 10) || 0; });
+    var ch = parseChildInt(pfChildInput.value);
     var rate = pfRateEl.value; if (rate !== 'auto' && RATES.indexOf(parseInt(rate, 10)) < 0) rate = 'auto';
     var p = { id:'', label:label, salary:num(pfSalaryEl), child:ch, credit:num(pfInputs.credit), debit:num(pfInputs.debit), culture:num(pfInputs.culture), market:num(pfInputs.market), transit:num(pfInputs.transit), rate: rate === 'auto' ? 'auto' : String(parseInt(rate, 10)) };
     var wasEdit = (S.editIdx >= 0 && S.editIdx < S.presets.length);
@@ -1924,13 +2039,25 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
       S.salary = v; salaryInput.value = String(v); ySet(S.year, 'salary', String(v));
       paintSalaryUI(); recalc();
     });
-    childBtns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var v = parseInt(b.getAttribute('data-child'), 10); if (v !== 0 && v !== 1 && v !== 2) return;
-        S.children = v; ySet(S.year, 'child', String(v));
-        paintSalaryUI(); recalc();
-      });
+    /* 자녀 수 수기 스테퍼 + 빠른 선택 칩 (0~20명) */
+    childMinus.addEventListener('click', function () { setChild(S.children - 1); });
+    childPlus.addEventListener('click', function () { setChild(S.children + 1); });
+    childChipsEl.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-cchip]') : null; if (!b) return;
+      var v = parseInt(b.getAttribute('data-cchip'), 10); if (isNaN(v)) return;
+      setChild(v);
     });
+    childInput.addEventListener('input', function () {
+      var raw = childInput.value;
+      /* 빈칸 입력 중에는 필드를 그대로 두고 blur/change 시 0으로 정리 */
+      if (raw === '') { saveChild(0); paintChildUI(false); recalc(); return; }
+      var v = parseChildInt(raw);
+      if (raw !== String(v)) childInput.value = String(v); /* 음수·소수·20 초과 → 0~20 정수 클램프 */
+      saveChild(v); paintChildUI(false); recalc();
+    });
+    childInput.addEventListener('change', function () { childInput.value = String(S.children); paintChildUI(false); });
+    childInput.addEventListener('blur', function () { childInput.value = String(S.children); paintChildUI(false); });
+    childInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { try { childInput.blur(); } catch (err) {} } });
     CATS.forEach(function (c) {
       bindNumberInput($(c.input), c.key, 5, function () { paintCatUI(c); recalc(); });
       $(c.range).addEventListener('input', function () {
@@ -1956,10 +2083,18 @@ html[data-theme="dark"] .toastIco{ color:#2D1103; }
     });
     $('btnAddPreset').addEventListener('click', function () { if (S.presets.length >= 8) { showToast('예시는 최대 8개까지 저장할 수 있어요', null, null, 2000, false); return; } showPresetForm(-1); });
     $('btnRestorePresets').addEventListener('click', restorePresets);
-    pfChildSeg.addEventListener('click', function (e) {
-      var b = e.target.closest ? e.target.closest('[data-pfchild]') : null; if (!b) return;
-      Array.prototype.slice.call(pfChildSeg.querySelectorAll('[data-pfchild]')).forEach(function (x) { var on = x === b; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    pfChildMinus.addEventListener('click', function () { setPfChild(pfChildVal() - 1); });
+    pfChildPlus.addEventListener('click', function () { setPfChild(pfChildVal() + 1); });
+    pfChildInput.addEventListener('input', function () {
+      var raw = pfChildInput.value;
+      if (raw === '') { paintPfChild(); return; }
+      var v = parseChildInt(raw);
+      if (raw !== String(v)) pfChildInput.value = String(v);
+      paintPfChild();
     });
+    pfChildInput.addEventListener('change', function () { pfChildInput.value = String(pfChildVal()); paintPfChild(); });
+    pfChildInput.addEventListener('blur', function () { pfChildInput.value = String(pfChildVal()); paintPfChild(); });
+    pfChildInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { try { pfChildInput.blur(); } catch (err) {} } });
     Array.prototype.slice.call(document.querySelectorAll('.pfNum, #pfSalary')).forEach(function (el) {
       el.addEventListener('input', function () { var d = el.value.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '').slice(0, 5); if (el.value !== d) el.value = d; });
     });
