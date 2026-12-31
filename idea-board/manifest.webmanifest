@@ -1,0 +1,26 @@
+{
+ "name": "아이디어 브레인스토밍 보드 — ARUARU",
+ "short_name": "아이디어 보드",
+ "description": "회의 메모를 붙여넣으면 결정·할 일·쟁점을 1장으로 자동 정리. 담당자·마감일 자동 추출, D-day 배지, 전 회의 미완료 할 일 보드, A4 PNG·텍스트 3모드·.ics·.csv·JSON 내보내기, 테마 5종·다크 모드. 로그인·설치 없이 무료, 기록은 기기 안에만 저장.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "theme_color": "#E8ECF2",
+ "background_color": "#E8ECF2",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
