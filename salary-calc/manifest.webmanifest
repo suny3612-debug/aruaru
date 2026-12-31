@@ -1,0 +1,26 @@
+{
+ "name": "2027 연봉 실수령·최저시급·주휴수당·퇴직금 계산기 — ARUARU",
+ "short_name": "급여 계산기",
+ "description": "2027년 기준 연봉 실수령액·최저시급·주휴수당·퇴직금 계산기. 2027년 최저시급 10,700원과 4대보험 요율로 세후 월 실수령액, 주 15시간 주휴수당, 1년 이상 퇴직금을 한 화면에. 로그인·설치 없이 무료.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "theme_color": "#E8ECF2",
+ "background_color": "#E8ECF2",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

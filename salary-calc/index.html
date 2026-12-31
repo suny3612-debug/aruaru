@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide data-theme="light" data-accent="periwinkle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8ECF2">
+<meta name="description" content="2027년 기준 연봉 실수령액·최저시급·주휴수당·퇴직금 계산기. 2027년 최저시급 10,700원과 4대보험 요율로 세후 월 실수령액, 주 15시간 주휴수당, 1년 이상 퇴직금을 한 화면에. 로그인·설치 없이 무료.">
+<link rel="icon" href="data:,">
+<title>2027 연봉 실수령·최저시급·주휴수당·퇴직금 계산기</title>
+<meta name="description" content="2027년 기준 연봉 실수령액·최저시급·주휴수당·퇴직금 계산기. 2027년 최저시급 10,700원과 4대보험 요율로 세후 월 실수령액, 주 15시간 주휴수당, 1년 이상 퇴직금을 한 화면에. 로그인·설치 없이 무료.">
+<link rel="canonical" href="https://suny3612-debug.github.io/aruaru/salary-calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ARUARU">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2027 연봉 실수령·최저시급·주휴수당·퇴직금 계산기 — 세라믹 페리윙클 슬레이트">
+<meta property="og:description" content="2027년 기준 연봉 실수령액·최저시급·주휴수당·퇴직금 계산기. 2027년 최저시급 10,700원과 4대보험 요율로 세후 월 실수령액, 주 15시간 주휴수당, 1년 이상 퇴직금을 한 화면에. 로그인·설치 없이 무료.">
+<meta property="og:url" content="https://suny3612-debug.github.io/aruaru/salary-calc/">
+<meta property="og:image" content="https://suny3612-debug.github.io/aruaru/og/salary-calc.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2027 연봉 실수령·최저시급·주휴수당·퇴직금 계산기 — 2027 최저시급 10,700원 · 4대보험 · 실수령">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 연봉 실수령·최저시급·주휴수당·퇴직금 계산기 — 세라믹 페리윙클 슬레이트">
+<meta name="twitter:description" content="2027년 기준 연봉 실수령액·최저시급·주휴수당·퇴직금 계산기. 2027년 최저시급 10,700원과 4대보험 요율로 세후 월 실수령액, 주 15시간 주휴수당, 1년 이상 퇴직금을 한 화면에. 로그인·설치 없이 무료.">
+<meta name="twitter:image" content="https://suny3612-debug.github.io/aruaru/og/salary-calc.png">
+<meta name="twitter:image:alt" content="2027 연봉 실수령·최저시급·주휴수당·퇴직금 계산기 — 2027 최저시급 10,700원 · 4대보험 · 실수령">
+
+<script>
+/* 부팅 스크립트 — 첫 페인트 전에 저장된 테마/포인트 컬러를 적용 (읽기 전용 · 외부 요청 0 · localStorage 쓰기 0) */
+(function(){
+  try{
+    var okA = ['periwinkle','copper','emerald','navy','burgundy','charcoal'];
+    var th = null, ac = null;
+    try{ th = localStorage.getItem('sc_theme'); }catch(e){}
+    try{ ac = localStorage.getItem('sc_accent'); }catch(e){}
+    var mode = (th === 'light' || th === 'dark') ? th : ((window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
+    if (okA.indexOf(ac) < 0) ac = 'periwinkle';
+    document.documentElement.setAttribute('data-theme', mode);
+    document.documentElement.setAttribute('data-accent', ac);
+  }catch(e){}
+})();
+</script>
+<style>
+/* ──────────────────────────────────────────────────────────────
+   2027 연봉 실수령·최저시급·주휴수당·퇴직금 계산기 · ARUARU 24번 신작 · v1
+   Cool Ceramic Neumorphism + Periwinkle Slate (#4859A8)
+   — 쿨 포슬린 세라믹 92% 무채색 + 단 하나의 페리윙클 슬레이트 포인트
+   ────────────────────────────────────────────────────────────── */
+:root{
+  --tap:44px;
+  --sans:'Pretendard','Noto Sans CJK KR','Apple SD Gothic Neo',system-ui,sans-serif;
+  --font-sans:'Pretendard','Noto Sans CJK KR','Apple SD Gothic Neo',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono','SFMono-Regular',Consolas,monospace;
+}
+/* ── 중립 토큰 (모든 포인트 컬러 공통) ── */
+html[data-theme="light"]{
+  --bg:#E8ECF2; --card:#EDF0F5; --card2:#E3E8F0; --ink:#1E232B; --ink2:#5A6475;
+  --line:#DCE1EA; --line2:#C5CCD9; --ink-on:#FFFFFF; --toast-bg:#1E232B; --toast-fg:#F1F3F7;
+  --danger-from:#C23420; --danger-to:#A82B1A; --danger-glow:190,50,32; --on-danger:#FFFFFF;
+  --ok:#1C6B53; --ok-ink:#185C47; --ok-soft:#D9ECE5;
+  --ring-track:#D5DBE5; --puck-ink2:#5A6475;
+  --surface-grad: linear-gradient(145deg, #F4F6FA, #E3E8F0);
+  --surface-grad-sm: linear-gradient(145deg, #F3F5F9, #E6EAF1);
+  --puck-grad: linear-gradient(145deg, #FCFDFE, #EEF1F6);
+  --neu-out: -7px -7px 16px rgba(255,255,255,0.92), 7px 7px 18px rgba(176,186,204,0.52);
+  --neu-out-sm: -4px -4px 10px rgba(255,255,255,0.88), 4px 4px 10px rgba(176,186,204,0.46);
+  --neu-out-xs: -2px -2px 5px rgba(255,255,255,0.86), 2px 2px 5px rgba(176,186,204,0.42);
+  --neu-in: inset 4px 4px 9px rgba(174,185,204,0.55), inset -4px -4px 9px rgba(255,255,255,0.92);
+  --neu-in-sm: inset 2px 2px 5px rgba(174,185,204,0.50), inset -2px -2px 5px rgba(255,255,255,0.88);
+  --edge-hi: rgba(255,255,255,0.65);
+  --line-soft: rgba(30,35,43,.07); --line-strong: rgba(30,35,43,.13);
+  --shadow-bar: -6px -6px 16px rgba(255,255,255,.80), 6px 8px 20px rgba(150,163,186,.42);
+  --scrim: rgba(24,28,36,.42); --body-hi: rgba(255,255,255,.55);
+  --sheet-shadow: 0 -14px 44px rgba(16,22,32,.28);
+}
+html[data-theme="dark"]{
+  --bg:#1E2128; --card:#232730; --card2:#191C22; --ink:#F1F3F7; --ink2:#949DB0;
+  --line:#2C313B; --line2:#3A414E; --ink-on:#15171C; --toast-bg:#F1F3F7; --toast-fg:#1E2128;
+  --danger-from:#FF8A72; --danger-to:#FF6B4E; --danger-glow:255,107,78; --on-danger:#2A0A05;
+  --ok:#6ECFB0; --ok-ink:#90DFC6; --ok-soft:#16302A;
+  --ring-track:#2A2F3A; --puck-ink2:#B9C1D1;
+  --surface-grad: linear-gradient(145deg, #272B35, #1F232B);
+  --surface-grad-sm: linear-gradient(145deg, #262A34, #20242C);
+  --puck-grad: linear-gradient(145deg, #333844, #252932);
+  --neu-out: -6px -6px 14px rgba(255,255,255,0.045), 7px 7px 16px rgba(0,0,0,0.52);
+  --neu-out-sm: -4px -4px 9px rgba(255,255,255,0.04), 4px 4px 10px rgba(0,0,0,0.46);
+  --neu-out-xs: -2px -2px 5px rgba(255,255,255,0.035), 2px 2px 5px rgba(0,0,0,0.40);
+  --neu-in: inset 4px 4px 9px rgba(0,0,0,0.50), inset -4px -4px 9px rgba(255,255,255,0.04);
+  --neu-in-sm: inset 2px 2px 5px rgba(0,0,0,0.45), inset -2px -2px 5px rgba(255,255,255,0.035);
+  --edge-hi: rgba(255,255,255,0.06);
+  --line-soft: rgba(255,255,255,.07); --line-strong: rgba(255,255,255,.13);
+  --shadow-bar: -6px -6px 14px rgba(255,255,255,.035), 6px 8px 20px rgba(0,0,0,.55);
+  --scrim: rgba(0,0,0,.62); --body-hi: rgba(255,255,255,.045);
+  --sheet-shadow: 0 -14px 44px rgba(0,0,0,.5);
+}
+/* ── 포인트 컬러 6종 × 라이트/다크 (WCAG AA · 버튼 흰 글씨 ≥8.5:1 · 다크 on-accent ≥7.5:1) ── */
+html[data-accent="periwinkle"][data-theme="light"]{ --acc-from:#5B6DC4; --acc-to:#4859A8; --acc-glow:72,89,168; --btn-from:#314084; --btn-to:#26326A; --accent:#314084; --accent-ink:#2C3B7C; --accent-soft:#DCE1F5; --on-accent:#FFFFFF; }
+html[data-accent="periwinkle"][data-theme="dark"]{ --acc-from:#8C9CF2; --acc-to:#6576D9; --acc-glow:101,118,217; --btn-from:#A9B5FB; --btn-to:#97A6F5; --accent:#A9B5FB; --accent-ink:#BFC8FD; --accent-soft:#232A4D; --on-accent:#0A102E; }
+html[data-accent="copper"][data-theme="light"]{ --acc-from:#E27A3C; --acc-to:#C2581E; --acc-glow:194,88,30; --btn-from:#B04610; --btn-to:#92370A; --accent:#B04610; --accent-ink:#9A3E0C; --accent-soft:#F5E0D2; --on-accent:#FFFFFF; }
+html[data-accent="copper"][data-theme="dark"]{ --acc-from:#F0945D; --acc-to:#D96B2B; --acc-glow:217,107,43; --btn-from:#F8AE80; --btn-to:#F0945D; --accent:#F0945D; --accent-ink:#F6B58C; --accent-soft:#3A2317; --on-accent:#2D1103; }
+html[data-accent="emerald"][data-theme="light"]{ --acc-from:#22A682; --acc-to:#108A68; --acc-glow:16,138,104; --btn-from:#0A6B50; --btn-to:#085842; --accent:#0A6B50; --accent-ink:#0A6449; --accent-soft:#D8EDE5; --on-accent:#FFFFFF; }
+html[data-accent="emerald"][data-theme="dark"]{ --acc-from:#6FD9B8; --acc-to:#3FB894; --acc-glow:63,184,148; --btn-from:#9FE8D0; --btn-to:#6FD9B8; --accent:#6FD9B8; --accent-ink:#A6EBD4; --accent-soft:#143329; --on-accent:#062B20; }
+html[data-accent="navy"][data-theme="light"]{ --acc-from:#3F63A8; --acc-to:#27447A; --acc-glow:39,68,122; --btn-from:#24406F; --btn-to:#1B3359; --accent:#24406F; --accent-ink:#1F3A68; --accent-soft:#DCE4F3; --on-accent:#FFFFFF; }
+html[data-accent="navy"][data-theme="dark"]{ --acc-from:#86A8E6; --acc-to:#5B82CC; --acc-glow:91,130,204; --btn-from:#AFC8F7; --btn-to:#86A8E6; --accent:#86A8E6; --accent-ink:#B3CBF8; --accent-soft:#1C2A45; --on-accent:#0A1B3A; }
+html[data-accent="burgundy"][data-theme="light"]{ --acc-from:#A83654; --acc-to:#7E2340; --acc-glow:126,35,64; --btn-from:#7A2140; --btn-to:#5F1830; --accent:#7A2140; --accent-ink:#6E1D38; --accent-soft:#F0DCE2; --on-accent:#FFFFFF; }
+html[data-accent="burgundy"][data-theme="dark"]{ --acc-from:#E48AA3; --acc-to:#C25C7A; --acc-glow:194,92,122; --btn-from:#F2B0C4; --btn-to:#E48AA3; --accent:#E48AA3; --accent-ink:#F3B6C8; --accent-soft:#3A1C26; --on-accent:#340B17; }
+html[data-accent="charcoal"][data-theme="light"]{ --acc-from:#4A5568; --acc-to:#2F3949; --acc-glow:47,57,73; --btn-from:#2D3644; --btn-to:#1F2937; --accent:#2D3644; --accent-ink:#2A3441; --accent-soft:#DEE2E8; --on-accent:#FFFFFF; }
+html[data-accent="charcoal"][data-theme="dark"]{ --acc-from:#C3CCD9; --acc-to:#9AA7B8; --acc-glow:154,167,184; --btn-from:#D7DEE8; --btn-to:#C3CCD9; --accent:#C3CCD9; --accent-ink:#DCE3EC; --accent-soft:#262C36; --on-accent:#111827; }
+.gradFrom{ stop-color:var(--acc-from); }
+.gradTo{ stop-color:var(--acc-to); }
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; }
+body{
+  margin:0; min-height:100vh; overflow-x:clip;
+  background:radial-gradient(1100px 520px at 50% -8%, var(--body-hi), transparent 62%), var(--bg);
+  color:var(--ink);
+  font-family:var(--font-sans); font-size:14px; line-height:1.5; letter-spacing:-.01em;
+  word-break:keep-all; overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;
+}
+h1,h2,h3,p{ margin:0; }
+button{ font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; touch-action:manipulation; letter-spacing:inherit; }
+input,select{ font:inherit; color:inherit; letter-spacing:inherit; }
+[hidden]{ display:none !important; }
+.sprite{ position:absolute; width:0; height:0; overflow:hidden; }
+.ic{ width:18px; height:18px; flex:none; display:inline-block; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; vertical-align:-3px; }
+.ic.sm{ width:15px; height:15px; }
+.mono{ font-family:var(--font-mono); font-variant-numeric:tabular-nums; letter-spacing:0; }
+:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; border-radius:10px; }
+
+/* ── 앱바 (56px · 세라믹 버튼) ── */
+.appbar{ position:sticky; top:0; z-index:40; background:radial-gradient(900px 300px at 50% -40%, var(--body-hi), transparent 70%), var(--bg); }
+.barInner{ max-width:720px; margin:0 auto; display:flex; align-items:center; gap:10px; min-height:56px; padding:0 16px; padding-top:env(safe-area-inset-top); }
+.brand{ display:flex; align-items:center; gap:10px; min-width:0; flex:1; }
+.brandMark{ width:34px; height:34px; flex:none; border-radius:11px; border:1px solid var(--edge-hi); background:var(--surface-grad-sm); box-shadow:var(--neu-out-xs); display:grid; place-items:center; color:var(--accent-ink); }
+.brandMark .ic{ width:18px; height:18px; vertical-align:0; }
+.brandTxt{ display:flex; flex-direction:column; min-width:0; line-height:1.15; }
+.brandName{ font-size:15px; font-weight:800; letter-spacing:-.03em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.brandSub{ font-family:var(--font-mono); font-size:8.5px; font-weight:600; color:var(--ink2); letter-spacing:.09em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:1px; }
+.barActions{ display:flex; align-items:center; gap:8px; flex:none; }
+.themePill{
+  position:relative; display:inline-flex; align-items:center; gap:6px; height:32px; padding:0 12px 0 10px;
+  border-radius:999px; border:1px solid var(--edge-hi); background:var(--surface-grad-sm);
+  font-size:12.5px; font-weight:700; color:var(--ink); white-space:nowrap; box-shadow:var(--neu-out-sm);
+  transition:box-shadow .14s ease, transform .12s ease;
+}
+.themePill::after{ content:""; position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); height:var(--tap); }
+.themePill:active{ box-shadow:var(--neu-in-sm); transform:scale(.97); }
+.themeDot{ width:9px; height:9px; border-radius:50%; background:var(--accent); flex:none; box-shadow:0 0 0 3px var(--accent-soft), 0 0 8px rgba(var(--acc-glow),.45); }
+.iconBtn{
+  position:relative; display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px;
+  border-radius:50%; border:1px solid var(--edge-hi); background:var(--surface-grad-sm); color:var(--ink); font-size:14px; box-shadow:var(--neu-out-sm);
+  transition:box-shadow .14s ease, transform .12s ease;
+}
+.iconBtn::after{ content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:var(--tap); height:var(--tap); }
+.iconBtn:active{ box-shadow:var(--neu-in-sm); transform:scale(.96); }
+.iconBtn .ic{ width:16px; height:16px; vertical-align:0; }
+html[data-theme="light"] .icSun{ display:none; }
+html[data-theme="dark"] .icMoon{ display:none; }
+
+/* ── 레이아웃 ── */
+.layout{ max-width:600px; margin:0 auto; padding:12px 16px calc(116px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:12px; }
+.panel{ display:flex; flex-direction:column; gap:12px; min-width:0; animation:panelIn .22s ease; }
+@keyframes panelIn{ from{ opacity:0; transform:translateY(4px); } to{ opacity:1; transform:none; } }
+@media (min-width:1040px){
+  .barInner{ max-width:720px; padding:0 24px; }
+  .layout{ max-width:640px; padding:18px 24px calc(120px + env(safe-area-inset-bottom)); }
+}
+
+/* ── 카드 / 공통 ── */
+.card{ background:var(--surface-grad); border:1px solid var(--edge-hi); border-radius:22px; padding:16px; min-width:0; box-shadow:var(--neu-out-sm); }
+.cardHead{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
+.cardHead h2{ font-size:14px; font-weight:800; letter-spacing:-.02em; }
+.cardSub{ font-size:12px; font-weight:600; color:var(--ink2); }
+.hint{ font-size:12px; line-height:1.55; color:var(--ink2); }
+.disc{ font-size:11px; line-height:1.5; color:var(--ink2); }
+.fieldLabel{ display:block; font-size:12px; font-weight:700; color:var(--ink2); margin-bottom:6px; }
+.fieldVal{ font-size:13px; font-weight:800; color:var(--accent-ink); white-space:nowrap; }
+.inp{
+  width:100%; height:44px; padding:0 14px; border-radius:14px; border:0; background:var(--bg); box-shadow:var(--neu-in-sm);
+  font-size:15.5px; line-height:1.4; color:var(--ink); -webkit-appearance:none; appearance:none; font-weight:700;
+}
+.inp::placeholder{ color:var(--ink2); opacity:.72; font-weight:600; }
+.inp:focus{ outline:none; box-shadow:var(--neu-in-sm), 0 0 0 2px rgba(var(--acc-glow),.38); }
+input[type="date"].inp{ text-align:left; font-size:15.5px; padding-right:10px; }
+.inpWrap{ position:relative; display:flex; align-items:center; min-width:0; }
+.inpUnit{ position:absolute; right:12px; font-size:12px; font-weight:700; color:var(--ink2); pointer-events:none; }
+.inpWrap .inp{ padding-right:44px; text-align:right; }
+.pillBtn{
+  position:relative; display:inline-flex; align-items:center; justify-content:center; gap:5px; height:34px; padding:0 11px; border-radius:999px;
+  border:1px solid var(--edge-hi); background:var(--surface-grad-sm); box-shadow:var(--neu-out-sm);
+  font-size:12.5px; font-weight:700; color:var(--ink); white-space:nowrap; transition:transform .12s ease, box-shadow .14s ease;
+}
+.pillBtn::after{ content:""; position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); height:var(--tap); }
+.pillBtn:active{ transform:scale(.97); box-shadow:var(--neu-in-sm); }
+.pillBtn .ic{ width:14px; height:14px; vertical-align:0; }
+
+/* ── 버튼 ── */
+.btn{
+  position:relative; display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:0 16px; border-radius:999px;
+  border:1px solid var(--edge-hi); background:var(--surface-grad-sm); color:var(--ink); font-size:15px; font-weight:800; white-space:nowrap; letter-spacing:-.01em;
+  box-shadow:var(--neu-out-sm); transition:transform .12s ease, box-shadow .14s ease, background .15s ease, color .15s ease;
+}
+.btn:active{ transform:scale(.97); box-shadow:var(--neu-in-sm); }
+.btn .ic{ width:16px; height:16px; vertical-align:0; }
+.btn.primary{ background:linear-gradient(135deg, var(--btn-from), var(--btn-to)); border-color:transparent; color:var(--on-accent); box-shadow:0 6px 16px rgba(var(--acc-glow),.34); }
+.btn.primary:active{ box-shadow:inset 0 2px 6px rgba(0,0,0,.2); }
+.btn.wide{ width:100%; }
+.btn[disabled]{ opacity:.45; box-shadow:none; }
+
+/* ── 세그먼트 (오목 트랙 + 볼록 퍽) ── */
+.seg{ display:flex; gap:4px; padding:4px; border-radius:999px; background:var(--bg); box-shadow:var(--neu-in-sm); min-width:0; }
+.segBtn{
+  position:relative; flex:1 1 0; min-width:0; display:inline-flex; align-items:center; justify-content:center; gap:5px; height:32px; padding:0 6px;
+  border-radius:999px; font-size:13px; font-weight:700; color:var(--ink2); white-space:nowrap;
+  transition:background .18s ease, color .18s ease, box-shadow .18s ease, transform .12s ease;
+}
+.segBtn::after{ content:""; position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); height:var(--tap); }
+.segBtn:active{ transform:scale(.97); }
+.segBtn.active{ background:var(--puck-grad); color:var(--accent-ink); box-shadow:var(--neu-out-sm); }
+.segBtn .ic{ width:14px; height:14px; vertical-align:0; }
+
+/* ── 수기 스테퍼 (오목 웰 − · 숫자 · + 명/만원) + 빠른 선택 칩 ── */
+.childStep{ display:flex; align-items:center; gap:8px; min-width:0; }
+.stepBtn{
+  position:relative; flex:none; display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:50%;
+  border:1px solid var(--edge-hi); background:var(--surface-grad-sm); color:var(--ink); font-size:20px; font-weight:800; line-height:1; box-shadow:var(--neu-out-sm);
+  transition:box-shadow .14s ease, transform .12s ease, opacity .15s ease;
+}
+.stepBtn:active{ box-shadow:var(--neu-in-sm); transform:scale(.96); }
+.stepBtn[disabled]{ opacity:.35; box-shadow:none; }
+.stepWell{
+  flex:1 1 auto; min-width:0; display:flex; align-items:center; justify-content:center; gap:2px; height:46px; padding:0 10px;
+  border-radius:16px; background:var(--bg); box-shadow:var(--neu-in-sm);
+}
+.stepWell:focus-within{ box-shadow:var(--neu-in-sm), 0 0 0 2px rgba(var(--acc-glow),.38); }
+.stepNum{
+  width:58px; height:44px; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; text-align:center;
+  font-size:20px; font-weight:800; line-height:1.2; color:var(--accent-ink); -webkit-appearance:none; -moz-appearance:textfield; appearance:textfield;
+  font-variant-numeric:tabular-nums;
+}
+.stepNum:focus{ outline:none; }
+.stepNum::-webkit-outer-spin-button,.stepNum::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+.stepUnit{ flex:none; font-size:13px; font-weight:700; color:var(--ink2); }
+.childChips{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; min-width:0; }
+.childChip{
+  position:relative; flex:1 1 0; min-width:0; display:inline-flex; align-items:center; justify-content:center; height:34px; padding:0 4px; border-radius:12px;
+  border:1px solid var(--edge-hi); background:var(--surface-grad-sm); box-shadow:var(--neu-out-sm);
+  font-size:12.5px; font-weight:700; color:var(--ink); white-space:nowrap; transition:transform .12s ease, box-shadow .14s ease, background .16s ease, color .16s ease;
+}
+.childChip::after{ content:""; position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); height:var(--tap); }
+.childChip:active{ transform:scale(.97); box-shadow:var(--neu-in-sm); }
+.childChip.active{ background:var(--accent-soft); color:var(--accent-ink); box-shadow:var(--neu-in-sm), 0 0 0 1.5px rgba(var(--acc-glow),.5); }
+.well{
+  margin-top:8px; padding:9px 11px; border-radius:14px; background:var(--bg); box-shadow:var(--neu-in-sm);
+  font-size:11.5px; line-height:1.55; font-weight:600; color:var(--ink2);
+}
+.well b{ color:var(--ink); font-weight:800; }
+.well .ic{ width:13px; height:13px; vertical-align:-2px; color:var(--accent-ink); }
+
+/* ── 슬라이더 (오목 홈 + 그라데이션 채움 + 세라믹 퍽 썸) ── */
+.range{ -webkit-appearance:none; appearance:none; width:100%; height:44px; margin:0; background:transparent; font-size:15.5px; cursor:pointer; touch-action:pan-y; }
+.range::-webkit-slider-runnable-track{ height:9px; border-radius:999px; background:linear-gradient(90deg, var(--acc-from), var(--acc-to)) 0 0 / var(--p, 0%) 100% no-repeat, var(--bg); box-shadow:var(--neu-in-sm); }
+.range::-moz-range-track{ height:9px; border-radius:999px; background:linear-gradient(90deg, var(--acc-from), var(--acc-to)) 0 0 / var(--p, 0%) 100% no-repeat, var(--bg); box-shadow:var(--neu-in-sm); }
+.range::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none; width:26px; height:26px; margin-top:-8.5px; border-radius:50%; background:var(--puck-grad); border:1px solid var(--edge-hi); box-shadow:var(--neu-out-sm), 0 0 0 3px rgba(var(--acc-glow),.18); }
+.range::-moz-range-thumb{ width:26px; height:26px; border-radius:50%; background:var(--surface-grad-sm); border:1px solid var(--edge-hi); box-shadow:var(--neu-out-sm); }
+.rangeEnds{ display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:11px; font-weight:600; color:var(--ink2); margin-top:-4px; }
+.rangeEnds .mono{ color:var(--accent-ink); font-weight:800; font-size:12px; }
+
+/* ── 히어로 (오목 링 + 28px 모노 숫자) ── */
+.heroCard{ padding:16px 16px 14px; border-radius:26px; display:flex; flex-direction:column; gap:10px; box-shadow:var(--neu-out); }
+.heroTop{ display:flex; align-items:center; gap:14px; min-width:0; }
+.ringWrap{ position:relative; flex:none; width:102px; height:102px; border-radius:50%; background:var(--bg); box-shadow:var(--neu-in), 0 0 0 1px var(--line-soft); }
+.ringSvg{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+.rTrack{ fill:none; stroke:var(--ring-track); stroke-width:8; }
+.rArc{ fill:none; stroke:url(#ringGrad); stroke-width:8; stroke-linecap:round; transition:stroke-dashoffset .9s cubic-bezier(0.22,1,0.36,1); filter:drop-shadow(0 0 4px rgba(var(--acc-glow),.35)); }
+.ringCenter{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; pointer-events:none; }
+.ringPct{ font-size:20px; font-weight:800; line-height:1.05; color:var(--accent-ink); letter-spacing:-.03em; }
+.ringCap{ font-size:9.5px; font-weight:700; color:var(--ink2); white-space:nowrap; }
+.heroMain{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:3px; }
+.heroLabel{ font-size:12px; font-weight:700; color:var(--ink2); }
+.heroNumRow{ display:flex; align-items:baseline; gap:3px; min-width:0; }
+.heroNum{ font-size:28px; font-weight:800; line-height:1.1; color:var(--ink); letter-spacing:-.02em; white-space:nowrap; }
+.heroUnit{ font-size:13px; font-weight:700; color:var(--ink2); }
+.heroSplit{ font-size:11.5px; font-weight:600; color:var(--ink2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.savingPill{ align-self:flex-start; display:inline-flex; align-items:center; gap:4px; min-height:25px; padding:2px 9px; border-radius:999px; background:var(--accent-soft); color:var(--accent-ink); font-size:11.5px; font-weight:700; line-height:1.3; max-width:100%; }
+.savingPill b{ font-family:var(--font-mono); font-weight:800; white-space:nowrap; }
+.coach{ display:flex; align-items:flex-start; gap:7px; padding:9px 11px; border-radius:15px; background:var(--bg); box-shadow:var(--neu-in-sm); font-size:12.5px; font-weight:700; color:var(--ink); line-height:1.45; }
+.coach .ic{ width:15px; height:15px; margin-top:1px; color:var(--accent-ink); }
+.coachTxt{ min-width:0; flex:1; }
+
+/* ── 기준연도 스위처 (‹ 2027년 기준 ›) ── */
+.yearBarWrap{ display:flex; flex-direction:column; align-items:center; gap:6px; min-width:0; }
+.yearBar{ display:flex; align-items:center; justify-content:center; gap:8px; }
+.yearNav{
+  position:relative; flex:none; display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%;
+  border:1px solid var(--edge-hi); background:var(--surface-grad-sm); color:var(--ink); font-size:14px; box-shadow:var(--neu-out-sm);
+  transition:box-shadow .14s ease, transform .12s ease, opacity .15s ease;
+}
+.yearNav::after{ content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:var(--tap); height:var(--tap); }
+.yearNav:active{ box-shadow:var(--neu-in-sm); transform:scale(.96); }
+.yearNav .ic{ width:16px; height:16px; vertical-align:0; }
+.yearNav[disabled]{ opacity:.35; box-shadow:none; }
+.selWrap{ position:relative; flex:none; }
+.sel{
+  height:44px; padding:0 34px 0 13px; border-radius:14px; border:0; background:var(--bg); box-shadow:var(--neu-in-sm);
+  font-size:15px; font-weight:700; color:var(--ink); -webkit-appearance:none; appearance:none; margin:0;
+}
+.sel:focus{ outline:none; box-shadow:var(--neu-in-sm), 0 0 0 2px rgba(var(--acc-glow),.38); }
+.selWrap::after{ content:""; position:absolute; right:15px; top:50%; width:7px; height:7px; border-right:2px solid var(--ink2); border-bottom:2px solid var(--ink2); transform:translateY(-72%) rotate(45deg); pointer-events:none; }
+.yearSelWrap{ flex:0 1 auto; }
+.yearSel{ height:40px; padding:0 34px 0 16px; font-size:15px; font-weight:800; border-radius:999px; min-width:172px; text-align:center; text-align-last:center; }
+.yearSelWrap::after{ right:15px; }
+.ruleNote{ align-self:center; max-width:100%; padding:5px 11px; border-radius:999px; background:var(--accent-soft); color:var(--accent-ink); font-size:11.5px; font-weight:700; line-height:1.45; text-align:center; }
+.ruleNote.plain{ background:var(--bg); color:var(--ink2); box-shadow:var(--neu-in-sm); }
+
+/* ── 연도별 실수령 비교 칩 ── */
+.cmpCard{ display:flex; flex-direction:column; gap:6px; padding:9px 10px 10px; border-radius:18px; background:var(--surface-grad-sm); border:1px solid var(--edge-hi); box-shadow:var(--neu-out-sm); min-width:0; }
+.cmpHead{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:0 2px; min-width:0; }
+.cmpLabel{ font-size:11.5px; font-weight:700; color:var(--ink2); }
+.cmpUnit{ font-size:10.5px; font-weight:600; color:var(--ink2); white-space:nowrap; }
+.cmpList{ display:flex; gap:6px; min-width:0; }
+.cmpBtn{
+  position:relative; flex:1 1 0; min-width:0; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:0;
+  height:44px; padding:0 4px; border-radius:14px; border:1px solid var(--edge-hi); background:var(--bg); box-shadow:var(--neu-in-sm);
+  font-size:15px; font-weight:700; color:var(--ink2); white-space:nowrap; transition:transform .12s ease, box-shadow .14s ease;
+}
+.cmpBtn::after{ content:""; position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); height:var(--tap); }
+.cmpBtn:active{ transform:scale(.97); }
+.cmpYr{ font-size:10.5px; font-weight:700; color:inherit; line-height:1.25; }
+.cmpVal{ font-family:var(--font-mono); font-size:13px; font-weight:800; color:var(--ink); line-height:1.25; }
+.cmpBtn.active{ background:var(--accent-soft); color:var(--accent-ink); box-shadow:var(--neu-in-sm), 0 0 0 1.5px rgba(var(--acc-glow),.5); }
+.cmpBtn.active .cmpVal{ color:var(--accent-ink); }
+
+/* ── 예시 채우기 ── */
+.exWrap{ display:flex; flex-direction:column; gap:5px; min-width:0; }
+.exHead{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 2px; }
+.exLabel{ flex:none; font-size:11.5px; font-weight:700; color:var(--ink2); }
+.exScroll{ display:flex; gap:6px; overflow-x:auto; padding:2px 2px 6px; min-width:0; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.exScroll::-webkit-scrollbar{ display:none; }
+.preset{
+  position:relative; flex:none; display:inline-flex; align-items:center; justify-content:center; height:34px; padding:0 13px; border-radius:14px;
+  border:1px solid var(--edge-hi); background:var(--surface-grad-sm); box-shadow:var(--neu-out-sm);
+  font-size:12.5px; font-weight:700; color:var(--ink); white-space:nowrap;
+  transition:box-shadow .14s ease, transform .12s ease, background .16s ease, color .16s ease;
+}
+.preset::after{ content:""; position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); height:var(--tap); }
+.preset:active{ transform:scale(.97); box-shadow:var(--neu-in-sm); }
+.preset.active{ background:var(--accent-soft); color:var(--accent-ink); box-shadow:var(--neu-in-sm), 0 0 0 1.5px rgba(var(--acc-glow),.5); }
+
+/* ── 예시 편집 시트 ── */
+.prList{ display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+.prRow{ display:flex; align-items:center; gap:8px; padding:9px 10px 9px 13px; border-radius:16px; background:var(--surface-grad-sm); border:1px solid var(--edge-hi); box-shadow:var(--neu-out-sm); min-width:0; }
+.prInfo{ display:flex; flex-direction:column; gap:1px; min-width:0; flex:1 1 auto; }
+.prName{ font-size:13.5px; font-weight:800; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.prMeta{ font-size:11px; font-weight:600; color:var(--ink2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.prBtns{ display:flex; align-items:center; gap:5px; flex:none; }
+.prBtn{ position:relative; display:inline-flex; align-items:center; justify-content:center; height:32px; padding:0 10px; border-radius:999px; border:1px solid var(--edge-hi); background:var(--bg); box-shadow:var(--neu-in-sm); font-size:12px; font-weight:700; color:var(--ink); white-space:nowrap; }
+.prBtn::after{ content:""; position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); height:var(--tap); }
+.prBtn:active{ transform:scale(.97); }
+.prBtn.armed{ background:linear-gradient(135deg, var(--danger-from), var(--danger-to)); border-color:transparent; color:var(--on-danger); box-shadow:0 4px 10px rgba(var(--danger-glow),.34); }
+.prActions{ display:flex; flex-direction:column; gap:8px; margin-top:12px; }
+.prForm{ margin-top:14px; padding:12px 13px; border-radius:18px; background:var(--surface-grad-sm); border:1px solid var(--edge-hi); box-shadow:var(--neu-out-sm); }
+.prFormHead{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:8px; }
+.prFormHead h3{ font-size:14px; font-weight:800; letter-spacing:-.02em; }
+.prGrid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 10px; margin-top:8px; }
+.prGrid .fieldLabel{ margin-bottom:4px; }
+.segLabel{ margin-top:12px; }
+
+/* ── 공제 구성 스택 막대 + 범례 ── */
+.stackWrap{ position:relative; padding:2px 0 0; }
+.stackBar{ position:relative; display:flex; height:16px; border-radius:999px; background:var(--bg); box-shadow:var(--neu-in-sm); overflow:hidden; }
+.sSeg{ height:100%; width:0; transition:width .5s cubic-bezier(0.22,1,0.36,1); }
+.sPension{ background:var(--acc-to); }
+.sHealth{ background:var(--acc-from); opacity:.82; }
+.sLtc{ background:var(--ink2); }
+.sEmp{ background:var(--ink); opacity:.86; }
+.sTax{ background:var(--ink); opacity:.34; }
+.legend{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px 10px; margin-top:2px; }
+.lgItem{ display:flex; align-items:center; gap:6px; min-width:0; font-size:11.5px; color:var(--ink2); font-weight:600; }
+.lgDot{ width:9px; height:9px; border-radius:50%; flex:none; }
+.lgName{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.lgVal{ margin-left:auto; white-space:nowrap; font-weight:700; color:var(--ink); }
+
+/* ── 계산 내역 ── */
+.calcList{ display:flex; flex-direction:column; }
+.cRow{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:5px 0; font-size:12.5px; line-height:1.4; color:var(--ink2); min-width:0; }
+.cRow span{ font-weight:600; min-width:0; }
+.cRow b{ flex:none; font-family:var(--font-mono); font-size:12.5px; font-weight:700; color:var(--ink); white-space:nowrap; }
+.cRow.sep{ border-top:1px solid var(--line-soft); margin-top:3px; padding-top:8px; }
+.cRow.tot span{ font-size:13.5px; font-weight:800; color:var(--ink); }
+.cRow.tot b{ font-size:15px; color:var(--accent-ink); font-weight:800; }
+.rateTag{ display:inline-flex; align-items:center; height:20px; padding:0 7px; border-radius:999px; background:var(--accent-soft); color:var(--accent-ink); font-size:10.5px; font-weight:800; white-space:nowrap; line-height:1; vertical-align:1px; }
+
+/* ── 최저시급 경고 박스 ── */
+.warnBox{ display:flex; align-items:flex-start; gap:6px; margin-top:8px; padding:9px 11px; border-radius:14px; font-size:12px; font-weight:700; line-height:1.45; box-shadow:var(--neu-in-sm); }
+.warnBox .ic{ width:15px; height:15px; margin-top:1px; flex:none; vertical-align:0; }
+.warnBox.ok{ background:var(--ok-soft); color:var(--ok-ink); }
+.warnBox.bad{ background:linear-gradient(135deg, var(--danger-from), var(--danger-to)); color:var(--on-danger); box-shadow:0 4px 10px rgba(var(--danger-glow),.30); }
+.warnBox.quiet{ background:var(--bg); color:var(--ink2); }
+
+/* ── 퇴직금 히어로 ── */
+.ddHero{ padding:16px; border-radius:26px; display:flex; flex-direction:column; gap:5px; }
+.ddHero.off{ box-shadow:var(--neu-out); }
+.ddHeroTop{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.ddHeroLabel{ font-size:12px; font-weight:700; color:var(--ink2); }
+.ddHeroBadge{ display:inline-flex; align-items:center; justify-content:center; height:28px; padding:0 11px; border-radius:999px; font-family:var(--font-mono); font-size:13px; font-weight:800; background:linear-gradient(135deg, var(--btn-from), var(--btn-to)); color:var(--on-accent); box-shadow:0 4px 10px rgba(var(--acc-glow),.32); white-space:nowrap; }
+.ddHeroBadge.quiet{ background:var(--accent-soft); color:var(--accent-ink); box-shadow:none; }
+.ddHeroDate{ font-size:12px; font-weight:700; color:var(--accent-ink); }
+.ddHeroDesc{ font-size:12px; color:var(--ink2); line-height:1.5; }
+
+/* ── 하단 플로팅 캡슐 내비 ── */
+.tabbar{
+  position:fixed; left:50%; transform:translateX(-50%); bottom:calc(10px + env(safe-area-inset-bottom)); width:min(340px, calc(100vw - 24px)); height:60px; padding:5px;
+  display:flex; border-radius:999px; background:var(--surface-grad); border:1px solid var(--edge-hi); box-shadow:var(--shadow-bar); z-index:45;
+}
+.tabInd{ position:absolute; top:5px; left:5px; width:calc((100% - 10px) / 3); height:50px; border-radius:999px; background:var(--puck-grad); box-shadow:var(--neu-out-sm); transition:transform .34s cubic-bezier(0.22,1,0.36,1); }
+.tab{
+  position:relative; z-index:1; flex:1 1 0; min-width:0; height:50px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  border-radius:999px; color:var(--ink2); font-size:11.5px; font-weight:700; letter-spacing:-.01em; white-space:nowrap; transition:color .2s ease;
+}
+.tab .ic{ width:19px; height:19px; vertical-align:0; }
+.tab[aria-selected="true"]{ color:var(--accent-ink); }
+
+/* ── 시트 / 스크림 ── */
+.scrim{ position:fixed; inset:0; z-index:80; display:flex; align-items:flex-end; justify-content:center; background:var(--scrim); opacity:0; transition:opacity .22s ease; }
+.scrim.open{ opacity:1; }
+.sheet{
+  width:100%; max-width:520px; max-height:86vh; overflow:auto; background:var(--bg); color:var(--ink);
+  border-radius:28px 28px 0 0; border-top:1px solid var(--edge-hi); box-shadow:var(--sheet-shadow);
+  padding:10px 18px calc(20px + env(safe-area-inset-bottom)); transform:translateY(30px); transition:transform .28s cubic-bezier(0.22,1,0.36,1);
+}
+.scrim.open .sheet{ transform:none; }
+.sheetGrip{ width:40px; height:5px; border-radius:999px; background:var(--ring-track); box-shadow:var(--neu-in-sm); margin:2px auto 12px; }
+.sheetHead{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.sheetHead h2{ font-size:17px; font-weight:800; letter-spacing:-.03em; }
+.sheetSub{ margin-top:5px; font-size:12.5px; line-height:1.55; color:var(--ink2); }
+.themeLabel{ margin:14px 0 7px; font-size:12px; font-weight:800; color:var(--ink2); }
+.accentGrid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.accentOpt{
+  display:flex; align-items:center; gap:9px; min-height:54px; padding:8px 10px; border-radius:16px; min-width:0; text-align:left;
+  background:var(--surface-grad-sm); border:1px solid var(--edge-hi); box-shadow:var(--neu-out-sm);
+  transition:box-shadow .14s ease, transform .12s ease;
+}
+.accentOpt:active{ transform:scale(.97); }
+.accentOpt[aria-pressed="true"]{ box-shadow:var(--neu-in-sm), 0 0 0 2px var(--accent); }
+.acSw{
+  flex:none; width:30px; height:30px; border-radius:50%; background:linear-gradient(135deg, var(--sw-from, #5B6DC4), var(--sw-to, #4859A8));
+  box-shadow:0 3px 7px rgba(24,28,40,.22), inset 0 1px 1px rgba(255,255,255,.45);
+  display:inline-flex; align-items:center; justify-content:center; color:#fff;
+}
+.acSw .ic{ width:14px; height:14px; stroke-width:2.8; vertical-align:0; opacity:0; }
+.accentOpt[aria-pressed="true"] .acSw .ic{ opacity:1; }
+.acTxt{ display:flex; flex-direction:column; min-width:0; }
+.acName{ font-size:13px; font-weight:800; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.acMood{ font-size:10.5px; font-weight:600; color:var(--ink2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.exportBox{
+  margin:10px 0 0; padding:12px 13px; border-radius:16px; background:var(--bg); box-shadow:var(--neu-in-sm);
+  font-family:var(--font-mono); font-size:12px; line-height:1.6; color:var(--ink);
+  white-space:pre-wrap; word-break:break-word; max-height:44vh; overflow:auto;
+  -webkit-user-select:text; user-select:text;
+}
+.copyState{ margin-top:8px; min-height:18px; font-size:12px; font-weight:700; color:var(--accent-ink); }
+.sheetActions{ display:flex; gap:8px; margin-top:10px; }
+.sheetActions .btn{ flex:1 1 0; }
+
+/* ── 토스트 (Check Morph) ── */
+.toast{
+  position:fixed; left:50%; bottom:calc(84px + env(safe-area-inset-bottom)); transform:translate(-50%, 10px);
+  display:flex; align-items:center; gap:9px; width:max-content; max-width:calc(100vw - 28px);
+  padding:10px 12px 10px 14px; border-radius:18px; background:var(--toast-bg); color:var(--toast-fg);
+  box-shadow:0 10px 26px rgba(10,14,22,.32); font-size:13px; font-weight:600; line-height:1.4;
+  opacity:0; pointer-events:none; transition:opacity .2s ease, transform .24s cubic-bezier(0.22,1,0.36,1); z-index:95;
+}
+.toast.show{ opacity:1; transform:translate(-50%, 0); pointer-events:auto; }
+.toastMsg{ min-width:0; }
+.toastIco{ flex:none; width:20px; height:20px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; background:var(--acc-from); color:#FFFFFF; }
+html[data-theme="dark"] .toastIco{ color:#0A102E; }
+.toastIco .ic{ width:12px; height:12px; stroke-width:3; vertical-align:0; stroke-dasharray:24; stroke-dashoffset:24; }
+.toast.show .toastIco .ic{ animation:icoDraw .42s cubic-bezier(0.22,1,0.36,1) .06s forwards; }
+.toast.show .toastIco{ animation:icoPop .5s cubic-bezier(0.22,1,0.36,1); }
+@keyframes icoDraw{ to{ stroke-dashoffset:0; } }
+@keyframes icoPop{ 0%{ transform:scale(.4); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
+.toastAct{ flex:none; position:relative; height:30px; padding:0 11px; border-radius:999px; background:var(--toast-fg); color:var(--toast-bg); font-size:12.5px; font-weight:800; white-space:nowrap; }
+.toastAct::after{ content:""; position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); height:var(--tap); }
+
+@media (max-width:359px){
+  .layout{ padding-left:12px; padding-right:12px; }
+  .card{ padding:14px; }
+  .heroCard{ padding:14px 12px 12px; }
+  .heroTop{ gap:10px; }
+  .ringWrap{ width:88px; height:88px; }
+  .ringPct{ font-size:18px; }
+  .heroNum{ font-size:25px; }
+  .ddHero{ padding:14px 12px; }
+  .yearSel{ min-width:154px; }
+  .legend{ gap:5px 8px; }
+  .lgItem{ font-size:11px; }
+  .stepNum{ width:52px; }
+}
+</style>
+<!-- ARUARU_PWA_HEAD -->
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="급여 계산기">
+<meta name="mobile-web-app-capable" content="yes">
+<!-- /ARUARU_PWA_HEAD -->
+<!-- ARUARU_PWA_STYLE -->
+<style id="pwaStyle">
+#pwaScrim{ position:fixed; inset:0; z-index:9998; background:var(--scrim); }
+#pwaScrim[hidden],#pwaSheet[hidden]{ display:none !important; }
+#pwaSheet{ position:fixed; left:0; right:0; bottom:0; z-index:9999; margin:0 auto; max-width:560px; background:var(--bg); color:var(--ink);
+  border-radius:28px 28px 0 0; border-top:1px solid var(--edge-hi); padding:10px 18px calc(22px + env(safe-area-inset-bottom));
+  box-shadow:0 -14px 44px rgba(16,22,32,.28); max-height:84vh; overflow:auto;
+  transform:translateY(104%); transition:transform .3s cubic-bezier(0.22,1,0.36,1); box-sizing:border-box; }
+#pwaSheet.on{ transform:translateY(0); }
+#pwaSheet *{ box-sizing:border-box; }
+.pwaGrab{ width:40px; height:5px; border-radius:999px; background:var(--ring-track); box-shadow:var(--neu-in-sm); margin:2px auto 10px; }
+.pwaHead{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+.pwaTitle{ margin:0; font-family:var(--sans); font-size:17px; font-weight:800; letter-spacing:-.03em; color:var(--ink); }
+.pwaClose{ position:relative; display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; flex:none; border-radius:50%; border:1px solid var(--edge-hi); background:var(--surface-grad-sm); color:var(--ink2); cursor:pointer; font-size:15px; box-shadow:var(--neu-out-sm); }
+.pwaClose::after{ content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:44px; height:44px; }
+.pwaClose:active{ box-shadow:var(--neu-in-sm); }
+.pwaClose svg{ width:17px; height:17px; }
+.pwaNote{ margin:0 0 12px; font-size:12px; line-height:1.55; color:var(--ink2); }
+.pwaSteps{ list-style:none; margin:0 0 14px; padding:0; display:flex; flex-direction:column; gap:8px; }
+.pwaSteps li{ display:flex; align-items:flex-start; gap:10px; padding:10px 12px; border-radius:16px; background:var(--bg); border:0; box-shadow:var(--neu-in-sm); font-size:12.5px; line-height:1.5; font-weight:600; color:var(--ink); }
+.pwaSteps b{ display:inline-flex; align-items:center; justify-content:center; flex:none; width:22px; height:22px; border-radius:50%; background:linear-gradient(135deg, var(--btn-from), var(--btn-to)); color:var(--on-accent); font-size:11px; font-weight:700; box-shadow:0 2px 6px rgba(var(--acc-glow),.34); }
+.pwaSteps strong{ font-weight:800; color:var(--ink); }
+.pwaPill{ display:inline-flex; align-items:center; justify-content:center; min-height:22px; padding:0 9px; border-radius:999px; background:var(--accent-soft); color:var(--accent-ink); font-size:11px; font-weight:700; margin-right:6px; }
+.pwaOk{ display:flex; align-items:center; justify-content:center; width:100%; height:44px; border-radius:999px; border:0; background:linear-gradient(135deg, var(--btn-from), var(--btn-to)); color:var(--on-accent); font-size:15px; font-weight:800; cursor:pointer; box-shadow:0 6px 16px rgba(var(--acc-glow),.34); }
+.pwaOk:active{ transform:scale(.98); }
+.pwaActions{ display:flex; flex-direction:column; gap:8px; margin:0 0 12px; }
+.pwaAct{ display:flex; align-items:center; justify-content:center; gap:8px; width:100%; height:44px; padding:8px 14px; border-radius:999px; border:0; background:linear-gradient(135deg, var(--btn-from), var(--btn-to)); color:var(--on-accent); font:inherit; font-size:14px; font-weight:800; line-height:1.25; text-align:center; text-decoration:none; cursor:pointer; box-shadow:0 6px 16px rgba(var(--acc-glow),.34); -webkit-tap-highlight-color:transparent; }
+.pwaAct:active{ transform:scale(.98); }
+.pwaAct svg{ width:17px; height:17px; flex:none; }
+.pwaAct.alt{ background:var(--surface-grad-sm); color:var(--ink); border:1px solid var(--edge-hi); box-shadow:var(--neu-out-sm); }
+.pwaAct:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+.pwaStatus{ display:none; margin:0 0 12px; padding:9px 12px; border-radius:14px; background:var(--accent-soft); color:var(--accent-ink); font-size:12px; font-weight:700; line-height:1.45; }
+.pwaStatus.on{ display:block; }
+.pwaWarn{ margin:0 0 10px; padding:8px 12px; border-radius:14px; border:0; background:var(--bg); box-shadow:var(--neu-in-sm); color:var(--ink2); font-size:11.5px; font-weight:600; line-height:1.5; }
+.pwaWarn strong{ color:var(--ink); font-weight:800; }
+/* 개별 앱 — 기록 탭 하단 '앱 추가' 알약 + 복귀 바 우측 알약 */
+.pwaWrap{ display:none; }
+.pwaWrap.on{ display:inline-flex; align-items:center; }
+.pwaWrap.pwaCta{ margin:16px 0 0; }
+.pwaWrap.pwaCta.on{ display:flex; justify-content:center; }
+@media (min-width:1024px){ .pwaWrap.pwaCta{ grid-column:1 / -1; } }
+.pwaWrap.pwaRow.on{ display:flex; justify-content:flex-end; width:100%; margin:2px 0 0; }
+.pwaPillBtn{ position:relative; display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 2px; border:0; background:transparent; cursor:pointer; font:inherit; font-size:15px; line-height:1; -webkit-tap-highlight-color:transparent; }
+.pwaPillIn{ display:inline-flex; align-items:center; gap:5px; line-height:1; min-height:32px; padding:0 12px; border-radius:999px; border:1px solid var(--edge-hi); background:var(--surface-grad-sm); color:var(--accent-ink); font-size:12px; font-weight:700; letter-spacing:.01em; white-space:nowrap; box-shadow:var(--neu-out-xs); }
+.pwaPillBtn:active .pwaPillIn{ box-shadow:var(--neu-in-sm); transform:scale(.97); }
+.pwaPillBtn:focus-visible{ outline:2px solid var(--accent); outline-offset:1px; border-radius:999px; }
+.pwaPillBtn svg{ width:13px; height:13px; flex:none; }
+.pwaCtaBtn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; height:44px; padding:0 20px; border-radius:999px; border:0; background:linear-gradient(135deg, var(--btn-from), var(--btn-to)); color:var(--on-accent); font:inherit; font-size:15px; font-weight:800; letter-spacing:-.01em; line-height:1; cursor:pointer; box-shadow:0 6px 16px rgba(var(--acc-glow),.34); max-width:100%; white-space:nowrap; }
+.pwaCtaBtn:active{ transform:scale(.98); }
+.pwaCtaBtn svg{ width:16px; height:16px; flex:none; }
+@media (max-width:360px){ .pwaCtaBtn{ font-size:14px; padding:0 14px; gap:6px; } }
+</style>
+<!-- /ARUARU_PWA_STYLE -->
+
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="gradFrom"></stop><stop offset="1" class="gradTo"></stop></linearGradient>
+  </defs>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3.2" y="7.5" width="17.6" height="12.5" rx="2.6"/><path d="M8.6 7.5V5.9a1.9 1.9 0 0 1 1.9-1.9h3a1.9 1.9 0 0 1 1.9 1.9v1.6"/><path d="M3.4 12.6h17.2"/><path d="M10.6 12.6v2.2h2.8v-2.2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3.5 9.4L12 4.2l8.5 5.2"/><path d="M5.4 9.8v8.2M9.8 9.8v8.2M14.2 9.8v8.2M18.6 9.8v8.2"/><path d="M3.4 19.6h17.2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7A2.2 2.2 0 0 0 13.3 4.5H6.7A2.2 2.2 0 0 0 4.5 6.7v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2"/><circle cx="12" cy="7.6" r=".9"/></symbol>
+  <symbol id="i-chevL" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-chevR" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4.2 4.2v4.4h4.4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l4.2-1 10.6-10.6a2 2 0 0 0 0-2.8l-.4-.4a2 2 0 0 0-2.8 0L5 15.8 4 20z"/><path d="M14.2 6.2l3.6 3.6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4.2l8.6 15.2H3.4z"/><path d="M12 9.6v4.6"/><circle cx="12" cy="16.8" r=".8"/></symbol>
+</svg>
+
+<header class="appbar">
+  <div class="barInner">
+    <div class="brand">
+      <span class="brandMark" aria-hidden="true"><svg class="ic"><use href="#i-brief"></use></svg></span>
+      <span class="brandTxt">
+        <span class="brandName">연봉·최저시급·퇴직금</span>
+        <span class="brandSub" id="brandSub">SALARY CALC · 2027</span>
+      </span>
+    </div>
+    <div class="barActions">
+      <button class="themePill" id="themeBtn" type="button" aria-haspopup="dialog" aria-controls="themeSheet"><span class="themeDot" aria-hidden="true"></span>테마</button>
+      <button class="iconBtn" id="modeBtn" type="button" aria-label="라이트·다크 전환"><svg class="ic icSun" aria-hidden="true"><use href="#i-sun"></use></svg><svg class="ic icMoon" aria-hidden="true"><use href="#i-moon"></use></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- ░░ 기준연도 스위처 (2025 · 2026 · 2027 · 2028+) ░░ -->
+  <div class="yearBarWrap">
+    <div class="yearBar" role="group" aria-label="기준 연도 선택">
+      <button class="yearNav" id="yearPrev" type="button" aria-label="이전 연도"><svg class="ic" aria-hidden="true"><use href="#i-chevL"></use></svg></button>
+      <span class="selWrap yearSelWrap">
+        <select class="sel yearSel" id="yearSel" aria-label="기준 연도"></select>
+      </span>
+      <button class="yearNav" id="yearNext" type="button" aria-label="다음 연도"><svg class="ic" aria-hidden="true"><use href="#i-chevR"></use></svg></button>
+    </div>
+    <p class="ruleNote" id="ruleNote" hidden></p>
+  </div>
+
+  <!-- ░░ 탭 1 · 연봉 실수령액 ░░ -->
+  <section class="panel" id="panel-salary" role="tabpanel" aria-labelledby="tab-salary">
+    <div class="card heroCard" id="heroCard">
+      <div class="heroTop">
+        <div class="ringWrap" aria-hidden="true">
+          <svg class="ringSvg" viewBox="0 0 100 100" focusable="false">
+            <circle class="rTrack" cx="50" cy="50" r="40"></circle>
+            <circle class="rArc" id="ringArc" cx="50" cy="50" r="40" transform="rotate(-90 50 50)"></circle>
+          </svg>
+          <div class="ringCenter">
+            <span class="ringPct mono" id="ringPct">0%</span>
+            <span class="ringCap">실수령률</span>
+          </div>
+        </div>
+        <div class="heroMain">
+          <span class="heroLabel">세후 월 실수령액</span>
+          <span class="heroNumRow"><span class="heroNum mono" id="heroNet">0</span><span class="heroUnit">원</span></span>
+          <span class="heroSplit" id="heroSplit">월 급여 0원</span>
+          <span class="savingPill">연 실수령 <b id="heroAnnual">0원</b></span>
+        </div>
+      </div>
+      <div class="stackWrap">
+        <div class="stackBar" aria-hidden="true">
+          <div class="sSeg sPension" id="segPension"></div>
+          <div class="sSeg sHealth" id="segHealth"></div>
+          <div class="sSeg sLtc" id="segLtc"></div>
+          <div class="sSeg sEmp" id="segEmp"></div>
+          <div class="sSeg sTax" id="segTax"></div>
+        </div>
+        <div class="legend">
+          <div class="lgItem"><span class="lgDot sPension"></span><span class="lgName">국민연금</span><span class="lgVal mono" id="lgPension">0원</span></div>
+          <div class="lgItem"><span class="lgDot sHealth"></span><span class="lgName">건강보험</span><span class="lgVal mono" id="lgHealth">0원</span></div>
+          <div class="lgItem"><span class="lgDot sLtc"></span><span class="lgName">장기요양</span><span class="lgVal mono" id="lgLtc">0원</span></div>
+          <div class="lgItem"><span class="lgDot sEmp"></span><span class="lgName">고용보험</span><span class="lgVal mono" id="lgEmp">0원</span></div>
+          <div class="lgItem"><span class="lgDot sTax"></span><span class="lgName">소득세·지방세</span><span class="lgVal mono" id="lgTax">0원</span></div>
+        </div>
+      </div>
+      <div class="coach"><svg class="ic" aria-hidden="true"><use href="#i-info"></use></svg><span class="coachTxt" id="coachTxt">연봉을 입력하면 4대보험·세금을 빼고 세후 실수령액을 계산해 드려요.</span></div>
+      <p class="disc">참고용 추정치예요. 실제 급여명세서는 국세청 간이세액표·사업장 비과세 항목 기준으로 확인하세요.</p>
+    </div>
+
+    <div class="exWrap">
+      <div class="exHead">
+        <span class="exLabel">예시 채우기</span>
+        <button class="pillBtn" id="presetEditBtn" type="button" aria-haspopup="dialog" aria-controls="presetSheet"><svg class="ic" aria-hidden="true"><use href="#i-pencil"></use></svg>예시 편집</button>
+      </div>
+      <div class="exScroll" id="exScroll" role="group" aria-label="예시로 채우기"></div>
+    </div>
+
+    <div class="cmpCard" id="cmpCard">
+      <div class="cmpHead"><span class="cmpLabel">연도별 세후 월 실수령액</span><span class="cmpUnit">같은 조건 · 단위 원</span></div>
+      <div class="cmpList" id="cmpList"></div>
+    </div>
+
+    <div class="card">
+      <div class="cardHead"><h2>연봉 · 조건</h2><span class="cardSub" id="rateSub">2027년 요율 적용</span></div>
+      <label class="fieldLabel" for="salaryInput">연봉 (세전 · 만원)</label>
+      <div class="inpWrap">
+        <input class="inp mono" id="salaryInput" type="text" inputmode="numeric" maxlength="5" placeholder="예: 4000" autocomplete="off" enterkeyhint="done" aria-label="연봉 (만원)">
+        <span class="inpUnit">만원</span>
+      </div>
+      <input class="range" id="salaryRange" type="range" min="2400" max="20000" step="100" value="4000" aria-label="연봉 슬라이더 (만원)">
+      <div class="rangeEnds"><span>2,400만</span><span id="salaryReadout" class="mono">4,000만 원</span><span>2억</span></div>
+
+      <div class="fieldLabel segLabel">비과세 월 식대 <span class="cardSub">(기본 20만 · 과세 제외)</span></div>
+      <div class="childStep" role="group" aria-label="비과세 월 식대 수기 입력">
+        <button class="stepBtn" id="nontaxMinus" type="button" aria-label="비과세 식대 1만 원 줄이기">−</button>
+        <div class="stepWell">
+          <input class="stepNum mono" id="nontaxInput" type="number" min="0" max="50" step="1" inputmode="numeric" value="20" autocomplete="off" enterkeyhint="done" aria-label="비과세 월 식대 (0~50만원)">
+          <span class="stepUnit">만원</span>
+        </div>
+        <button class="stepBtn" id="nontaxPlus" type="button" aria-label="비과세 식대 1만 원 늘리기">+</button>
+      </div>
+      <div class="childChips" id="nontaxChips" role="group" aria-label="비과세 식대 빠른 선택">
+        <button class="childChip" type="button" data-nontax="0" aria-pressed="false">0만</button>
+        <button class="childChip" type="button" data-nontax="10" aria-pressed="false">10만</button>
+        <button class="childChip" type="button" data-nontax="20" aria-pressed="false">20만</button>
+        <button class="childChip" type="button" data-nontax="30" aria-pressed="false">30만</button>
+      </div>
+
+      <div class="fieldLabel segLabel">부양가족 수 <span class="cardSub">(본인 포함 · 1~20명)</span></div>
+      <div class="childStep" role="group" aria-label="부양가족 수 수기 입력">
+        <button class="stepBtn" id="familyMinus" type="button" aria-label="부양가족 수 1명 줄이기">−</button>
+        <div class="stepWell">
+          <input class="stepNum mono" id="familyInput" type="number" min="1" max="20" step="1" inputmode="numeric" value="1" autocomplete="off" enterkeyhint="done" aria-label="부양가족 수 (본인 포함 1~20명)">
+          <span class="stepUnit">명</span>
+        </div>
+        <button class="stepBtn" id="familyPlus" type="button" aria-label="부양가족 수 1명 늘리기">+</button>
+      </div>
+      <div class="childChips" id="familyChips" role="group" aria-label="부양가족 수 빠른 선택">
+        <button class="childChip" type="button" data-family="1" aria-pressed="false">1명</button>
+        <button class="childChip" type="button" data-family="2" aria-pressed="false">2명</button>
+        <button class="childChip" type="button" data-family="3" aria-pressed="false">3명</button>
+        <button class="childChip" type="button" data-family="4" aria-pressed="false">4명</button>
+      </div>
+      <p class="well" id="familyHint">기본공제는 1명당 150만 원(연)이에요. 본인을 포함해 입력해 주세요.</p>
+
+      <div class="fieldLabel segLabel">8~20세 자녀 수 <span class="cardSub">(자녀세액공제 반영 · 0~10명)</span></div>
+      <div class="childStep" role="group" aria-label="8~20세 자녀 수 수기 입력">
+        <button class="stepBtn" id="kidsMinus" type="button" aria-label="자녀 수 1명 줄이기">−</button>
+        <div class="stepWell">
+          <input class="stepNum mono" id="kidsInput" type="number" min="0" max="10" step="1" inputmode="numeric" value="0" autocomplete="off" enterkeyhint="done" aria-label="8~20세 자녀 수 (0~10명)">
+          <span class="stepUnit">명</span>
+        </div>
+        <button class="stepBtn" id="kidsPlus" type="button" aria-label="자녀 수 1명 늘리기">+</button>
+      </div>
+      <div class="childChips" id="kidsChips" role="group" aria-label="자녀 수 빠른 선택">
+        <button class="childChip" type="button" data-kids="0" aria-pressed="false">0명</button>
+        <button class="childChip" type="button" data-kids="1" aria-pressed="false">1명</button>
+        <button class="childChip" type="button" data-kids="2" aria-pressed="false">2명</button>
+        <button class="childChip" type="button" data-kids="3" aria-pressed="false">3명</button>
+      </div>
+      <p class="well" id="kidsHint" hidden></p>
+    </div>
+
+    <div class="card">
+      <div class="cardHead"><h2>월 공제 내역</h2><span class="cardSub" id="detailSub">급여명세서 순서</span></div>
+      <div class="calcList">
+        <div class="cRow"><span>월 급여 (과세 기준)</span><b id="dGross">0원</b></div>
+        <div class="cRow"><span>비과세 식대 (과세 제외)</span><b id="dNontax">0원</b></div>
+        <div class="cRow sep"><span>국민연금 <span class="rateTag" id="rtPension">5.0%</span></span><b id="dPension">−0원</b></div>
+        <div class="cRow"><span>건강보험 <span class="rateTag" id="rtHealth">3.595%</span></span><b id="dHealth">−0원</b></div>
+        <div class="cRow"><span>장기요양 <span class="rateTag" id="rtLtc">건보 13.90%</span></span><b id="dLtc">−0원</b></div>
+        <div class="cRow"><span>고용보험 <span class="rateTag" id="rtEmp">1.0%</span></span><b id="dEmp">−0원</b></div>
+        <div class="cRow"><span>소득세 (월)</span><b id="dIncomeTax">−0원</b></div>
+        <div class="cRow"><span>지방소득세 (월 · 소득세의 10%)</span><b id="dLocal">−0원</b></div>
+        <div class="cRow sep tot"><span>월 공제 합계</span><b id="dTotal">−0원</b></div>
+        <div class="cRow tot"><span>세후 월 실수령액</span><b id="dNet">0원</b></div>
+      </div>
+      <p class="well" id="penCapNote" hidden></p>
+    </div>
+
+    <div class="card">
+      <div class="cardHead"><h2>한 해 기준</h2><span class="cardSub" id="annualSub">2027년 · 세후 연 실수령액</span></div>
+      <div class="calcList">
+        <div class="cRow"><span>연봉 (세전)</span><b id="aGross">0원</b></div>
+        <div class="cRow"><span>연간 4대보험 (근로자)</span><b id="aIns">0원</b></div>
+        <div class="cRow"><span>연간 소득세·지방소득세</span><b id="aTax">0원</b></div>
+        <div class="cRow sep tot"><span>세후 연 실수령액</span><b id="aNet">0원</b></div>
+      </div>
+      <button class="btn primary wide" id="btnCopy" type="button" style="margin-top:10px"><svg class="ic" aria-hidden="true"><use href="#i-copy"></use></svg>실수령 요약 복사</button>
+      <p class="hint" id="basisNote" style="margin-top:8px">2027년 기준</p>
+    </div>
+  </section>
+
+  <!-- ░░ 탭 2 · 최저시급·주휴수당 ░░ -->
+  <section class="panel" id="panel-wage" role="tabpanel" aria-labelledby="tab-wage" hidden>
+    <div class="card heroCard">
+      <div class="heroTop">
+        <div class="ringWrap" aria-hidden="true">
+          <svg class="ringSvg" viewBox="0 0 100 100" focusable="false">
+            <circle class="rTrack" cx="50" cy="50" r="40"></circle>
+            <circle class="rArc" id="holArc" cx="50" cy="50" r="40" transform="rotate(-90 50 50)"></circle>
+          </svg>
+          <div class="ringCenter">
+            <span class="ringPct mono" id="holPct">0%</span>
+            <span class="ringCap">주휴 비중</span>
+          </div>
+        </div>
+        <div class="heroMain">
+          <span class="heroLabel">주휴수당 (주당)</span>
+          <span class="heroNumRow"><span class="heroNum mono" id="heroHol">0</span><span class="heroUnit">원</span></span>
+          <span class="heroSplit" id="holSplit">시급 10,700원 · 주 40시간</span>
+          <span class="savingPill">월 환산 <b id="holMonth">0원</b></span>
+        </div>
+      </div>
+      <div class="coach"><svg class="ic" aria-hidden="true"><use href="#i-info"></use></svg><span class="coachTxt" id="wageCoach">주 15시간 이상이면 주휴수당이 붙어요.</span></div>
+      <p class="disc">주휴수당은 주 15시간 이상 근무하고 소정근로일을 개근한 경우에 지급돼요. 실제 지급 조건은 사업장 근로계약에 따라 다를 수 있어요.</p>
+    </div>
+
+    <div class="card">
+      <div class="cardHead"><h2>시급 · 근무시간</h2><span class="cardSub" id="minWageSub">2027년 최저시급 10,700원</span></div>
+      <label class="fieldLabel" for="wageInput">시급 (원)</label>
+      <div class="inpWrap">
+        <input class="inp mono" id="wageInput" type="text" inputmode="numeric" maxlength="6" placeholder="예: 10700" autocomplete="off" enterkeyhint="done" aria-label="시급 (원)">
+        <span class="inpUnit">원</span>
+      </div>
+      <div class="childChips" id="wageChips" role="group" aria-label="시급 빠른 채우기">
+        <button class="childChip" type="button" data-wage="min" aria-pressed="false">최저시급 적용</button>
+      </div>
+      <div class="warnBox quiet" id="wageWarn" role="status" aria-live="polite"><svg class="ic" aria-hidden="true"><use href="#i-info"></use></svg><span id="wageWarnTxt">시급을 입력해 주세요.</span></div>
+
+      <label class="fieldLabel segLabel" for="whourRange">주 소정근로시간 <span class="fieldVal mono" id="whourVal">40시간</span></label>
+      <input class="range" id="whourRange" type="range" min="1" max="52" step="1" value="40" aria-label="주 소정근로시간 (1~52시간)">
+      <div class="rangeEnds"><span>1시간</span><span>52시간</span></div>
+      <div class="childChips" id="hourChips" role="group" aria-label="주 소정근로시간 빠른 선택">
+        <button class="childChip" type="button" data-hour="15" aria-pressed="false">15시간</button>
+        <button class="childChip" type="button" data-hour="20" aria-pressed="false">20시간</button>
+        <button class="childChip" type="button" data-hour="40" aria-pressed="false">40시간</button>
+      </div>
+
+      <label class="fieldLabel segLabel" for="wdayRange">주 근무일수 <span class="fieldVal mono" id="wdayVal">5일</span></label>
+      <input class="range" id="wdayRange" type="range" min="1" max="7" step="1" value="5" aria-label="주 근무일수 (1~7일)">
+      <div class="rangeEnds"><span>1일</span><span>7일</span></div>
+    </div>
+
+    <div class="card">
+      <div class="cardHead"><h2>주급 · 월급 계산</h2><span class="cardSub" id="wageBasisSub">주 40시간 · 주 5일</span></div>
+      <div class="calcList">
+        <div class="cRow"><span id="lblWeekBasic">주 소정근로 급여 (시급 × 40시간)</span><b id="rWeekBasic">0원</b></div>
+        <div class="cRow"><span>주휴수당 <span class="rateTag" id="holRule">주 15시간 이상</span></span><b id="rHol">0원</b></div>
+        <div class="cRow sep tot"><span>주급 합계 (주휴 포함)</span><b id="rWeekTotal">0원</b></div>
+        <div class="cRow"><span>월 예상 급여 (주급 × 4.345주)</span><b id="rMonthEst">0원</b></div>
+        <div class="cRow"><span>월 209시간 기준 (시급 × 209)</span><b id="rMonth209">0원</b></div>
+      </div>
+      <p class="well" id="wage209Note">주 40시간·주 5일 기준 월 209시간이에요.</p>
+      <p class="hint" id="wageBasisNote" style="margin-top:8px"></p>
+    </div>
+  </section>
+
+  <!-- ░░ 탭 3 · 퇴직금 계산기 ░░ -->
+  <section class="panel" id="panel-sep" role="tabpanel" aria-labelledby="tab-sep" hidden>
+    <div class="card ddHero" id="sepHero">
+      <div class="ddHeroTop">
+        <span class="ddHeroLabel">예상 세전 퇴직금</span>
+        <span class="ddHeroBadge" id="sepBadge">재직 1,096일</span>
+      </div>
+      <div class="heroNumRow"><span class="heroNum mono" id="heroSep">0</span><span class="heroUnit">원</span></div>
+      <span class="ddHeroDate" id="sepPeriod">2024.01.01 ~ 2027.01.01 · 재직 1,096일</span>
+      <p class="ddHeroDesc" id="sepDesc">평균임금 × 30일 × 재직일수/365</p>
+    </div>
+
+    <div class="card">
+      <div class="cardHead"><h2>재직 기간</h2><span class="cardSub" id="sepDaysSub">재직 1,096일</span></div>
+      <div class="prGrid">
+        <div>
+          <label class="fieldLabel" for="joinInput">입사일</label>
+          <input class="inp mono" id="joinInput" type="date" aria-label="입사일" autocomplete="off">
+        </div>
+        <div>
+          <label class="fieldLabel" for="leaveInput">퇴사일</label>
+          <input class="inp mono" id="leaveInput" type="date" aria-label="퇴사일" autocomplete="off">
+        </div>
+      </div>
+      <div class="well" id="sepEligHint">재직일수 = 퇴사일 − 입사일 + 1 (입사일·퇴사일 모두 포함)</div>
+    </div>
+
+    <div class="card">
+      <div class="cardHead"><h2>임금 입력</h2><span class="cardSub">퇴직 전 3개월 기준 · 원</span></div>
+      <label class="fieldLabel" for="pay3Input">퇴직 전 3개월 급여 합계</label>
+      <div class="inpWrap">
+        <input class="inp mono" id="pay3Input" type="text" inputmode="numeric" maxlength="12" placeholder="예: 10000000" autocomplete="off" enterkeyhint="done" aria-label="퇴직 전 3개월 급여 합계 (원)">
+        <span class="inpUnit">원</span>
+      </div>
+      <label class="fieldLabel segLabel" for="bonusInput">연간 상여금 총액 <span class="cardSub">(3/12 반영)</span></label>
+      <div class="inpWrap">
+        <input class="inp mono" id="bonusInput" type="text" inputmode="numeric" maxlength="12" placeholder="0" autocomplete="off" enterkeyhint="done" aria-label="연간 상여금 총액 (원)">
+        <span class="inpUnit">원</span>
+      </div>
+      <label class="fieldLabel segLabel" for="alwInput">연간 연차수당 <span class="cardSub">(3/12 반영)</span></label>
+      <div class="inpWrap">
+        <input class="inp mono" id="alwInput" type="text" inputmode="numeric" maxlength="12" placeholder="0" autocomplete="off" enterkeyhint="done" aria-label="연간 연차수당 (원)">
+        <span class="inpUnit">원</span>
+      </div>
+      <label class="fieldLabel segLabel" for="ordInput">월 통상임금 <span class="cardSub">(선택 · 비우면 평균임금만)</span></label>
+      <div class="inpWrap">
+        <input class="inp mono" id="ordInput" type="text" inputmode="numeric" maxlength="12" placeholder="선택 입력" autocomplete="off" enterkeyhint="done" aria-label="월 통상임금 (원 · 선택)">
+        <span class="inpUnit">원</span>
+      </div>
+      <p class="well" id="ordNote">통상임금을 넣으면 1일 평균임금과 비교해 더 높은 쪽으로 계산해요. (1일 통상임금 = 월 통상임금 ÷ 209 × 8)</p>
+    </div>
+
+    <div class="card">
+      <div class="cardHead"><h2>퇴직금 계산 내역</h2><span class="cardSub">평균임금 × 30일 × 재직일수/365</span></div>
+      <div class="calcList">
+        <div class="cRow"><span>3개월 임금총액 (상여·연차 3/12 포함)</span><b id="sTotalPay">0원</b></div>
+        <div class="cRow"><span>퇴직 전 3개월 일수</span><b id="sThreeDays">92일</b></div>
+        <div class="cRow"><span>1일 평균임금</span><b id="sAvg">0원</b></div>
+        <div class="cRow"><span>1일 통상임금</span><b id="sOrd">—</b></div>
+        <div class="cRow sep"><span>적용 1일 임금</span><b id="sApply">0원</b></div>
+        <div class="cRow tot"><span>예상 세전 퇴직금</span><b id="sSev">0원</b></div>
+      </div>
+      <button class="btn primary wide" id="btnCopySep" type="button" style="margin-top:10px"><svg class="ic" aria-hidden="true"><use href="#i-copy"></use></svg>계산 요약 복사</button>
+      <p class="hint" style="margin-top:8px">퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365). 평균임금은 퇴직 전 3개월 임금총액 ÷ 그 3개월 일수예요. 1년(365일) 미만은 지급 대상이 아니에요.</p>
+    </div>
+  </section>
+<!-- ARUARU_PWA_TRIGGER -->
+<div class="pwaWrap pwaCta" data-pwa-wrap><button type="button" id="pwaAddBtn" data-pwa-add class="pwaPillBtn" aria-haspopup="dialog" aria-controls="pwaSheet" title="홈 화면·바탕화면에 앱 바로가기 추가"><span class="pwaPillIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.6"/><path d="M12 8v5M9.5 10.5h5"/><path d="M10.6 18.4h2.8"/></svg><span>앱 추가</span></span></button></div>
+<!-- /ARUARU_PWA_TRIGGER -->
+</main>
+
+<nav class="tabbar" role="tablist" aria-label="화면 전환">
+  <span class="tabInd" id="tabInd" aria-hidden="true"></span>
+  <button class="tab" id="tab-salary" type="button" role="tab" data-tab="salary" aria-selected="true" aria-controls="panel-salary"><svg class="ic" aria-hidden="true"><use href="#i-brief"></use></svg>연봉 실수령</button>
+  <button class="tab" id="tab-wage" type="button" role="tab" data-tab="wage" aria-selected="false" aria-controls="panel-wage"><svg class="ic" aria-hidden="true"><use href="#i-clock"></use></svg>최저시급</button>
+  <button class="tab" id="tab-sep" type="button" role="tab" data-tab="sep" aria-selected="false" aria-controls="panel-sep"><svg class="ic" aria-hidden="true"><use href="#i-bank"></use></svg>퇴직금</button>
+</nav>
+
+<div class="scrim" id="themeScrim" hidden>
+  <div class="sheet" id="themeSheet" role="dialog" aria-modal="true" aria-labelledby="themeTitle">
+    <div class="sheetGrip" aria-hidden="true"></div>
+    <div class="sheetHead">
+      <h2 id="themeTitle">테마</h2>
+      <button class="iconBtn" id="themeClose" type="button" aria-label="테마 닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <p class="sheetSub">밝기와 포인트 컬러를 고르면 바로 적용되고 이 기기에 저장돼요.</p>
+    <div class="themeLabel">밝기</div>
+    <div class="seg" id="lightSeg" role="group" aria-label="밝기">
+      <button class="segBtn" type="button" data-light="light"><svg class="ic" aria-hidden="true"><use href="#i-sun"></use></svg>라이트</button>
+      <button class="segBtn" type="button" data-light="dark"><svg class="ic" aria-hidden="true"><use href="#i-moon"></use></svg>다크</button>
+    </div>
+    <div class="themeLabel">포인트 컬러</div>
+    <div class="accentGrid" id="accentGrid"></div>
+  </div>
+</div>
+
+<div class="scrim" id="sumScrim" hidden>
+  <div class="sheet" id="sumSheet" role="dialog" aria-modal="true" aria-labelledby="sumTitle">
+    <div class="sheetGrip" aria-hidden="true"></div>
+    <div class="sheetHead">
+      <h2 id="sumTitle">계산 결과 요약</h2>
+      <button class="iconBtn" id="sumClose" type="button" aria-label="요약 닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <p class="sheetSub">요약 텍스트를 길게 눌러 직접 복사할 수도 있어요. 카톡·메모·노션에 붙여 넣어 쓰세요.</p>
+    <pre class="exportBox" id="sumText" aria-label="계산 결과 요약 텍스트"></pre>
+    <p class="copyState" id="sumState" role="status" aria-live="polite"></p>
+    <div class="sheetActions">
+      <button class="btn primary" id="sumCopy" type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"></use></svg>복사하기</button>
+      <button class="btn" id="sumDone" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="presetScrim" hidden>
+  <div class="sheet" id="presetSheet" role="dialog" aria-modal="true" aria-labelledby="presetTitle">
+    <div class="sheetGrip" aria-hidden="true"></div>
+    <div class="sheetHead">
+      <h2 id="presetTitle">예시 편집</h2>
+      <button class="iconBtn" id="presetClose" type="button" aria-label="예시 편집 닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <p class="sheetSub">예시의 금액을 고치거나 내 조건으로 새 예시를 저장해 둘 수 있어요. 예시는 모든 연도에서 같이 쓰고 이 기기에만 저장돼요.</p>
+    <div class="prList" id="presetList"></div>
+    <div class="prActions">
+      <button class="btn primary wide" id="btnAddPreset" type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg>현재 입력을 내 예시로 저장</button>
+      <button class="btn wide" id="btnRestorePresets" type="button"><svg class="ic" aria-hidden="true"><use href="#i-rotate"></use></svg>기본 6종 복원</button>
+    </div>
+    <div class="prForm" id="presetForm" hidden>
+      <div class="prFormHead"><h3 id="pfTitle">예시 수정</h3><span class="cardSub" id="pfSub"></span></div>
+      <label class="fieldLabel" for="pfLabel">이름 (칩에 표시)</label>
+      <input class="inp" id="pfLabel" type="text" maxlength="10" placeholder="예: 내 상황" autocomplete="off" enterkeyhint="done">
+      <div class="prGrid">
+        <div><label class="fieldLabel" for="pfSalary">연봉 (만원)</label><input class="inp mono pfNum" id="pfSalary" type="text" inputmode="numeric" maxlength="5" placeholder="4000" autocomplete="off" enterkeyhint="done"></div>
+        <div><label class="fieldLabel" for="pfNontax">비과세 식대 (만원)</label><input class="inp mono pfNum" id="pfNontax" type="text" inputmode="numeric" maxlength="2" placeholder="20" autocomplete="off" enterkeyhint="done"></div>
+      </div>
+      <label class="fieldLabel segLabel" for="pfFamilyInput">부양가족 수 <span class="cardSub">(본인 포함 1~20명)</span></label>
+      <div class="childStep" role="group" aria-label="예시 부양가족 수 수기 입력">
+        <button class="stepBtn" id="pfFamilyMinus" type="button" aria-label="예시 부양가족 수 1명 줄이기">−</button>
+        <div class="stepWell">
+          <input class="stepNum mono" id="pfFamilyInput" type="number" min="1" max="20" step="1" inputmode="numeric" value="1" autocomplete="off" enterkeyhint="done" aria-label="예시 부양가족 수 (1~20명)">
+          <span class="stepUnit">명</span>
+        </div>
+        <button class="stepBtn" id="pfFamilyPlus" type="button" aria-label="예시 부양가족 수 1명 늘리기">+</button>
+      </div>
+      <label class="fieldLabel segLabel" for="pfKidsInput">8~20세 자녀 수 <span class="cardSub">(0~10명)</span></label>
+      <div class="childStep" role="group" aria-label="예시 자녀 수 수기 입력">
+        <button class="stepBtn" id="pfKidsMinus" type="button" aria-label="예시 자녀 수 1명 줄이기">−</button>
+        <div class="stepWell">
+          <input class="stepNum mono" id="pfKidsInput" type="number" min="0" max="10" step="1" inputmode="numeric" value="0" autocomplete="off" enterkeyhint="done" aria-label="예시 자녀 수 (0~10명)">
+          <span class="stepUnit">명</span>
+        </div>
+        <button class="stepBtn" id="pfKidsPlus" type="button" aria-label="예시 자녀 수 1명 늘리기">+</button>
+      </div>
+      <div class="sheetActions">
+        <button class="btn primary" id="pfSave" type="button">저장</button>
+        <button class="btn" id="pfCancel" type="button">취소</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="toastIco" id="toastIco" hidden><svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="toastMsg" id="toastMsg"></span><button class="toastAct" id="toastAct" type="button" hidden></button></div>
+
+<script>
+(function(){
+  'use strict';
+  var KEY = { theme:'sc_theme', accent:'sc_accent', year:'sc_year', presets:'sc_presets_v1' };
+  var YEARS = [2025, 2026, 2027, 2028];
+  var MIN_YEAR = 2025, MAX_YEAR = 2028;
+  /* ── 연도별 공식 요율 (최저시급: 고용노동부 고시 · 2027년은 고시 제2026-60호 10,700원 / 월 209시간 2,236,300원) ── */
+  var RULES = {
+    2025: { minWage:10030, pen:4.5, penS:'4.5', health:3.545, healthS:'3.545', ltc:12.95, ltcS:'12.95', emp:0.9, empS:'0.9', penCap:6370000, penFloor:400000, provisional:false },
+    2026: { minWage:10320, pen:4.75, penS:'4.75', health:3.595, healthS:'3.595', ltc:13.14, ltcS:'13.14', emp:0.9, empS:'0.9', penCap:6590000, penFloor:410000, provisional:false },
+    2027: { minWage:10700, pen:5.0, penS:'5.0', health:3.595, healthS:'3.595', ltc:13.9, ltcS:'13.90', emp:1.0, empS:'1.0', penCap:6590000, penFloor:410000, provisional:false },
+    2028: { minWage:10700, pen:5.0, penS:'5.0', health:3.595, healthS:'3.595', ltc:13.9, ltcS:'13.90', emp:1.0, empS:'1.0', penCap:6590000, penFloor:410000, provisional:true }
+  };
+  var PAL = {
+    periwinkle:{ ko:'페리윙클 슬레이트', mood:'기본 · 차분한 슬레이트', light:['#5B6DC4','#4859A8'], dark:['#8C9CF2','#6576D9'] },
+    copper:{ ko:'코퍼 오렌지', mood:'따뜻한 구리', light:['#E27A3C','#C2581E'], dark:['#F0945D','#D96B2B'] },
+    emerald:{ ko:'포레스트 에메랄드', mood:'숲 · 절약', light:['#22A682','#108A68'], dark:['#6FD9B8','#3FB894'] },
+    navy:{ ko:'로열 네이비', mood:'네이비 · 신뢰', light:['#3F63A8','#27447A'], dark:['#86A8E6','#5B82CC'] },
+    burgundy:{ ko:'딥 버건디', mood:'버건디 · 클래식', light:['#A83654','#7E2340'], dark:['#E48AA3','#C25C7A'] },
+    charcoal:{ ko:'차콜', mood:'차콜 · 모노', light:['#4A5568','#2F3949'], dark:['#C3CCD9','#9AA7B8'] }
+  };
+  var ACC_ORDER = ['periwinkle','copper','emerald','navy','burgundy','charcoal'];
+  var WD = ['일','월','화','수','목','금','토'];
+  var RING_C = 2 * Math.PI * 40;
+  var FAMILY_MIN = 1, FAMILY_MAX = 20, KIDS_MAX = 10, NONTAX_MAX = 50, SALARY_MAX = 20000, SALARY_MIN_RANGE = 2400;
+  var FIELDS = ['salary','nontax','family','kids','wage','whours','wdays','join','leave','pay3','bonus','alw','ord'];
+  var DEFAULT_PRESETS = [
+    { id:'p3000', label:'3,000만', salary:3000, nontax:20, family:1, kids:0 },
+    { id:'p4000', label:'4,000만', salary:4000, nontax:20, family:1, kids:0 },
+    { id:'p5000', label:'5,000만', salary:5000, nontax:20, family:1, kids:0 },
+    { id:'p6000', label:'6,000만', salary:6000, nontax:20, family:2, kids:1 },
+    { id:'p8000', label:'8,000만', salary:8000, nontax:20, family:2, kids:1 },
+    { id:'p10000', label:'1억', salary:10000, nontax:20, family:2, kids:2 }
+  ];
+
+  var S = { theme:'light', accent:'periwinkle', year:2027, minYear:MIN_YEAR, maxYear:MAX_YEAR, tab:'salary', presets:[], editIdx:-2, armPreset:'', armTimer:0, toastTimer:0, toastAction:null };
+
+  function $(id){ return document.getElementById(id); }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function mk(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function commafy(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function fmtWon(n){ var v = Math.round(n); return (v < 0 ? '−' : '') + commafy(Math.abs(v)); }
+  function fmtAmt(n){ return fmtWon(n) + '원'; }
+  function negAmt(n){ var v = Math.round(n); return v === 0 ? '0원' : '−' + commafy(Math.abs(v)) + '원'; }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function icon(id, cls){
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', cls || 'ic sm'); s.setAttribute('aria-hidden', 'true');
+    var u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); u.setAttribute('href', id); s.appendChild(u); return s;
+  }
+  function lsGet(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k){ try { localStorage.removeItem(k); } catch (e) {} }
+
+  /* ── 연도별 저장 (sc_y_<YYYY>_<field>) ── */
+  function yGet(y, f){ return lsGet('sc_y_' + y + '_' + f); }
+  function ySet(y, f, v){ lsSet('sc_y_' + y + '_' + f, v); }
+
+  /* ── 숫자/날짜 헬퍼 ── */
+  function floor10(x){ return Math.floor(x / 10) * 10; }
+  function toInt(raw, def, lo, hi){
+    if (raw === null || raw === undefined || raw === '') return def;
+    var n = parseInt(String(raw).replace(/[^0-9-]/g, ''), 10);
+    if (isNaN(n)) return def;
+    return clamp(n, lo, hi);
+  }
+  function todayKey(){ var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function parseKey(s){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '')); if (!m) return null;
+    var y = parseInt(m[1], 10), mo = parseInt(m[2], 10), d = parseInt(m[3], 10);
+    var dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return { y:y, m:mo, d:d, ms: dt.getTime() };
+  }
+  function keyOf(dt){ return dt.getFullYear() + '-' + pad2(dt.getMonth() + 1) + '-' + pad2(dt.getDate()); }
+  function shiftYearsKey(key, delta){
+    var p = parseKey(key); if (!p) return key;
+    var dt = new Date(p.y + delta, p.m - 1, p.d);
+    return keyOf(dt);
+  }
+  function dotDate(key){ var p = parseKey(key); return p ? (p.y + '.' + pad2(p.m) + '.' + pad2(p.d)) : key; }
+  function autoYear(){ var y = new Date().getFullYear(); return clamp(y, MIN_YEAR, MAX_YEAR); }
+  function curRules(){ return RULES[S.year] || RULES[2027]; }
+
+  /* ── 연도별 값 로드/기본값 ── */
+  function defPay3(salaryMan){ return Math.round(salaryMan * 10000 / 4); }
+  function loadYearData(){
+    var y = S.year, t = todayKey();
+    var sal = yGet(y, 'salary');
+    S.salary = toInt(sal, 4000, 0, SALARY_MAX);
+    S.nontax = toInt(yGet(y, 'nontax'), 20, 0, NONTAX_MAX);
+    S.family = toInt(yGet(y, 'family'), 1, FAMILY_MIN, FAMILY_MAX);
+    S.kids = toInt(yGet(y, 'kids'), 0, 0, KIDS_MAX);
+    S.wage = toInt(yGet(y, 'wage'), RULES[y].minWage, 0, 999999);
+    S.whours = toInt(yGet(y, 'whours'), 40, 1, 52);
+    S.wdays = toInt(yGet(y, 'wdays'), 5, 1, 7);
+    var j = yGet(y, 'join'), l = yGet(y, 'leave');
+    S.join = parseKey(j) ? j : shiftYearsKey(t, -3);
+    S.leave = parseKey(l) ? l : t;
+    if (parseKey(S.leave) && parseKey(S.join) && S.leave < S.join) { S.join = shiftYearsKey(S.leave, -3); }
+    var p3 = yGet(y, 'pay3');
+    S.pay3 = (p3 === null || p3 === '') ? defPay3(S.salary) : toInt(p3, 0, 0, 999999999999);
+    S.bonus = toInt(yGet(y, 'bonus'), 0, 0, 999999999999);
+    S.alw = toInt(yGet(y, 'alw'), 0, 0, 999999999999);
+    S.ord = toInt(yGet(y, 'ord'), 0, 0, 999999999999);
+  }
+
+  /* 퇴직 전 3개월 급여 기본값 = 연봉 ÷ 4 (사용자가 한 번도 손대지 않았을 때만 연봉을 따라감) */
+  function syncDefaultPay3(){ if (yGet(S.year, 'pay3') === null) S.pay3 = defPay3(S.salary); }
+
+  /* ══════════════════════════════════════════════════════════════
+     계산 1 · 연봉 실수령 (4대보험 + 국세청 근로소득 간이세액표 근사)
+     ══════════════════════════════════════════════════════════════ */
+  var BRACKETS = [
+    [14000000, 6, 0], [50000000, 15, 1260000], [88000000, 24, 5760000], [150000000, 35, 15440000],
+    [300000000, 38, 19940000], [500000000, 40, 25940000], [1000000000, 42, 35940000], [Infinity, 45, 65940000]
+  ];
+  function earnedDeduction(x){
+    var d;
+    if (x <= 5000000) d = x * 0.7;
+    else if (x <= 15000000) d = 3500000 + (x - 5000000) * 0.4;
+    else if (x <= 45000000) d = 7500000 + (x - 15000000) * 0.15;
+    else if (x <= 100000000) d = 12000000 + (x - 45000000) * 0.05;
+    else d = 14750000 + (x - 100000000) * 0.02;
+    return Math.min(20000000, Math.floor(d));
+  }
+  function bracketOf(base){
+    for (var i = 0; i < BRACKETS.length; i++) if (base <= BRACKETS[i][0]) return BRACKETS[i];
+    return BRACKETS[BRACKETS.length - 1];
+  }
+  function childTaxCredit(k){
+    if (k <= 0) return 0;
+    if (k === 1) return 250000;
+    if (k === 2) return 550000;
+    return 550000 + (k - 2) * 400000;
+  }
+  function computeSalary(inp, y){
+    var R = RULES[y] || RULES[2027];
+    var annual = Math.max(0, inp.salary) * 10000;
+    var monthlyGross = Math.floor(annual / 12);
+    var nontax = Math.min(Math.max(0, inp.nontax) * 10000, monthlyGross);
+    var taxable = Math.max(0, monthlyGross - nontax);
+    /* 4대보험 (근로자 부담분) */
+    var penBase = Math.min(Math.max(taxable, R.penFloor), R.penCap);
+    var pension = taxable > 0 ? floor10(penBase * R.pen / 100) : 0;
+    var health = taxable > 0 ? floor10(taxable * R.health / 100) : 0;
+    var ltc = taxable > 0 ? floor10(health * R.ltc / 100) : 0;
+    var emp = taxable > 0 ? floor10(taxable * R.emp / 100) : 0;
+    var insTotal = pension + health + ltc + emp;
+    var penCapped = taxable > R.penCap;
+    var penFloored = taxable > 0 && taxable < R.penFloor;
+    /* 소득세 — 국세청 근로소득 간이세액표 공식 근사 (연간 기준) */
+    var annualTaxable = taxable * 12;
+    var earnedDed = earnedDeduction(annualTaxable);
+    var earnedIncome = Math.max(0, annualTaxable - earnedDed);
+    var basicDed = 1500000 * inp.family;
+    var pensionDed = pension * 12;
+    var taxBase = Math.max(0, floor10(earnedIncome - basicDed - pensionDed));
+    var br = bracketOf(taxBase);
+    var calcTax = taxBase > 0 ? Math.max(0, floor10(taxBase * br[1] / 100 - br[2])) : 0;
+    var earnCreditRaw = calcTax <= 1300000 ? calcTax * 0.55 : 715000 + (calcTax - 1300000) * 0.3;
+    var earnCap = annualTaxable <= 33000000 ? 740000 : annualTaxable <= 70000000 ? 660000 : annualTaxable <= 120000000 ? 500000 : 200000;
+    var earnCredit = Math.floor(Math.min(earnCreditRaw, earnCap));
+    var childCredit = childTaxCredit(inp.kids);
+    var creditTotal = Math.min(calcTax, earnCredit + childCredit);
+    var decidedTax = Math.max(0, calcTax - creditTotal);
+    var annualLocal = floor10(decidedTax * 0.1);
+    var monthlyIncomeTax = Math.floor(decidedTax / 12);
+    var monthlyLocal = Math.floor(annualLocal / 12);
+    var monthlyTax = monthlyIncomeTax + monthlyLocal;
+    var totalDeduct = insTotal + monthlyTax;
+    var monthlyNet = monthlyGross - totalDeduct;
+    return {
+      year:y, annual:annual, monthlyGross:monthlyGross, nontax:nontax, taxable:taxable,
+      pension:pension, health:health, ltc:ltc, emp:emp, insTotal:insTotal, penCapped:penCapped, penFloored:penFloored,
+      annualTaxable:annualTaxable, earnedDed:earnedDed, earnedIncome:earnedIncome, basicDed:basicDed, pensionDed:pensionDed,
+      taxBase:taxBase, calcTax:calcTax, earnCredit:earnCredit, childCredit:childCredit, decidedTax:decidedTax,
+      annualLocal:annualLocal, monthlyIncomeTax:monthlyIncomeTax, monthlyLocal:monthlyLocal, monthlyTax:monthlyTax,
+      totalDeduct:totalDeduct, monthlyNet:monthlyNet, annualNet:monthlyNet * 12,
+      annualIns:insTotal * 12, annualTax:monthlyTax * 12
+    };
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     계산 2 · 최저시급 · 주휴수당
+     ══════════════════════════════════════════════════════════════ */
+  function computeWage(wage, whours, wdays){
+    var basic = wage * whours;
+    var eligible = whours >= 15;
+    var hol = eligible ? Math.floor(Math.min(whours / 40, 1) * 8 * wage) : 0;
+    var weekTotal = basic + hol;
+    return {
+      wage:wage, whours:whours, wdays:wdays, basic:basic, eligible:eligible, hol:hol, weekTotal:weekTotal,
+      monthEst: Math.floor(weekTotal * 4.345), month209: wage * 209, holMonth: Math.floor(hol * 4.345)
+    };
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     계산 3 · 퇴직금
+     ══════════════════════════════════════════════════════════════ */
+  function computeSeverance(join, leave, pay3, bonus, alw, ord){
+    var pj = parseKey(join), pl = parseKey(leave);
+    var days = 0, valid = false;
+    if (pj && pl && pl.ms >= pj.ms) { days = Math.round((pl.ms - pj.ms) / 86400000) + 1; valid = true; }
+    var threeDays = 0;
+    if (pl) {
+      var s = new Date(pl.y, pl.m - 1 - 3, pl.d);
+      threeDays = Math.round((pl.ms - Date.UTC(s.getFullYear(), s.getMonth(), s.getDate())) / 86400000);
+    }
+    var addBonus = Math.floor(bonus * 3 / 12);
+    var addAlw = Math.floor(alw * 3 / 12);
+    var totalPay = Math.max(0, pay3) + addBonus + addAlw;
+    var avgDaily = threeDays > 0 ? Math.floor(totalPay / threeDays) : 0;
+    var ordDaily = ord > 0 ? Math.floor(ord / 209 * 8) : 0;
+    var useOrd = ordDaily > avgDaily;
+    var applied = useOrd ? ordDaily : avgDaily;
+    var eligible = valid && days >= 365;
+    var sev = eligible ? Math.floor(applied * 30 * days / 365) : 0;
+    return { valid:valid, days:days, threeDays:threeDays, addBonus:addBonus, addAlw:addAlw, totalPay:totalPay, avgDaily:avgDaily, ordDaily:ordDaily, useOrd:useOrd, applied:applied, eligible:eligible, sev:sev };
+  }
+
+  /* ── 페인트 1 · 연봉 실수령 ── */
+  function setRangeFill(el, pct){ el.style.setProperty('--p', clamp(pct, 0, 100).toFixed(1) + '%'); }
+  function paintSalaryUI(){
+    $('salaryInput').value = S.salary > 0 ? String(S.salary) : '';
+    var rv = clamp(S.salary, SALARY_MIN_RANGE, SALARY_MAX);
+    $('salaryRange').value = String(rv);
+    setRangeFill($('salaryRange'), (rv - SALARY_MIN_RANGE) / (SALARY_MAX - SALARY_MIN_RANGE) * 100);
+    $('salaryReadout').textContent = S.salary > 0 ? (commafy(S.salary) + '만 원') : '입력 전';
+    $('nontaxInput').value = String(S.nontax);
+    $('nontaxMinus').disabled = S.nontax <= 0; $('nontaxPlus').disabled = S.nontax >= NONTAX_MAX;
+    $('familyInput').value = String(S.family);
+    $('familyMinus').disabled = S.family <= FAMILY_MIN; $('familyPlus').disabled = S.family >= FAMILY_MAX;
+    $('kidsInput').value = String(S.kids);
+    $('kidsMinus').disabled = S.kids <= 0; $('kidsPlus').disabled = S.kids >= KIDS_MAX;
+    chipState('nontaxChips', 'nontax', S.nontax);
+    chipState('familyChips', 'family', S.family);
+    chipState('kidsChips', 'kids', S.kids);
+    var kh = $('kidsHint');
+    if (S.kids > 0) {
+      kh.hidden = false;
+      kh.textContent = '8~20세 자녀 ' + S.kids + '명 → 자녀세액공제 연 ' + commafy(childTaxCredit(S.kids)) + '원을 반영했어요.';
+    } else { kh.hidden = true; }
+    $('familyHint').textContent = '기본공제는 1명당 150만 원(연)이에요. 지금 ' + S.family + '명 → 연 ' + commafy(1500000 * S.family) + '원 공제.';
+  }
+  function chipState(wrapId, attr, val){
+    var wrap = $(wrapId); var bs = wrap.querySelectorAll('[data-' + attr + ']');
+    Array.prototype.forEach.call(bs, function (b) {
+      var on = parseInt(b.getAttribute('data-' + attr), 10) === val;
+      b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function paintSalary(){
+    var R = curRules();
+    var res = computeSalary({ salary:S.salary, nontax:S.nontax, family:S.family, kids:S.kids }, S.year);
+    var netRatio = res.monthlyGross > 0 ? res.monthlyNet / res.monthlyGross : 0;
+    $('ringPct').textContent = (netRatio * 100).toFixed(1) + '%';
+    $('ringArc').style.strokeDashoffset = String((RING_C * (1 - clamp(netRatio, 0, 1))).toFixed(2));
+    $('heroNet').textContent = fmtWon(res.monthlyNet);
+    $('heroSplit').textContent = '월 급여 ' + fmtAmt(res.monthlyGross) + ' · 공제 ' + fmtAmt(res.totalDeduct);
+    $('heroAnnual').textContent = fmtAmt(res.annualNet);
+    /* 스택 바 */
+    var total = res.totalDeduct;
+    function w(v){ return total > 0 ? (v / total * 100).toFixed(2) + '%' : '0%'; }
+    $('segPension').style.width = w(res.pension);
+    $('segHealth').style.width = w(res.health);
+    $('segLtc').style.width = w(res.ltc);
+    $('segEmp').style.width = w(res.emp);
+    $('segTax').style.width = w(res.monthlyTax);
+    $('lgPension').textContent = fmtAmt(res.pension);
+    $('lgHealth').textContent = fmtAmt(res.health);
+    $('lgLtc').textContent = fmtAmt(res.ltc);
+    $('lgEmp').textContent = fmtAmt(res.emp);
+    $('lgTax').textContent = fmtAmt(res.monthlyTax);
+    /* 코칭 */
+    if (S.salary <= 0) {
+      $('coachTxt').textContent = '연봉을 입력하면 ' + S.year + '년 요율로 4대보험·세금을 빼고 세후 실수령액을 계산해 드려요.';
+    } else {
+      $('coachTxt').textContent = '월 급여 ' + fmtAmt(res.monthlyGross) + '에서 4대보험 ' + fmtAmt(res.insTotal) + ' + 세금 ' + fmtAmt(res.monthlyTax) + ' = ' + fmtAmt(res.totalDeduct) + '이 빠져요.';
+    }
+    /* 월 공제 내역 */
+    $('detailSub').textContent = S.year + '년 근로자 부담분';
+    $('dGross').textContent = fmtAmt(res.taxable);
+    $('dNontax').textContent = fmtAmt(res.nontax);
+    $('rtPension').textContent = R.penS + '%';
+    $('rtHealth').textContent = R.healthS + '%';
+    $('rtLtc').textContent = '건보 ' + R.ltcS + '%';
+    $('rtEmp').textContent = R.empS + '%';
+    $('dPension').textContent = negAmt(res.pension);
+    $('dHealth').textContent = negAmt(res.health);
+    $('dLtc').textContent = negAmt(res.ltc);
+    $('dEmp').textContent = negAmt(res.emp);
+    $('dIncomeTax').textContent = negAmt(res.monthlyIncomeTax);
+    $('dLocal').textContent = negAmt(res.monthlyLocal);
+    $('dTotal').textContent = negAmt(res.totalDeduct);
+    $('dNet').textContent = fmtAmt(res.monthlyNet);
+    var pcn = $('penCapNote');
+    if (res.penCapped) { pcn.hidden = false; pcn.innerHTML = '국민연금은 기준소득월액 상한(<b>' + commafy(R.penCap) + '원</b>)까지만 부과돼요. 과세 월급여 ' + fmtAmt(res.taxable) + ' 중 상한 초과분은 국민연금료에 반영되지 않았어요.'; }
+    else if (res.penFloored) { pcn.hidden = false; pcn.innerHTML = '국민연금은 기준소득월액 하한(<b>' + commafy(R.penFloor) + '원</b>) 기준으로 부과돼요.'; }
+    else pcn.hidden = true;
+    /* 한 해 기준 */
+    $('annualSub').textContent = S.year + '년 · 세후 연 실수령액';
+    $('aGross').textContent = fmtAmt(res.annual);
+    $('aIns').textContent = fmtAmt(res.annualIns);
+    $('aTax').textContent = fmtAmt(res.annualTax);
+    $('aNet').textContent = fmtAmt(res.annualNet);
+    /* 연도별 비교 칩 (2025 · 2026 · 2027) */
+    var list = $('cmpList'); list.textContent = '';
+    [2025, 2026, 2027].forEach(function (y) {
+      var r2 = computeSalary({ salary:S.salary, nontax:S.nontax, family:S.family, kids:S.kids }, y);
+      var b = mk('button', 'cmpBtn' + (y === S.year ? ' active' : ''));
+      b.type = 'button'; b.setAttribute('data-cmp-year', String(y));
+      b.setAttribute('aria-pressed', y === S.year ? 'true' : 'false');
+      b.setAttribute('aria-label', y + '년 기준 세후 월 실수령액 ' + fmtAmt(r2.monthlyNet));
+      b.appendChild(mk('span', 'cmpYr', y + '년' + (y === S.year ? ' · 지금' : '')));
+      b.appendChild(mk('span', 'cmpVal', commafy(r2.monthlyNet)));
+      list.appendChild(b);
+    });
+    renderPresets();
+  }
+
+  /* ── 페인트 2 · 최저시급 · 주휴수당 ── */
+  function paintWageUI(){ paintWage(); }
+  function paintWage(){
+    var R = curRules();
+    $('wageInput').value = S.wage > 0 ? String(S.wage) : '';
+    $('whourRange').value = String(S.whours);
+    $('wdayRange').value = String(S.wdays);
+    setRangeFill($('whourRange'), (S.whours - 1) / 51 * 100);
+    setRangeFill($('wdayRange'), (S.wdays - 1) / 6 * 100);
+    $('whourVal').textContent = S.whours + '시간';
+    $('wdayVal').textContent = S.wdays + '일';
+    var wch = $('wageChips').querySelector('[data-wage="min"]');
+    wch.textContent = '최저시급으로 채우기 (' + commafy(R.minWage) + '원)';
+    var hch = $('hourChips').querySelectorAll('[data-hour]');
+    Array.prototype.forEach.call(hch, function (b) { var on = parseInt(b.getAttribute('data-hour'), 10) === S.whours; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+
+    var res = computeWage(S.wage, S.whours, S.wdays);
+    var share = res.weekTotal > 0 ? res.hol / res.weekTotal : 0;
+    $('holPct').textContent = (share * 100).toFixed(1) + '%';
+    $('holArc').style.strokeDashoffset = String((RING_C * (1 - clamp(share, 0, 1))).toFixed(2));
+    $('heroHol').textContent = fmtWon(res.hol);
+    $('holSplit').textContent = '시급 ' + fmtWon(S.wage) + '원 · 주 ' + S.whours + '시간 · 주 ' + S.wdays + '일';
+    $('holMonth').textContent = fmtAmt(res.holMonth);
+
+    if (S.whours >= 15) $('wageCoach').textContent = '주 ' + S.whours + '시간은 15시간 이상이에요. 주휴수당 ' + fmtAmt(res.hol) + '이 붙어요. (주 40시간 초과분은 8시간으로 상한)';
+    else $('wageCoach').textContent = '주 ' + S.whours + '시간은 15시간 미만이라 주휴수당이 없어요. ' + (15 - S.whours) + '시간 더 늘리면 대상이 돼요.';
+
+    /* 최저시급 경고 */
+    var wb = $('wageWarn'); var wIcon = wb.querySelector('use');
+    wb.classList.remove('ok', 'bad', 'quiet');
+    if (S.wage <= 0) {
+      wb.classList.add('quiet'); wIcon.setAttribute('href', '#i-info');
+      $('wageWarnTxt').textContent = '시급을 입력해 주세요. ' + S.year + '년 최저시급은 ' + fmtAmt(R.minWage) + '이에요.';
+    } else if (S.wage < R.minWage) {
+      wb.classList.add('bad'); wIcon.setAttribute('href', '#i-alert');
+      $('wageWarnTxt').textContent = '최저시급 미달 — ' + S.year + '년 최저시급 ' + fmtAmt(R.minWage) + '보다 ' + fmtAmt(R.minWage - S.wage) + ' 낮아요.';
+    } else if (S.wage === R.minWage) {
+      wb.classList.add('ok'); wIcon.setAttribute('href', '#i-check');
+      $('wageWarnTxt').textContent = '최저시급과 정확히 같아요 — ' + S.year + '년 최저시급 ' + fmtAmt(R.minWage) + '.';
+    } else {
+      wb.classList.add('ok'); wIcon.setAttribute('href', '#i-check');
+      $('wageWarnTxt').textContent = '최저시급 이상 — ' + S.year + '년 최저시급 ' + fmtAmt(R.minWage) + '보다 ' + fmtAmt(S.wage - R.minWage) + ' 높아요.';
+    }
+
+    $('minWageSub').textContent = S.year + '년 최저시급 ' + fmtAmt(R.minWage) + ' · 월 209시간 ' + fmtAmt(R.minWage * 209);
+    $('wageBasisSub').textContent = '주 ' + S.whours + '시간 · 주 ' + S.wdays + '일';
+    $('lblWeekBasic').textContent = '주 소정근로 급여 (시급 × ' + S.whours + '시간)';
+    $('rWeekBasic').textContent = fmtAmt(res.basic);
+    $('rHol').textContent = fmtAmt(res.hol);
+    $('holRule').textContent = res.eligible ? '주 15시간 이상' : '주 15시간 미만 · 0원';
+    $('rWeekTotal').textContent = fmtAmt(res.weekTotal);
+    $('rMonthEst').textContent = fmtAmt(res.monthEst);
+    $('rMonth209').textContent = fmtAmt(res.month209);
+    $('wage209Note').innerHTML = '주 40시간·주 5일이면 월 <b>209시간</b> 기준 <b>' + fmtAmt(S.wage * 209) + '</b>(연 ' + fmtAmt(S.wage * 209 * 12) + ')이에요. 주휴 8시간을 포함한 시간이에요.';
+    $('wageBasisNote').textContent = S.year + '년 최저시급 ' + fmtAmt(R.minWage) + ' × 209시간 = ' + fmtAmt(R.minWage * 209) + ' · 주휴수당 = min(주 소정근로시간 ÷ 40, 1) × 8시간 × 시급';
+  }
+
+  /* ── 페인트 3 · 퇴직금 ── */
+  function paintSepUI(){ paintSep(); }
+  function paintSep(){
+    $('joinInput').value = S.join;
+    $('leaveInput').value = S.leave;
+    $('pay3Input').value = S.pay3 > 0 ? String(S.pay3) : '';
+    $('bonusInput').value = S.bonus > 0 ? String(S.bonus) : '';
+    $('alwInput').value = S.alw > 0 ? String(S.alw) : '';
+    $('ordInput').value = S.ord > 0 ? String(S.ord) : '';
+    var res = computeSeverance(S.join, S.leave, S.pay3, S.bonus, S.alw, S.ord);
+    $('heroSep').textContent = fmtWon(res.sev);
+    var badge = $('sepBadge');
+    badge.textContent = res.eligible ? ('재직 ' + commafy(res.days) + '일') : '1년 미만 · 미대상';
+    badge.classList.toggle('quiet', !res.eligible);
+    $('sepPeriod').textContent = dotDate(S.join) + ' ~ ' + dotDate(S.leave) + ' · 재직 ' + commafy(res.days) + '일';
+    if (!res.valid) $('sepDesc').textContent = '퇴사일이 입사일보다 빨라요. 날짜를 다시 확인해 주세요.';
+    else if (!res.eligible) $('sepDesc').textContent = '재직 ' + commafy(res.days) + '일 — 1년(365일) 미만은 퇴직금 지급 대상이 아니에요.';
+    else $('sepDesc').textContent = '평균임금 ' + fmtAmt(res.applied) + ' × 30일 × ' + commafy(res.days) + '/365' + (res.useOrd ? ' (통상임금 적용)' : '');
+    $('sepDaysSub').textContent = '재직 ' + commafy(res.days) + '일';
+    var eh = $('sepEligHint');
+    if (!res.valid) eh.innerHTML = '퇴사일이 입사일보다 빨라요. 날짜를 다시 확인해 주세요.';
+    else if (res.eligible) eh.innerHTML = '재직일수 <b>' + commafy(res.days) + '일</b> — 365일 이상이라 퇴직금 대상이에요. (1년 미만 근무자는 지급 대상이 아니에요)';
+    else eh.innerHTML = '재직일수 <b>' + commafy(res.days) + '일</b> — 365일 이상 근무해야 퇴직금이 발생해요. <b>' + commafy(365 - res.days) + '일</b> 부족해요.';
+    $('sTotalPay').textContent = fmtAmt(res.totalPay);
+    $('sThreeDays').textContent = res.threeDays + '일';
+    $('sAvg').textContent = fmtAmt(res.avgDaily);
+    $('sOrd').textContent = res.ordDaily > 0 ? fmtAmt(res.ordDaily) : '—';
+    $('sApply').textContent = fmtAmt(res.applied);
+    $('sSev').textContent = fmtAmt(res.sev);
+    var on = $('ordNote');
+    if (S.ord <= 0) on.innerHTML = '통상임금을 넣으면 1일 평균임금과 비교해 더 높은 쪽으로 계산해요. (1일 통상임금 = 월 통상임금 ÷ 209 × 8 · 비워 두면 평균임금만 사용)';
+    else if (res.useOrd) on.innerHTML = '1일 평균임금 <b>' + fmtAmt(res.avgDaily) + '</b>보다 통상임금 <b>' + fmtAmt(res.ordDaily) + '</b>이 높아 <b>통상임금을 적용</b>했어요.';
+    else on.innerHTML = '1일 평균임금 <b>' + fmtAmt(res.avgDaily) + '</b>이 통상임금 ' + fmtAmt(res.ordDaily) + '보다 높아(또는 같아) 평균임금을 적용했어요.';
+  }
+
+  /* ── 요약 텍스트 ── */
+  function buildSalarySummary(){
+    var res = computeSalary({ salary:S.salary, nontax:S.nontax, family:S.family, kids:S.kids }, S.year);
+    var R = curRules();
+    var L = [];
+    L.push('[' + S.year + '년 기준 · 연봉 실수령액]');
+    L.push('연봉 ' + commafy(S.salary) + '만 원 · 비과세 식대 월 ' + commafy(S.nontax) + '만 원 · 부양가족 ' + S.family + '명(본인 포함) · 8~20세 자녀 ' + S.kids + '명');
+    L.push('');
+    L.push('월 급여(과세) ' + fmtAmt(res.taxable) + ' / 비과세 ' + fmtAmt(res.nontax));
+    L.push('국민연금 ' + R.penS + '% ' + fmtAmt(res.pension));
+    L.push('건강보험 ' + R.healthS + '% ' + fmtAmt(res.health));
+    L.push('장기요양(건보의 ' + R.ltcS + '%) ' + fmtAmt(res.ltc));
+    L.push('고용보험 ' + R.empS + '% ' + fmtAmt(res.emp));
+    L.push('소득세(월) ' + fmtAmt(res.monthlyIncomeTax) + ' + 지방소득세(월) ' + fmtAmt(res.monthlyLocal));
+    L.push('월 공제 합계 ' + fmtAmt(res.totalDeduct));
+    L.push('▶ 세후 월 실수령액 ' + fmtAmt(res.monthlyNet));
+    L.push('▶ 세후 연 실수령액 ' + fmtAmt(res.annualNet));
+    L.push('');
+    L.push('연간 4대보험 ' + fmtAmt(res.annualIns) + ' / 연간 소득세·지방세 ' + fmtAmt(res.annualTax));
+    L.push('참고용 추정치예요. 실제 급여명세서는 국세청 간이세액표·사업장 비과세 항목 기준으로 확인하세요.');
+    L.push('— ARUARU 연봉 실수령·최저시급·퇴직금 계산기');
+    return L.join('\n');
+  }
+  function buildSepSummary(){
+    var res = computeSeverance(S.join, S.leave, S.pay3, S.bonus, S.alw, S.ord);
+    var L = [];
+    L.push('[퇴직금 계산 요약]');
+    L.push('입사일 ' + dotDate(S.join) + ' ~ 퇴사일 ' + dotDate(S.leave) + ' · 재직 ' + commafy(res.days) + '일');
+    if (!res.eligible) {
+      L.push('재직 1년(365일) 미만 — 퇴직금 지급 대상이 아니에요.');
+    } else {
+      L.push('퇴직 전 3개월 급여 합계 ' + fmtAmt(S.pay3) + ' · 연간 상여금 ' + fmtAmt(S.bonus) + '(3/12 ' + fmtAmt(res.addBonus) + ') · 연차수당 ' + fmtAmt(S.alw) + '(3/12 ' + fmtAmt(res.addAlw) + ')');
+      L.push('3개월 임금총액 ' + fmtAmt(res.totalPay) + ' ÷ ' + res.threeDays + '일 = 1일 평균임금 ' + fmtAmt(res.avgDaily));
+      if (res.ordDaily > 0) L.push('1일 통상임금 ' + fmtAmt(res.ordDaily) + ' → ' + (res.useOrd ? '통상임금 적용' : '평균임금 적용'));
+      L.push('적용 1일 임금 ' + fmtAmt(res.applied));
+      L.push('▶ 예상 세전 퇴직금 ' + fmtAmt(res.sev));
+      L.push('계산식: 평균임금 × 30일 × 재직일수(' + commafy(res.days) + ') ÷ 365');
+    }
+    L.push('참고용 추정치예요. 실제 퇴직금은 회사 급여 규정·통상임금 산정 기준에 따라 달라질 수 있어요.');
+    L.push('— ARUARU 연봉 실수령·최저시급·퇴직금 계산기');
+    return L.join('\n');
+  }
+
+  /* ── 복사 ── */
+  function copyText(text){
+    return new Promise(function (resolve) {
+      function legacy(){
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text; ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.focus(); ta.select();
+          try { ta.setSelectionRange(0, text.length); } catch (e) {}
+          var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta); resolve(!!ok);
+        } catch (e) { resolve(false); }
+      }
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try { navigator.clipboard.writeText(text).then(function () { resolve(true); }, legacy); } catch (e) { legacy(); }
+      } else legacy();
+    });
+  }
+  function openSummary(title, text){
+    $('sumTitle').textContent = title;
+    $('sumText').textContent = text;
+    $('sumState').textContent = '';
+    openScrim(sumScrim);
+    try { $('sumCopy').focus({ preventScroll: true }); } catch (e) {}
+  }
+  function tryCopy(text, fromSheet, title){
+    copyText(text).then(function (ok) {
+      if (ok) {
+        if (fromSheet) $('sumState').textContent = '복사했어요. 붙여 넣어 보세요.';
+        showToast('계산 결과를 복사했어요', null, null, 2200, true);
+      } else {
+        if (!fromSheet) openSummary(title || '계산 결과 요약', text);
+        $('sumState').textContent = '복사가 막혔어요. 위 요약을 길게 눌러 직접 복사해 주세요.';
+        showToast('복사가 막혔어요. 요약을 길게 눌러 복사해 주세요', null, null, 3000, false);
+      }
+    });
+  }
+
+  /* ── 토스트 ── */
+  function hideToast(){
+    if (S.toastTimer) { clearTimeout(S.toastTimer); S.toastTimer = 0; }
+    toastEl.classList.remove('show');
+    S.toastAction = null;
+  }
+  function showToast(msg, actionLabel, fn, ms, ok){
+    if (S.toastTimer) { clearTimeout(S.toastTimer); S.toastTimer = 0; }
+    toastMsgEl.textContent = msg;
+    if (ok) { toastIco.hidden = false; toastEl.classList.remove('show'); void toastEl.offsetWidth; }
+    else toastIco.hidden = true;
+    if (actionLabel && fn) { toastActEl.hidden = false; toastActEl.textContent = actionLabel; S.toastAction = fn; }
+    else { toastActEl.hidden = true; toastActEl.textContent = ''; S.toastAction = null; }
+    toastEl.classList.add('show');
+    S.toastTimer = setTimeout(function () { toastEl.classList.remove('show'); S.toastAction = null; S.toastTimer = 0; }, ms || 2800);
+  }
+
+  /* ── 기준연도 ── */
+  function buildYearOptions(){
+    var sel = $('yearSel'); sel.textContent = '';
+    YEARS.forEach(function (y) {
+      var o = document.createElement('option');
+      o.value = String(y);
+      o.textContent = y === 2028 ? '2028년+ (미확정)' : (y + '년 기준');
+      sel.appendChild(o);
+    });
+  }
+  function paintYearUI(){
+    var R = curRules();
+    $('yearSel').value = String(S.year);
+    $('yearPrev').disabled = S.year <= MIN_YEAR;
+    $('yearNext').disabled = S.year >= MAX_YEAR;
+    $('brandSub').textContent = 'SALARY CALC · ' + (S.year === 2028 ? '2028+' : String(S.year));
+    var rn = $('ruleNote');
+    if (R.provisional) { rn.hidden = false; rn.className = 'ruleNote'; rn.textContent = '요율 미확정 · 2027년 기준 임시 적용'; }
+    else { rn.hidden = true; rn.textContent = ''; }
+    $('rateSub').textContent = S.year + '년 요율 적용';
+    var base = (S.year === 2028 ? '2028년 요율 미확정 — 2027년 기준 임시 적용 · ' : '') +
+      S.year + '년 기준 · 최저시급 ' + commafy(R.minWage) + '원(월 209시간 ' + commafy(R.minWage * 209) + '원) · 국민연금 ' + R.penS + '%(기준소득 상한 ' + commafy(R.penCap / 10000) + '만·하한 ' + commafy(R.penFloor / 10000) + '만) · 건강보험 ' + R.healthS + '% · 장기요양 건보의 ' + R.ltcS + '% · 고용보험 ' + R.empS + '% · 국세청 근로소득 간이세액표 근사';
+    $('basisNote').textContent = base;
+  }
+  function setYear(y){
+    y = parseInt(y, 10);
+    if (YEARS.indexOf(y) < 0 || y === S.year) return;
+    S.year = y; lsSet(KEY.year, String(y));
+    loadYearData();
+    paintSalaryUI(); paintWageUI(); paintSepUI();
+    paintYearUI(); paintSalary();
+  }
+  function recalcAll(){ paintSalaryUI(); paintSalary(); paintWage(); paintSep(); }
+
+  /* ── 예시(프리셋) ── */
+  function sanitizePreset(it){
+    if (!it || typeof it !== 'object') return null;
+    var label = (typeof it.label === 'string') ? it.label.trim().slice(0, 10) : '';
+    if (!label) return null;
+    var id = String(it.id || '');
+    if (!/^[a-z0-9_]{3,24}$/.test(id)) id = 'p' + Math.floor(Math.random() * 1e9).toString(36);
+    return {
+      id:id, label:label,
+      salary: toInt(it.salary, 4000, 0, SALARY_MAX),
+      nontax: toInt(it.nontax, 20, 0, NONTAX_MAX),
+      family: toInt(it.family, 1, FAMILY_MIN, FAMILY_MAX),
+      kids: toInt(it.kids, 0, 0, KIDS_MAX)
+    };
+  }
+  function loadPresets(){
+    var raw = lsGet(KEY.presets), arr = null;
+    if (raw) { try { arr = JSON.parse(raw); } catch (e) { arr = null; } }
+    var out = [];
+    if (Array.isArray(arr)) {
+      arr.slice(0, 8).forEach(function (it) {
+        var p = sanitizePreset(it);
+        if (p && !out.some(function (x) { return x.id === p.id; })) out.push(p);
+      });
+    }
+    if (!out.length) out = clone(DEFAULT_PRESETS);
+    S.presets = out;
+  }
+  function persistPresets(){ lsSet(KEY.presets, JSON.stringify(S.presets)); }
+  function presetMatches(p){
+    return !!p && p.salary === S.salary && p.nontax === S.nontax && p.family === S.family && p.kids === S.kids;
+  }
+  function renderPresets(){
+    var ex = $('exScroll'); ex.textContent = '';
+    S.presets.forEach(function (p) {
+      var on = presetMatches(p);
+      var b = mk('button', 'preset' + (on ? ' active' : '')); b.type = 'button';
+      b.setAttribute('data-ex', p.id); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = p.label;
+      ex.appendChild(b);
+    });
+  }
+  function applyPreset(id){
+    var p = null;
+    for (var i = 0; i < S.presets.length; i++) if (S.presets[i].id === id) p = S.presets[i];
+    if (!p) return;
+    S.salary = p.salary; S.nontax = p.nontax; S.family = p.family; S.kids = p.kids;
+    ySet(S.year, 'salary', String(S.salary)); ySet(S.year, 'nontax', String(S.nontax));
+    ySet(S.year, 'family', String(S.family)); ySet(S.year, 'kids', String(S.kids));
+    paintSalaryUI(); paintSalary(); syncDefaultPay3(); $('pay3Input').value = S.pay3 > 0 ? String(S.pay3) : ''; paintSep();
+    showToast(p.label + ' 예시로 채웠어요', null, null, 1800, true);
+  }
+  function askPresetSheet(){ renderPresetSheet(); openScrim(presetScrim); try { $('presetClose').focus({ preventScroll: true }); } catch (e) {} }
+  function closePresetSheet(){ closeScrim(presetScrim); hidePresetForm(); }
+  function renderPresetSheet(){
+    var list = $('presetList'); list.textContent = '';
+    S.presets.forEach(function (p, idx) {
+      var row = mk('div', 'prRow');
+      var info = mk('div', 'prInfo');
+      info.appendChild(mk('span', 'prName', p.label));
+      info.appendChild(mk('span', 'prMeta', '연봉 ' + commafy(p.salary) + '만 · 비과세 ' + p.nontax + '만 · 부양 ' + p.family + '명 · 자녀 ' + p.kids + '명'));
+      row.appendChild(info);
+      var btns = mk('div', 'prBtns');
+      var ed = mk('button', 'prBtn'); ed.type = 'button'; ed.setAttribute('data-pr-edit', String(idx)); ed.textContent = '수정'; ed.setAttribute('aria-label', p.label + ' 예시 수정');
+      btns.appendChild(ed);
+      var armed = S.armPreset === p.id;
+      var dl = mk('button', 'prBtn' + (armed ? ' armed' : '')); dl.type = 'button'; dl.setAttribute('data-pr-del', p.id);
+      if (armed) dl.textContent = '삭제 확인'; else { dl.textContent = '삭제'; dl.setAttribute('aria-label', p.label + ' 예시 삭제'); }
+      btns.appendChild(dl);
+      row.appendChild(btns);
+      list.appendChild(row);
+    });
+    var addBtn = $('btnAddPreset');
+    if (S.presets.length >= 8) { addBtn.disabled = true; addBtn.style.opacity = '.5'; } else { addBtn.disabled = false; addBtn.style.opacity = ''; }
+  }
+  function pfVal(id, lo, hi){ var n = parseInt($(id).value, 10); if (isNaN(n)) n = lo; return clamp(n, lo, hi); }
+  function paintPfSteps(){
+    var f = pfVal('pfFamilyInput', FAMILY_MIN, FAMILY_MAX), k = pfVal('pfKidsInput', 0, KIDS_MAX);
+    $('pfFamilyMinus').disabled = f <= FAMILY_MIN; $('pfFamilyPlus').disabled = f >= FAMILY_MAX;
+    $('pfKidsMinus').disabled = k <= 0; $('pfKidsPlus').disabled = k >= KIDS_MAX;
+  }
+  function hidePresetForm(){ $('presetForm').hidden = true; S.editIdx = -2; }
+  function showPresetForm(idx){
+    S.editIdx = idx;
+    var src;
+    if (idx >= 0 && idx < S.presets.length) {
+      src = S.presets[idx]; $('pfTitle').textContent = '예시 수정'; $('pfSub').textContent = src.label;
+    } else {
+      src = { label:'내 예시', salary:S.salary, nontax:S.nontax, family:S.family, kids:S.kids };
+      $('pfTitle').textContent = '내 예시 추가'; $('pfSub').textContent = '현재 입력값을 불러왔어요';
+    }
+    $('pfLabel').value = src.label;
+    $('pfSalary').value = src.salary > 0 ? String(src.salary) : '';
+    $('pfNontax').value = String(src.nontax);
+    $('pfFamilyInput').value = String(src.family);
+    $('pfKidsInput').value = String(src.kids);
+    paintPfSteps();
+    $('presetForm').hidden = false;
+    try { $('pfLabel').focus({ preventScroll: true }); } catch (e) {}
+    try { $('presetForm').scrollIntoView({ block: 'nearest' }); } catch (e) {}
+  }
+  function savePresetForm(){
+    var label = $('pfLabel').value.trim().slice(0, 10);
+    if (!label) { try { $('pfLabel').focus(); } catch (e) {} showToast('예시 이름을 먼저 적어 주세요', null, null, 1800, false); return; }
+    function num(el, hi){ var d = (el.value || '').replace(/[^0-9]/g, ''); var n = d ? parseInt(d, 10) : 0; if (n > hi) n = hi; return n; }
+    var p = { id:'', label:label, salary:num($('pfSalary'), SALARY_MAX), nontax:num($('pfNontax'), NONTAX_MAX), family:pfVal('pfFamilyInput', FAMILY_MIN, FAMILY_MAX), kids:pfVal('pfKidsInput', 0, KIDS_MAX) };
+    var wasEdit = (S.editIdx >= 0 && S.editIdx < S.presets.length);
+    if (wasEdit) { p.id = S.presets[S.editIdx].id; S.presets[S.editIdx] = p; }
+    else {
+      if (S.presets.length >= 8) { showToast('예시는 최대 8개까지 저장할 수 있어요', null, null, 2000, false); return; }
+      p.id = 'p' + Math.floor(Date.now()).toString(36) + Math.floor(Math.random() * 1296).toString(36);
+      S.presets.push(p);
+    }
+    persistPresets(); hidePresetForm(); renderPresetSheet(); renderPresets(); paintSalary();
+    showToast(wasEdit ? '예시를 저장했어요' : '내 예시로 저장했어요', null, null, 1800, true);
+  }
+  function deletePreset(id){
+    S.presets = S.presets.filter(function (p) { return p.id !== id; });
+    if (!S.presets.length) S.presets = clone(DEFAULT_PRESETS);
+    disarmPreset(); persistPresets(); renderPresetSheet(); renderPresets(); paintSalary();
+    showToast('예시를 삭제했어요', null, null, 1700, true);
+  }
+  function restorePresets(){
+    S.presets = clone(DEFAULT_PRESETS);
+    disarmPreset(); persistPresets(); hidePresetForm(); renderPresetSheet(); renderPresets(); paintSalary();
+    showToast('기본 6종 예시로 복원했어요', null, null, 1900, true);
+  }
+  function disarmPreset(){ S.armPreset = ''; if (S.armTimer) { clearTimeout(S.armTimer); S.armTimer = 0; } }
+  function armPreset(id){ disarmPreset(); S.armPreset = id; S.armTimer = setTimeout(function () { S.armPreset = ''; S.armTimer = 0; if (!presetScrim.hidden) renderPresetSheet(); }, 3200); }
+
+  /* ── 테마 시트 ── */
+  function renderThemeSheet(){
+    var btns = lightSeg.querySelectorAll('[data-light]');
+    Array.prototype.forEach.call(btns, function (b) { var on = b.getAttribute('data-light') === S.theme; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    accentGridEl.textContent = '';
+    ACC_ORDER.forEach(function (id) {
+      var p = PAL[id];
+      var on = id === S.accent;
+      var b = mk('button', 'accentOpt'); b.type = 'button'; b.setAttribute('data-accent', id); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var sw = mk('span', 'acSw');
+      var pair = p[S.theme] || p.light;
+      sw.style.setProperty('--sw-from', pair[0]); sw.style.setProperty('--sw-to', pair[1]);
+      sw.appendChild(icon('#i-check', 'ic sm'));
+      b.appendChild(sw);
+      var tx = mk('span', 'acTxt');
+      tx.appendChild(mk('span', 'acName', p.ko));
+      tx.appendChild(mk('span', 'acMood', on ? '적용 중' : p.mood));
+      b.appendChild(tx);
+      accentGridEl.appendChild(b);
+    });
+  }
+  function metaThemeColor(){ try { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', S.theme === 'dark' ? '#1E2128' : '#E8ECF2'); } catch (e) {} }
+  function setTheme(mode){
+    S.theme = (mode === 'dark') ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', S.theme);
+    lsSet(KEY.theme, S.theme);
+    metaThemeColor(); renderThemeSheet();
+  }
+  function setAccent(id){
+    if (!PAL[id]) return;
+    S.accent = id;
+    document.documentElement.setAttribute('data-accent', id);
+    lsSet(KEY.accent, id);
+    renderThemeSheet();
+  }
+  function openScrim(scrim){ scrim.hidden = false; requestAnimationFrame(function () { scrim.classList.add('open'); }); }
+  function closeScrim(scrim){ scrim.classList.remove('open'); setTimeout(function () { if (!scrim.classList.contains('open')) scrim.hidden = true; }, 260); }
+  function openTheme(){ renderThemeSheet(); openScrim(themeScrim); try { $('themeClose').focus({ preventScroll: true }); } catch (e) {} }
+
+  /* ── 탭 전환 ── */
+  function setTab(name){
+    if (['salary','wage','sep'].indexOf(name) < 0) return;
+    S.tab = name;
+    $('panel-salary').hidden = name !== 'salary';
+    $('panel-wage').hidden = name !== 'wage';
+    $('panel-sep').hidden = name !== 'sep';
+    tabBtns.forEach(function (b, idx) {
+      var on = b.getAttribute('data-tab') === name;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on) tabIndEl.style.transform = 'translateX(' + (idx * 100) + '%)';
+    });
+    if (name === 'wage') paintWage();
+    if (name === 'sep') paintSep();
+    hideToast();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  /* ── 입력 바인딩 ── */
+  function bindNum(el, key, maxDigits, maxVal, after){
+    el.addEventListener('input', function () {
+      var d = el.value.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '').slice(0, maxDigits);
+      var n = d ? parseInt(d, 10) : 0;
+      if (maxVal != null && n > maxVal) { n = maxVal; d = String(maxVal); }
+      if (el.value !== d) el.value = d;
+      S[key] = n; ySet(S.year, key, String(n));
+      if (after) after();
+    });
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter') { try { el.blur(); } catch (err) {} } });
+  }
+  function bindIntInput(el, key, lo, hi, after){
+    el.addEventListener('input', function () {
+      var raw = el.value;
+      if (raw === '') { S[key] = lo; ySet(S.year, key, String(lo)); if (after) after(); return; }
+      var n = parseInt(raw, 10);
+      if (isNaN(n)) n = lo;
+      n = clamp(n, lo, hi);
+      if (raw !== String(n)) el.value = String(n);
+      S[key] = n; ySet(S.year, key, String(n));
+      if (after) after();
+    });
+    el.addEventListener('change', function () { el.value = String(S[key]); if (after) after(); });
+    el.addEventListener('blur', function () { el.value = String(S[key]); if (after) after(); });
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter') { try { el.blur(); } catch (err) {} } });
+  }
+
+  function bind(){
+    $('themeBtn').addEventListener('click', openTheme);
+    $('modeBtn').addEventListener('click', function () { setTheme(S.theme === 'light' ? 'dark' : 'light'); });
+    $('themeClose').addEventListener('click', function () { closeScrim(themeScrim); });
+    themeScrim.addEventListener('click', function (e) { if (e.target === themeScrim) closeScrim(themeScrim); });
+    lightSeg.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('[data-light]') : null; if (b) setTheme(b.getAttribute('data-light')); });
+    accentGridEl.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('.accentOpt') : null; if (b) setAccent(b.getAttribute('data-accent')); });
+
+    /* 기준연도 */
+    yearSelEl.addEventListener('change', function () { setYear(yearSelEl.value); });
+    yearPrevEl.addEventListener('click', function () { if (S.year > MIN_YEAR) setYear(S.year - 1); });
+    yearNextEl.addEventListener('click', function () { if (S.year < MAX_YEAR) setYear(S.year + 1); });
+    cmpListEl.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('.cmpBtn') : null; if (b) setYear(b.getAttribute('data-cmp-year')); });
+
+    /* 탭 1 */
+    bindNum(salaryInput, 'salary', 5, SALARY_MAX, function () { paintSalaryUI(); paintSalary(); syncDefaultPay3(); $('pay3Input').value = S.pay3 > 0 ? String(S.pay3) : ''; paintSep(); });
+    salaryRange.addEventListener('input', function () {
+      var v = parseInt(salaryRange.value, 10); if (!(v >= SALARY_MIN_RANGE && v <= SALARY_MAX)) return;
+      S.salary = v; salaryInput.value = String(v); ySet(S.year, 'salary', String(v));
+      paintSalaryUI(); paintSalary(); syncDefaultPay3(); $('pay3Input').value = S.pay3 > 0 ? String(S.pay3) : ''; paintSep();
+    });
+    nontaxMinus.addEventListener('click', function () { S.nontax = clamp(S.nontax - 1, 0, NONTAX_MAX); ySet(S.year, 'nontax', String(S.nontax)); paintSalaryUI(); paintSalary(); });
+    nontaxPlus.addEventListener('click', function () { S.nontax = clamp(S.nontax + 1, 0, NONTAX_MAX); ySet(S.year, 'nontax', String(S.nontax)); paintSalaryUI(); paintSalary(); });
+    nontaxChips.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('[data-nontax]') : null; if (!b) return; S.nontax = clamp(parseInt(b.getAttribute('data-nontax'), 10), 0, NONTAX_MAX); ySet(S.year, 'nontax', String(S.nontax)); paintSalaryUI(); paintSalary(); });
+    bindIntInput(nontaxInput, 'nontax', 0, NONTAX_MAX, function () { chipState('nontaxChips', 'nontax', S.nontax); paintSalaryUI(); paintSalary(); });
+
+    familyMinus.addEventListener('click', function () { S.family = clamp(S.family - 1, FAMILY_MIN, FAMILY_MAX); ySet(S.year, 'family', String(S.family)); paintSalaryUI(); paintSalary(); });
+    familyPlus.addEventListener('click', function () { S.family = clamp(S.family + 1, FAMILY_MIN, FAMILY_MAX); ySet(S.year, 'family', String(S.family)); paintSalaryUI(); paintSalary(); });
+    familyChips.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('[data-family]') : null; if (!b) return; S.family = clamp(parseInt(b.getAttribute('data-family'), 10), FAMILY_MIN, FAMILY_MAX); ySet(S.year, 'family', String(S.family)); paintSalaryUI(); paintSalary(); });
+    bindIntInput(familyInput, 'family', FAMILY_MIN, FAMILY_MAX, function () { chipState('familyChips', 'family', S.family); paintSalaryUI(); paintSalary(); });
+
+    kidsMinus.addEventListener('click', function () { S.kids = clamp(S.kids - 1, 0, KIDS_MAX); ySet(S.year, 'kids', String(S.kids)); paintSalaryUI(); paintSalary(); });
+    kidsPlus.addEventListener('click', function () { S.kids = clamp(S.kids + 1, 0, KIDS_MAX); ySet(S.year, 'kids', String(S.kids)); paintSalaryUI(); paintSalary(); });
+    kidsChips.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('[data-kids]') : null; if (!b) return; S.kids = clamp(parseInt(b.getAttribute('data-kids'), 10), 0, KIDS_MAX); ySet(S.year, 'kids', String(S.kids)); paintSalaryUI(); paintSalary(); });
+    bindIntInput(kidsInput, 'kids', 0, KIDS_MAX, function () { chipState('kidsChips', 'kids', S.kids); paintSalaryUI(); paintSalary(); });
+
+    /* 예시 프리셋 */
+    exScrollEl.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('.preset') : null; if (b) applyPreset(b.getAttribute('data-ex')); });
+    presetEditBtn.addEventListener('click', askPresetSheet);
+    $('presetClose').addEventListener('click', closePresetSheet);
+    presetScrim.addEventListener('click', function (e) { if (e.target === presetScrim) closePresetSheet(); });
+    presetListEl.addEventListener('click', function (e) {
+      var ed = e.target.closest ? e.target.closest('[data-pr-edit]') : null;
+      if (ed) { showPresetForm(parseInt(ed.getAttribute('data-pr-edit'), 10)); return; }
+      var dl = e.target.closest ? e.target.closest('[data-pr-del]') : null;
+      if (dl) {
+        var id = dl.getAttribute('data-pr-del');
+        if (S.armPreset === id) deletePreset(id); else { armPreset(id); renderPresetSheet(); }
+      }
+    });
+    $('btnAddPreset').addEventListener('click', function () { if (S.presets.length >= 8) { showToast('예시는 최대 8개까지 저장할 수 있어요', null, null, 2000, false); return; } showPresetForm(-1); });
+    $('btnRestorePresets').addEventListener('click', restorePresets);
+    $('pfFamilyMinus').addEventListener('click', function () { var n = clamp(pfVal('pfFamilyInput', FAMILY_MIN, FAMILY_MAX) - 1, FAMILY_MIN, FAMILY_MAX); $('pfFamilyInput').value = String(n); paintPfSteps(); });
+    $('pfFamilyPlus').addEventListener('click', function () { var n = clamp(pfVal('pfFamilyInput', FAMILY_MIN, FAMILY_MAX) + 1, FAMILY_MIN, FAMILY_MAX); $('pfFamilyInput').value = String(n); paintPfSteps(); });
+    $('pfKidsMinus').addEventListener('click', function () { var n = clamp(pfVal('pfKidsInput', 0, KIDS_MAX) - 1, 0, KIDS_MAX); $('pfKidsInput').value = String(n); paintPfSteps(); });
+    $('pfKidsPlus').addEventListener('click', function () { var n = clamp(pfVal('pfKidsInput', 0, KIDS_MAX) + 1, 0, KIDS_MAX); $('pfKidsInput').value = String(n); paintPfSteps(); });
+    ['pfFamilyInput', 'pfKidsInput'].forEach(function (id) {
+      var el = $(id);
+      el.addEventListener('input', function () { var raw = el.value; if (raw === '') { paintPfSteps(); return; } var lo = id === 'pfKidsInput' ? 0 : FAMILY_MIN, hi = id === 'pfKidsInput' ? KIDS_MAX : FAMILY_MAX; var n = parseInt(raw, 10); if (isNaN(n)) n = lo; n = clamp(n, lo, hi); if (raw !== String(n)) el.value = String(n); paintPfSteps(); });
+      el.addEventListener('blur', function () { var lo = id === 'pfKidsInput' ? 0 : FAMILY_MIN, hi = id === 'pfKidsInput' ? KIDS_MAX : FAMILY_MAX; el.value = String(pfVal(id, lo, hi)); paintPfSteps(); });
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter') { try { el.blur(); } catch (err) {} } });
+    });
+    Array.prototype.slice.call(document.querySelectorAll('.pfNum')).forEach(function (el) {
+      el.addEventListener('input', function () { var d = el.value.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '').slice(0, 5); if (el.value !== d) el.value = d; });
+    });
+    $('pfSave').addEventListener('click', savePresetForm);
+    $('pfCancel').addEventListener('click', hidePresetForm);
+
+    /* 복사 */
+    $('btnCopy').addEventListener('click', function () { tryCopy(buildSalarySummary(), false, '실수령 요약'); });
+    $('btnCopySep').addEventListener('click', function () { tryCopy(buildSepSummary(), false, '퇴직금 계산 요약'); });
+    sumScrim.addEventListener('click', function (e) { if (e.target === sumScrim) closeScrim(sumScrim); });
+    $('sumClose').addEventListener('click', function () { closeScrim(sumScrim); });
+    $('sumDone').addEventListener('click', function () { closeScrim(sumScrim); });
+    sumCopyBtn.addEventListener('click', function () { tryCopy(sumTextEl.textContent, true); });
+
+    tabBtns.forEach(function (b) { b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); }); });
+
+    /* 탭 2 */
+    bindNum(wageInput, 'wage', 6, 999999, function () { paintWage(); });
+    $('wageChips').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-wage]') : null; if (!b) return;
+      S.wage = curRules().minWage; ySet(S.year, 'wage', String(S.wage));
+      paintWageUI(); paintWage();
+      showToast(S.year + '년 최저시급 ' + fmtAmt(S.wage) + '으로 채웠어요', null, null, 1800, true);
+    });
+    whourRange.addEventListener('input', function () { var v = parseInt(whourRange.value, 10); if (!(v >= 1 && v <= 52)) return; S.whours = v; ySet(S.year, 'whours', String(v)); paintWageUI(); paintWage(); });
+    wdayRange.addEventListener('input', function () { var v = parseInt(wdayRange.value, 10); if (!(v >= 1 && v <= 7)) return; S.wdays = v; ySet(S.year, 'wdays', String(v)); paintWageUI(); paintWage(); });
+    $('hourChips').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-hour]') : null; if (!b) return;
+      S.whours = parseInt(b.getAttribute('data-hour'), 10); ySet(S.year, 'whours', String(S.whours));
+      paintWageUI(); paintWage();
+    });
+
+    /* 탭 3 */
+    function onDateChange(){
+      var j = joinInput.value, l = leaveInput.value;
+      if (parseKey(j)) { S.join = j; ySet(S.year, 'join', j); }
+      if (parseKey(l)) { S.leave = l; ySet(S.year, 'leave', l); }
+      paintSep();
+    }
+    joinInput.addEventListener('change', onDateChange);
+    leaveInput.addEventListener('change', onDateChange);
+    bindNum(pay3Input, 'pay3', 12, 999999999999, function () { paintSep(); });
+    bindNum(bonusInput, 'bonus', 12, 999999999999, function () { paintSep(); });
+    bindNum(alwInput, 'alw', 12, 999999999999, function () { paintSep(); });
+    bindNum(ordInput, 'ord', 12, 999999999999, function () { paintSep(); });
+
+    toastActEl.addEventListener('click', function () { var fn = S.toastAction; hideToast(); if (typeof fn === 'function') fn(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (!themeScrim.hidden) closeScrim(themeScrim);
+      if (!sumScrim.hidden) closeScrim(sumScrim);
+      if (!presetScrim.hidden) closePresetSheet();
+    });
+  }
+
+  /* ── 엘리먼트 참조 ── */
+  var yearSelEl, yearPrevEl, yearNextEl, cmpListEl, salaryInput, salaryRange, salaryReadout, nontaxMinus, nontaxPlus, nontaxInput, nontaxChips, familyMinus, familyPlus, familyInput, familyChips, kidsMinus, kidsPlus, kidsInput, kidsChips;
+  var exScrollEl, presetEditBtn, presetScrim, presetListEl, presetFormEl;
+  var lightSeg, accentGridEl, themeScrim, sumScrim, sumTextEl, sumStateEl, sumCopyBtn;
+  var tabBtns, tabIndEl, toastEl, toastMsgEl, toastIco, toastActEl;
+  var wageInput, whourRange, wdayRange, joinInput, leaveInput, pay3Input, bonusInput, alwInput, ordInput;
+
+  function init(){
+    /* 저장된 테마/포인트 */
+    var th = lsGet(KEY.theme), ac = lsGet(KEY.accent), yv = lsGet(KEY.year);
+    S.theme = (th === 'light' || th === 'dark') ? th : ((window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
+    S.accent = PAL[ac] ? ac : 'periwinkle';
+    S.year = (yv && YEARS.indexOf(parseInt(yv, 10)) >= 0) ? parseInt(yv, 10) : autoYear();
+    document.documentElement.setAttribute('data-theme', S.theme);
+    document.documentElement.setAttribute('data-accent', S.accent);
+    metaThemeColor();
+
+    yearSelEl = $('yearSel'); yearPrevEl = $('yearPrev'); yearNextEl = $('yearNext'); cmpListEl = $('cmpList');
+    salaryInput = $('salaryInput'); salaryRange = $('salaryRange'); salaryReadout = $('salaryReadout');
+    nontaxMinus = $('nontaxMinus'); nontaxPlus = $('nontaxPlus'); nontaxInput = $('nontaxInput'); nontaxChips = $('nontaxChips');
+    familyMinus = $('familyMinus'); familyPlus = $('familyPlus'); familyInput = $('familyInput'); familyChips = $('familyChips');
+    kidsMinus = $('kidsMinus'); kidsPlus = $('kidsPlus'); kidsInput = $('kidsInput'); kidsChips = $('kidsChips');
+    exScrollEl = $('exScroll'); presetEditBtn = $('presetEditBtn'); presetScrim = $('presetScrim'); presetListEl = $('presetList'); presetFormEl = $('presetForm');
+    lightSeg = $('lightSeg'); accentGridEl = $('accentGrid'); themeScrim = $('themeScrim'); sumScrim = $('sumScrim'); sumTextEl = $('sumText'); sumStateEl = $('sumState'); sumCopyBtn = $('sumCopy');
+    tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab')); tabIndEl = $('tabInd');
+    toastEl = $('toast'); toastMsgEl = $('toastMsg'); toastIco = $('toastIco'); toastActEl = $('toastAct');
+    wageInput = $('wageInput'); whourRange = $('whourRange'); wdayRange = $('wdayRange');
+    joinInput = $('joinInput'); leaveInput = $('leaveInput'); pay3Input = $('pay3Input'); bonusInput = $('bonusInput'); alwInput = $('alwInput'); ordInput = $('ordInput');
+
+    S.presets = [];
+    loadPresets();
+    loadYearData();
+    $('ringArc').style.strokeDasharray = String(RING_C.toFixed(2));
+    $('ringArc').style.strokeDashoffset = String(RING_C.toFixed(2));
+    $('holArc').style.strokeDasharray = String(RING_C.toFixed(2));
+    $('holArc').style.strokeDashoffset = String(RING_C.toFixed(2));
+    buildYearOptions();
+    bind();
+    renderThemeSheet();
+    paintYearUI();
+    paintSalaryUI();
+    paintSalary();
+    paintWage();
+    paintSep();
+    window.__scReady = true;
+  }
+
+  init();
+})();
+</script>
+<!-- ARUARU_PWA_SHEET -->
+<div id="pwaScrim" hidden></div>
+<div id="pwaSheet" role="dialog" aria-modal="true" aria-labelledby="pwaSheetTitle" hidden></div>
+<!-- /ARUARU_PWA_SHEET -->
+<!-- ARUARU_PWA_SCRIPT -->
+<script id="pwaScript">
+/* ARUARU GitHub Pages 전용 PWA(홈 화면·바탕화면 바로가기) — https/localhost 에서만 노출 · standalone 이면 숨김 · 외부 요청 0
+   인앱 브라우저(스레드·인스타·카톡 등) / 삼성 인터넷 / Android Chrome / iOS Safari / PC 를 감지해 맞춤 안내 */
+(function(){
+  var btns = document.querySelectorAll('[data-pwa-add]');
+  var wraps = document.querySelectorAll('[data-pwa-wrap]');
+  var scrim = document.getElementById('pwaScrim');
+  var sheet = document.getElementById('pwaSheet');
+  if (!btns.length || !wraps.length || !scrim || !sheet) return;
+  var APP = '급여 계산기';
+  function setOn(on){ for (var i = 0; i < wraps.length; i++) wraps[i].classList.toggle('on', !!on); }
+
+  var standalone = false;
+  try { standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; } catch (e) {}
+  var secure = location.protocol === 'https:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  var eligible = secure && !standalone;
+  var deferredPrompt = null;
+  var ua = navigator.userAgent || '';
+  var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /android/i.test(ua);
+  var isInApp = /Barcelona|Threads|Instagram|KAKAOTALK|NAVER\(inapp|FBAN|FBAV|Line\/|Twitter|DaumApps|; wv\)/i.test(ua);
+  var isSamsung = /SamsungBrowser/i.test(ua);
+
+  if (eligible) setOn(true);
+
+  var IC_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg>';
+  var IC_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.4"/><path d="M16 8V6.4A2.4 2.4 0 0 0 13.6 4H6.4A2.4 2.4 0 0 0 4 6.4v7.2A2.4 2.4 0 0 0 6.4 16H8"/></svg>';
+
+  /* https 현재 주소만 안전 조합 — host + pathname + search (?src= 유지) → Chrome 직행 intent */
+  function buildIntent(){
+    try {
+      if (location.protocol !== 'https:') return '';
+      var host = location.host;
+      var tail = location.pathname + location.search;
+      if (!host || /[\s"'<>\\]/.test(host + tail)) return '';
+      return 'intent://' + host + tail + '#Intent;scheme=https;package=com.android.chrome;end';
+    } catch (e) { return ''; }
+  }
+  var copyMsg = '주소가 복사됐어요! 브라우저 주소창에 붙여 넣어 주세요.';
+  function showCopyStatus(text){ var el = document.getElementById('pwaCopyStatus'); if (!el) return; el.textContent = text; el.classList.add('on'); }
+  function copyCurrentUrl(){
+    var url = location.href;
+    function fallback(){
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = url; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '0'; ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus(); ta.select();
+        try { ta.setSelectionRange(0, url.length); } catch (e2) {}
+        var done = false;
+        try { done = document.execCommand('copy'); } catch (e2) {}
+        document.body.removeChild(ta);
+        showCopyStatus(done ? copyMsg : '주소를 복사하지 못했어요. 주소창을 길게 눌러 직접 복사해 주세요.');
+      } catch (e2) { showCopyStatus('주소를 복사하지 못했어요. 주소창을 길게 눌러 직접 복사해 주세요.'); }
+    }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function'){
+      try { navigator.clipboard.writeText(url).then(function(){ showCopyStatus(copyMsg); }, fallback); } catch (e) { fallback(); }
+    } else fallback();
+  }
+
+  function openSheet(){
+    var title, note, steps, actions = '', warn = '';
+    copyMsg = '주소가 복사됐어요! 브라우저 주소창에 붙여 넣어 주세요.';
+    var copyBtn = '<button type="button" class="pwaAct alt" id="pwaCopyBtn">' + IC_COPY + '<span>현재 주소 복사하기</span></button>';
+    if (isInApp && isIOS){
+      title = '먼저 Safari로 열어 주세요';
+      note = '스레드·인스타·카톡 앱 안에서는 홈 화면 추가가 숨겨져 있어요. Safari에서 열면 바로 앱처럼 추가할 수 있어요.';
+      copyMsg = '주소가 복사됐어요! Safari 주소창에 붙여 넣어 주세요.';
+      actions = copyBtn;
+      steps = ['오른쪽 아래(또는 위) <strong>⋯ → 외부 브라우저(Safari)로 열기</strong>를 누르세요.', 'Safari 하단 <strong>공유</strong> → <strong>홈 화면에 추가</strong>를 탭하세요.'];
+    } else if (isInApp && isAndroid){
+      title = '먼저 외부 브라우저로 열어 주세요';
+      note = '스레드·인스타·카톡 앱 안에서는 홈 화면 추가가 숨겨져 있어요. Chrome에서 열면 바로 앱처럼 추가할 수 있어요.';
+      copyMsg = '주소가 복사됐어요! Chrome 주소창에 붙여 넣어 주세요.';
+      var intent = buildIntent();
+      actions = (intent ? '<a class="pwaAct" id="pwaOpenChrome" href="#" rel="noopener">' + IC_LINK + '<span>Chrome으로 바로 열기</span></a>' : '') +
+                (intent ? copyBtn : '<button type="button" class="pwaAct" id="pwaCopyBtn">' + IC_COPY + '<span>현재 주소 복사하기</span></button>');
+      steps = ['위 <strong>Chrome으로 바로 열기</strong>를 누르거나, 오른쪽 위 <strong>⋯ → 외부 브라우저로 열기</strong>를 선택하세요.', 'Chrome 오른쪽 위 <strong>⋮</strong> → <strong>홈 화면에 추가</strong> 또는 <strong>앱 설치</strong>를 누르세요.'];
+    } else if (isSamsung){
+      title = '삼성 인터넷 홈 화면에 추가';
+      note = '삼성 인터넷 메뉴에서 3단계로 홈 화면에 앱 바로가기가 생겨요.';
+      actions = copyBtn;
+      steps = ['화면 <strong>오른쪽 아래 ☰ 메뉴</strong>를 누르세요.', '<strong>현재 페이지 추가</strong>를 선택하세요.', '<strong>홈 화면</strong>을 누르면 <strong>' + APP + '</strong> 아이콘이 생겨요. (주소창 오른쪽 <strong>+</strong> / <strong>↓</strong> 아이콘으로도 돼요)'];
+    } else if (isIOS){
+      title = '아이폰 홈 화면에 추가';
+      note = 'Safari 하단 공유 버튼을 누르면 3단계로 홈 화면에 앱 바로가기가 생겨요.';
+      actions = copyBtn;
+      steps = ['화면 하단의 <strong>공유 버튼</strong>을 누르세요.', '목록을 내려 <strong>홈 화면에 추가</strong>를 탭하세요.', '오른쪽 위 <strong>추가</strong>를 누르면 홈 화면에 <strong>' + APP + '</strong> 아이콘이 생겨요.'];
+    } else if (isAndroid){
+      title = '안드로이드 홈 화면에 추가';
+      note = 'Chrome 메뉴에서 앱처럼 설치하거나 홈 화면에 바로가기를 만들 수 있어요.';
+      warn = '만약 <strong>홈 화면에 추가</strong>가 안 보이면 앱 내 브라우저일 수 있어요.';
+      actions = copyBtn;
+      steps = ['주소창 오른쪽 위 <strong>점 3개 메뉴(⋮)</strong>를 누르세요.', '<strong>앱 설치</strong> 또는 <strong>홈 화면에 추가</strong>를 선택하세요.', '<strong>설치</strong>를 누르면 앱처럼 열리고 오프라인에서도 실행돼요.'];
+    } else {
+      title = 'PC 바탕화면·작업표시줄에 추가';
+      note = 'Chrome·Edge 주소창의 설치 아이콘이나 메뉴에서 바로가기를 만들면 브라우저를 열지 않고 앱처럼 실행돼요.';
+      actions = copyBtn;
+      steps = ['주소창 오른쪽의 <strong>설치 아이콘</strong>을 누르거나 <strong>점 3개 메뉴</strong>를 여세요.', '<strong>앱 설치</strong> · <strong>이 사이트를 앱으로 설치</strong> · <strong>바로가기 만들기</strong>를 선택하세요.', '<strong>설치</strong>를 누르면 바탕화면·작업표시줄에 <strong>' + APP + '</strong> 아이콘이 생겨요.'];
+    }
+    var stepsHtml = '';
+    for (var i = 0; i < steps.length; i++) stepsHtml += '<li><b>' + (i + 1) + '</b><span>' + steps[i] + '</span></li>';
+    sheet.innerHTML = '<div class="pwaGrab" aria-hidden="true"></div>' +
+      '<div class="pwaHead"><h3 class="pwaTitle" id="pwaSheetTitle">' + title + '</h3>' +
+      '<button type="button" class="pwaClose" id="pwaSheetClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+      '<p class="pwaNote">' + note + '</p>' +
+      (actions ? '<div class="pwaActions">' + actions + '</div>' : '') +
+      '<p class="pwaStatus" id="pwaCopyStatus" role="status" aria-live="polite"></p>' +
+      (warn ? '<p class="pwaWarn">' + warn + '</p>' : '') +
+      '<ol class="pwaSteps">' + stepsHtml + '</ol>' +
+      '<p class="pwaNote"><span class="pwaPill">오프라인 OK</span>한 번 열어 두면 인터넷 없이도 실행되고, 로그인이나 설치 프로그램은 필요 없어요.</p>' +
+      '<button type="button" class="pwaOk" id="pwaSheetOk">확인</button>';
+    var chromeLink = document.getElementById('pwaOpenChrome');
+    if (chromeLink){ var iu = buildIntent(); if (iu) chromeLink.setAttribute('href', iu); }
+    scrim.hidden = false; sheet.hidden = false;
+    requestAnimationFrame(function(){ sheet.classList.add('on'); });
+    var c = document.getElementById('pwaSheetClose'); if (c) c.focus({preventScroll:true});
+  }
+  function closeSheet(){
+    sheet.classList.remove('on');
+    scrim.hidden = true;
+    window.setTimeout(function(){ sheet.hidden = true; sheet.innerHTML = ''; }, 280);
+  }
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+    if (eligible) setOn(true);
+  });
+  window.addEventListener('appinstalled', function(){
+    deferredPrompt = null;
+    setOn(false);
+  });
+  function onAddClick(){
+    if (deferredPrompt && typeof deferredPrompt.prompt === 'function'){
+      var dp = deferredPrompt; deferredPrompt = null;
+      try { dp.prompt(); if (dp.userChoice && dp.userChoice.catch) dp.userChoice.catch(function(){}); } catch (e) {}
+      return;
+    }
+    openSheet();
+  }
+  for (var bi = 0; bi < btns.length; bi++) btns[bi].addEventListener('click', onAddClick);
+  scrim.addEventListener('click', closeSheet);
+  sheet.addEventListener('click', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#pwaCopyBtn')){ copyCurrentUrl(); return; }
+    if (t.closest('#pwaSheetClose') || t.closest('#pwaSheetOk')) closeSheet();
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
+  window.__pwa = { eligible: eligible, standalone: standalone, hasPrompt: function(){ return !!deferredPrompt; }, isInApp: isInApp, isSamsung: isSamsung, isIOS: isIOS, isAndroid: isAndroid };
+  if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)){
+    window.addEventListener('load', function(){
+      try { navigator.serviceWorker.register('./sw.js', {scope: './'}).catch(function(){}); } catch (e) {}
+    });
+  }
+})();
+</script>
+<!-- /ARUARU_PWA_SCRIPT -->
+</body>
+</html>
