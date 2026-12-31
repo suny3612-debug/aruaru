@@ -1,14 +1,14 @@
 {
- "name": "ARUARU 무료 웹툴 15종",
- "short_name": "ARUARU 15종",
- "description": "로그인·설치·광고 없이 100% 무료. 실무 8종 + 라이프 7종 무료 미니앱 15종을 한눈에. 홈 화면·바탕화면에 추가하면 앱처럼 1초 실행.",
+ "name": "ARUARU — 무료 웹툴 28종 컬렉션",
+ "short_name": "ARUARU 28종",
+ "description": "로그인·설치·광고 없이 100% 무료. 업무·문서 8종, 돈·비즈니스 7종, 건강·가족 4종, 스타일·여행 6종, 소리·게임 3종 — 무료 웹툴 28종을 한눈에. 모든 계산과 이미지 처리는 기기 안에서만.",
  "lang": "ko",
  "start_url": "./",
- "scope": "/aruaru/",
+ "scope": "./",
  "display": "standalone",
  "orientation": "any",
- "theme_color": "#1C1C1E",
- "background_color": "#FFFFFF",
+ "theme_color": "#E8ECF2",
+ "background_color": "#E8ECF2",
  "icons": [
   {
    "src": "icon-192.png",

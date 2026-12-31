@@ -1,0 +1,26 @@
+{
+ "name": "이미지 규격 미리보기 — ARUARU",
+ "short_name": "규격 미리보기",
+ "description": "인스타 피드·릴스, 유튜브 쇼츠·썸네일, 스레드, 블로그, 상세페이지, PPT·A4까지 — 사진이 어디서 잘리는지 미리 보고 안전 영역에 맞춰 실제 px PNG로 저장하는 크롭 안전영역 스튜디오. 서버 전송 0% · 100% 기기 안에서 처리.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "theme_color": "#E8ECF2",
+ "background_color": "#E8ECF2",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
