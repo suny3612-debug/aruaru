@@ -1,0 +1,26 @@
+{
+ "name": "부모님·가족 한 권 수첩 — ARUARU",
+ "short_name": "가족 수첩",
+ "description": "음력 생신을 양력으로 자동 변환해 D-day로 알려 주는 부모님·가족 한 권 수첩. 사이즈·알레르기·복용약·병원·선물 기록까지 한 권에, 100% 기기 안에만 저장.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "theme_color": "#E8ECF2",
+ "background_color": "#E8ECF2",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
