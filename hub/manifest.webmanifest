@@ -1,0 +1,26 @@
+{
+ "name": "제안서·PPT 실무 체크리스트 — ARUARU",
+ "short_name": "실무 체크",
+ "description": "제안서·PPT 마감 전 22항목 실무 체크리스트, YouTube 직통 영상 20편, 무료 웹 도구 3종, 앱 모션·디자인 6원칙 · 배색 공식 · PC 단축키 · 감점 부검 가이드. 체크는 기기에만 저장. 로그인·설치 없이 무료.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "theme_color": "#E8ECF2",
+ "background_color": "#E8ECF2",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
