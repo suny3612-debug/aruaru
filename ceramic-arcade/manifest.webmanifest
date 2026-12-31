@@ -1,0 +1,26 @@
+{
+ "name": "세라믹 미니 오락실 4종 팩 — ARUARU",
+ "short_name": "세라믹 오락실",
+ "description": "세라믹 미니 오락실 4종 팩 — 2048 세라믹 슬라이드·세라믹 벽돌깨기·세라믹 블록 드롭·숫자 패턴 기억력. 터치 스와이프·방향 버튼·키보드 모두 지원, 최고 기록과 1080×1350 자랑 카드 PNG. 로그인·설치 없이 무료.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "theme_color": "#E8ECF2",
+ "background_color": "#E8ECF2",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
