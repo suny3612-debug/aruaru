@@ -496,7 +496,7 @@ html[data-theme="dark"] .icMoon{ display:none; }
           <div class="chipGrid" id="bankGrid" role="group" aria-label="은행 선택"></div>
         </div>
         <label class="field"><span class="fieldLabel">계좌번호</span><input class="inp mono" id="acctNoInp" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 123456-01-234567" maxlength="30"></label>
-        <label class="field"><span class="fieldLabel">예금주</span><input class="inp" id="acctHolderInp" type="text" autocomplete="off" placeholder="예: 박종훈" maxlength="24"></label>
+        <label class="field"><span class="fieldLabel">예금주</span><input class="inp" id="acctHolderInp" type="text" autocomplete="off" placeholder="예: 김서연" maxlength="24"></label>
         <label class="field"><span class="fieldLabel">메모 (선택)</span><input class="inp" id="acctMemoInp" type="text" autocomplete="off" placeholder="예: 회비 입금" maxlength="40"></label>
       </div>
 
@@ -513,10 +513,10 @@ html[data-theme="dark"] .icMoon{ display:none; }
       </div>
 
       <div class="form" id="form-card" data-form="card" hidden>
-        <label class="field"><span class="fieldLabel">이름 (필수)</span><input class="inp" id="cardName" type="text" autocomplete="off" placeholder="예: 박종훈" maxlength="30"></label>
+        <label class="field"><span class="fieldLabel">이름 (필수)</span><input class="inp" id="cardName" type="text" autocomplete="off" placeholder="예: 김서연" maxlength="30"></label>
         <label class="field"><span class="fieldLabel">직함</span><input class="inp" id="cardTitle" type="text" autocomplete="off" placeholder="예: 대표" maxlength="30"></label>
         <label class="field"><span class="fieldLabel">회사</span><input class="inp" id="cardCompany" type="text" autocomplete="off" placeholder="예: ARUARU" maxlength="40"></label>
-        <label class="field"><span class="fieldLabel">전화</span><input class="inp" id="cardPhone" type="tel" inputmode="tel" autocomplete="off" placeholder="예: 010-4016-5626" maxlength="24"></label>
+        <label class="field"><span class="fieldLabel">전화</span><input class="inp" id="cardPhone" type="tel" inputmode="tel" autocomplete="off" placeholder="예: 010-1234-5678" maxlength="24"></label>
         <label class="field"><span class="fieldLabel">이메일</span><input class="inp" id="cardEmail" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: hello@aruaru.kr" maxlength="60"></label>
       </div>
 
@@ -1030,9 +1030,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = QREnc;
 
   var EXAMPLES = {
     wifi:    { ssid:'ARUARU_Cafe', pwd:'aruaru2027', sec:'WPA' },
-    account: { bank:'카카오뱅크', no:'3333-01-2345678', holder:'박종훈', memo:'입금 시 이름 확인' },
+    account: { bank:'카카오뱅크', no:'3333-01-2345678', holder:'김서연', memo:'입금 시 이름 확인' },
     link:    { url:'https://instagram.com/suny3612' },
-    card:    { name:'박종훈', title:'대표', company:'ARUARU', phone:'010-4016-5626', email:'hello@aruaru.kr' }
+    card:    { name:'김서연', title:'대표', company:'ARUARU', phone:'010-1234-5678', email:'hello@aruaru.kr' }
   };
 
   var HOST_KO = { 'instagram.com':'인스타그램', 'youtube.com':'유튜브', 'youtu.be':'유튜브', 'map.naver.com':'네이버 지도', 'naver.me':'네이버', 'blog.naver.com':'네이버 블로그', 'pf.kakao.com':'카카오톡 채널', 'open.kakao.com':'카카오톡 오픈채팅', 'linktr.ee':'링크트리', 'notion.so':'노션', 'github.com':'깃허브', 'tistory.com':'티스토리' };
