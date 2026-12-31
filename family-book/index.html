@@ -44,7 +44,7 @@
 </script>
 <style>
 /* ──────────────────────────────────────────────────────────────
-   부모님·가족 한 권 수첩 · ARUARU 23번 신작 · v1.0
+   부모님·가족 한 권 수첩 · ARUARU 23번 신작 · v2.0 (모든 항목 자유 추가·수정·삭제)
    Cool Ceramic Neumorphism + Honey Ochre
    — 쿨 포슬린 세라믹 92% 무채색 + 단 하나의 허니 오커 포인트
    ────────────────────────────────────────────────────────────── */
@@ -439,6 +439,35 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
 .toastAct{ flex:none; position:relative; height:30px; padding:0 11px; border-radius:999px; background:var(--toast-fg); color:var(--toast-bg); font-size:12.5px; font-weight:800; white-space:nowrap; }
 .toastAct::after{ content:""; position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); height:var(--tap); }
 
+/* ── v2 · 모든 항목 자유 추가·수정·삭제 ── */
+.evItem{ flex-direction:column; align-items:stretch; gap:8px; }
+.evMain{ display:flex; align-items:flex-start; gap:10px; min-width:0; width:100%; }
+.evNote{ font-size:11.5px; font-weight:600; color:var(--ink2); line-height:1.45; overflow-wrap:break-word; }
+.evActs{ flex-direction:row; justify-content:flex-end; align-items:center; gap:6px; min-width:0; }
+.evActs .toolBtn{ min-width:54px; justify-content:center; }
+.evActs .toolBtn.iconOnly{ min-width:0; }
+.cFact{ display:flex; flex-direction:column; gap:1px; padding:7px 10px; border-radius:12px; background:var(--bg); box-shadow:var(--neu-in-sm); min-width:0; }
+.cFactK{ font-size:11px; font-weight:800; color:var(--ink2); line-height:1.45; overflow-wrap:break-word; }
+.cFactV{ font-size:12.5px; font-weight:700; color:var(--ink); line-height:1.5; overflow-wrap:break-word; }
+.famCard .cfCardBtn{ align-self:flex-start; margin-top:0; }
+.cfBlock{ margin-top:12px; padding-top:12px; border-top:1px dashed var(--line2); min-width:0; }
+.cfHead{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+.cfHead .fieldLabel{ margin-bottom:0; }
+.cfHint{ margin:0 0 8px; }
+.cfTagLabel{ margin:0 0 6px; font-size:11.5px; font-weight:800; color:var(--ink2); line-height:1.45; }
+.cfChips{ margin-bottom:8px; }
+.cfRows{ display:flex; flex-direction:column; gap:8px; margin-bottom:8px; min-width:0; }
+.cfRows:empty{ display:none; }
+.cfRow{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 8px; padding:8px; border-radius:16px; background:var(--bg); box-shadow:var(--neu-in-sm); min-width:0; }
+.cfRow .cfLabel{ grid-column:1; grid-row:1; }
+.cfRow .cfValue{ grid-column:1 / -1; grid-row:2; }
+.cfRow .cfDel{ grid-column:2; grid-row:1; align-self:center; width:40px; height:34px; justify-content:center; background:transparent; box-shadow:none; }
+.cfAddBtn{ margin-top:2px; }
+.ideaItem .ideaActs{ display:flex; align-items:center; gap:6px; flex:none; }
+.ideaEditRow{ display:flex; align-items:center; gap:6px; min-width:0; width:100%; }
+.ideaEditRow .inp{ flex:1 1 auto; min-width:0; }
+.ideaItem.editing{ background:var(--bg); box-shadow:var(--neu-in-sm); border-color:transparent; }
+
 @media (max-width:359px){
   .layout{ padding-left:12px; padding-right:12px; }
   .card{ padding:14px; }
@@ -579,11 +608,12 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
     </div>
 
     <div class="card">
-      <div class="cardHead"><h2>기념일 직접 추가</h2><span class="cardSub">매년 반복 · D-day 자동</span></div>
+      <div class="cardHead"><h2 id="anFormTitle">기념일 직접 추가</h2><span class="cardSub" id="anFormSub">매년 반복 · D-day 자동</span></div>
       <div class="fieldGrid">
         <label class="field span2"><span class="fieldLabel">기념일 이름 *</span><input class="inp" id="anTitle" type="text" maxlength="24" placeholder="예: 결혼기념일" autocomplete="off" enterkeyhint="done"></label>
       </div>
-      <div class="chipRow" id="anTypeRow" role="group" aria-label="기념일 종류">
+      <label class="field formGapSm"><span class="fieldLabel">종류 (직접 입력 가능)</span><input class="inp" id="anTypeText" type="text" maxlength="16" value="기념일" placeholder="예: 기념일 · 생신 · 제사" autocomplete="off" enterkeyhint="next"></label>
+      <div class="chipRow formGapSm" id="anTypeRow" role="group" aria-label="기념일 종류 빠른 선택">
         <button class="chipBtn" type="button" data-atype="기념일" aria-pressed="true">기념일</button>
         <button class="chipBtn plain" type="button" data-atype="생신" aria-pressed="false">생신</button>
         <button class="chipBtn plain" type="button" data-atype="제사" aria-pressed="false">제사</button>
@@ -598,7 +628,11 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
         <label class="field"><span class="fieldLabel">일</span><select class="sel" id="anD" aria-label="기념일 일"></select></label>
       </div>
       <label class="checkRow" id="anLeapWrap" hidden><input type="checkbox" id="anLeap"><span>윤달</span><span class="checkNote" id="anLeapNote"></span></label>
-      <div class="btnRow"><button class="btn primary wide" id="btnAddAniv" type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg>기념일 저장</button></div>
+      <label class="field formGapSm"><span class="fieldLabel">메모 (선택)</span><input class="inp" id="anMemo" type="text" maxlength="60" placeholder="예: 저녁 식사 · 꽃 배달" autocomplete="off" enterkeyhint="done"></label>
+      <div class="btnRow">
+        <button class="btn primary wide" id="btnAddAniv" type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg><span id="anSaveTxt">기념일 저장</span></button>
+        <button class="btn wide" id="anCancelEdit" type="button" hidden>수정 취소</button>
+      </div>
     </div>
 
     <div class="card">
@@ -636,7 +670,7 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
         <button class="btn primary" id="btnAddMember" type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg>가족 추가</button>
         <button class="btn" id="btnSummary" type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"></use></svg>응급·병원 한 장 복사</button>
       </div>
-      <p class="hint">이름·생신·사이즈·복용약·병원을 한 카드에 모아 두면 병원·응급 상황에서 그대로 보여 줄 수 있어요. 모든 내용은 이 기기에만 저장되고 서버로 보내지 않아요.</p>
+      <p class="hint">이름·생신·사이즈·복용약·병원을 한 카드에 모아 두면 병원·응급 상황에서 그대로 보여 줄 수 있어요. 기본 항목에 없는 내용은 카드의 <b>항목 직접 추가</b>로 얼마든지 더하고 고치고 지울 수 있어요. 모든 내용은 이 기기에만 저장되고 서버로 보내지 않아요.</p>
     </div>
 
     <div class="card editorCard" id="memberEditor" hidden>
@@ -689,6 +723,15 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
         <label class="field span2"><span class="fieldLabel">비상 연락처 메모</span><input class="inp" id="mEmergency" type="text" maxlength="40" placeholder="예: 아빠 010-1234-5678" autocomplete="off" enterkeyhint="next"></label>
         <label class="field span2"><span class="fieldLabel">메모</span><textarea class="inp" id="mMemo" maxlength="120" rows="2" placeholder="그 밖에 기억할 것 (예: 듣기 어려워 크게 말하기)"></textarea></label>
       </div>
+      <div class="cfBlock" id="mCfBlock">
+        <div class="cfHead"><span class="fieldLabel">내가 만든 항목 (추가·수정·삭제 자유)</span><span class="cardSub" id="mCfCount">0개</span></div>
+        <p class="hint cfHint">기본 항목에 없는 것은 무엇이든 항목명과 내용을 더해 두세요. 한 번 쓴 항목명은 다른 가족의 빠른 태그로도 제안돼요.</p>
+        <p class="cfTagLabel">빠른 항목 태그 — 누르면 항목명이 채워져요</p>
+        <div class="chipRow cfChips" id="mCfChips" role="group" aria-label="추천 항목명 태그"></div>
+        <p class="hint cfHint" id="mCfEmpty">아직 추가한 항목이 없어요. 아래 <b>항목 직접 추가</b>를 눌러 원하는 항목명과 내용을 더해 보세요.</p>
+        <div class="cfRows" id="mCfRows"></div>
+        <button class="btn wide cfAddBtn" id="mCfAdd" type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg>항목 직접 추가</button>
+      </div>
       <div class="editorActs">
         <button class="btn primary" id="mSave" type="button">저장</button>
         <button class="btn" id="mCancel" type="button">취소</button>
@@ -718,7 +761,7 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
     </div>
 
     <div class="card">
-      <div class="cardHead"><h2>선물 기록 추가</h2><span class="cardSub">중복 선물 방지 체크</span></div>
+      <div class="cardHead"><h2 id="gFormTitle">선물 기록 추가</h2><span class="cardSub" id="gFormSub">중복 선물 방지 체크</span></div>
       <div class="fieldGrid">
         <label class="field span2"><span class="fieldLabel">구성원 *</span><select class="sel" id="gMember" aria-label="선물한 구성원"></select></label>
         <div class="field span2">
@@ -729,7 +772,8 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
           </div>
         </div>
       </div>
-      <div class="chipRow formGapSm" id="gTypeRow" role="group" aria-label="선물 종류">
+      <label class="field formGapSm"><span class="fieldLabel">종류·계기 (직접 입력 가능)</span><input class="inp" id="gTypeText" type="text" maxlength="16" value="선물" placeholder="예: 선물 · 용돈 · 외식 · 생신" autocomplete="off" enterkeyhint="next"></label>
+      <div class="chipRow formGapSm" id="gTypeRow" role="group" aria-label="선물 종류 빠른 선택">
         <button class="chipBtn" type="button" data-gtype="선물" aria-pressed="true">선물</button>
         <button class="chipBtn plain" type="button" data-gtype="용돈" aria-pressed="false">용돈</button>
         <button class="chipBtn plain" type="button" data-gtype="외식" aria-pressed="false">외식</button>
@@ -748,12 +792,12 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
           </div>
         </label>
       </div>
-      <label class="field formGapSm"><span class="fieldLabel">메모</span><input class="inp" id="gMemo" type="text" maxlength="60" placeholder="예: 생신에 함께 전달" autocomplete="off" enterkeyhint="done"></label>
+      <label class="field formGapSm"><span class="fieldLabel">반응·메모</span><input class="inp" id="gMemo" type="text" maxlength="60" placeholder="예: 생신에 함께 전달 · 아주 좋아하셨어요" autocomplete="off" enterkeyhint="done"></label>
       <div class="dupWarn" id="gDupWarn" hidden>
         <span id="gDupText"></span>
         <label class="dupCheck"><input type="checkbox" id="gDupAck"><span>이미 드린 선물인데 또 사기로 확인했어요</span></label>
       </div>
-      <div class="btnRow"><button class="btn primary wide" id="btnAddGift" type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg>기록 저장</button></div>
+      <div class="btnRow"><button class="btn primary wide" id="btnAddGift" type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg><span id="gSaveTxt">기록 저장</span></button><button class="btn wide" id="gCancelEdit" type="button" hidden>수정 취소</button></div>
     </div>
 
     <div class="card">
@@ -928,6 +972,7 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
   var KEY = {
     theme: 'fb_theme', accent: 'fb_accent',
     midx: 'fb_midx', aidx: 'fb_aidx', gidx: 'fb_gidx',
+    tpl: 'fb_ftpl',
     m: function(id){ return 'fb_m_' + id; },
     a: function(id){ return 'fb_a_' + id; },
     g: function(id){ return 'fb_g_' + id; }
@@ -944,6 +989,9 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
   var ACC_ORDER = ['honey', 'sage', 'navy', 'burgundy', 'bronze', 'charcoal'];
   var ANIV_TYPES = ['기념일', '생신', '제사', '기타'];
   var GIFT_TYPES = ['선물', '용돈', '외식', '기타'];
+  /* v2 · 가족 커스텀 항목 — 추천 빠른 태그 칩(탭하면 항목명 자동 입력) · 최대 40개 */
+  var CF_DEFAULT_CHIPS = ['지병·주의', '자주 가는 병원', '좋아하는 음식', '좋아하는 꽃/색', '신발/상의 추가', '단골/메모'];
+  var CF_MAX = 40;
 
   /* 가상 예시 2명 — 실제 인물·실제 정보 아님 (모두 지어낸 값) */
   var EXAMPLE = [
@@ -971,6 +1019,8 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
     theme: 'light', accent: 'honey', tab: 'dday',
     members: [], anivs: [], gifts: [],
     editingId: null, editBType: 'solar', editBlood: '',
+    editCf: [], cfArm: '', cfArmTimer: 0, ftpl: [],
+    anEditId: null, gEditId: null, ideaEdit: null,
     arming: null, armTimer: 0,
     ideaSel: '', filterYear: 0, gDir: 'give', gType: '선물', anType: '기념일', anCal: 'solar',
     restore: null,
@@ -1010,6 +1060,15 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
     var lk = (o.likes && typeof o.likes === 'object') ? o.likes : {};
     var ideas = [];
     if (Array.isArray(o.ideas)) o.ideas.forEach(function(x){ var t = str(x, 40); if (t && ideas.indexOf(t) < 0 && ideas.length < 12) ideas.push(t); });
+    var cfs = [];
+    if (Array.isArray(o.customFields)) o.customFields.forEach(function(x, i){
+      if (!x || typeof x !== 'object') return;
+      var lb = str(x.label, 20), vl = str(x.value, 100);
+      if (!lb && !vl) return;
+      if (!lb) lb = '메모';
+      if (cfs.length >= CF_MAX) return;
+      cfs.push({ id: str(x.id, 24) || ('cf' + i), label: lb, value: vl });
+    });
     return {
       id: String(o.id || ''), call: str(o.call, 12), name: str(o.name, 16), rel: str(o.rel, 12),
       birth: normBirth(o.birth), blood: str(o.blood, 6), allergy: str(o.allergy, 40),
@@ -1017,6 +1076,7 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
       meds: str(o.meds, 80), hosp: str(o.hosp, 30), dept: str(o.dept, 16),
       likes: { food: str(lk.food, 30), flower: str(lk.flower, 24), brand: str(lk.brand, 24) },
       dislike: str(o.dislike, 40), emergency: str(o.emergency, 40), memo: str(o.memo, 120),
+      customFields: cfs,
       ideas: ideas, at: Number(o.at) || 0
     };
   }
@@ -1026,11 +1086,11 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
     var cal = (o.cal === 'lunar') ? 'lunar' : 'solar';
     if (cal === 'lunar' && d > 30) return null;
     if (cal === 'solar' && d > daysInSolar(2024, m)) return null;
-    return { id: String(o.id || ''), title: str(o.title, 24) || '기념일', type: ANIV_TYPES.indexOf(o.type) >= 0 ? o.type : '기념일', cal: cal, m: m, d: d, leap: cal === 'lunar' && !!o.leap, at: Number(o.at) || 0 };
+    return { id: String(o.id || ''), title: str(o.title, 24) || '기념일', type: str(o.type, 16) || '기념일', cal: cal, m: m, d: d, leap: cal === 'lunar' && !!o.leap, memo: str(o.memo, 60), at: Number(o.at) || 0 };
   }
   function normGift(o){
     var dir = (o.dir === 'receive') ? 'receive' : 'give';
-    var type = GIFT_TYPES.indexOf(o.type) >= 0 ? o.type : '선물';
+    var type = str(o.type, 16) || '선물';
     var y = Number(o.year) | 0, m = Number(o.month) | 0, d = Number(o.day) | 0;
     if (!(y >= 2000 && y <= 2100) || !(m >= 1 && m <= 12)) return null;
     var maxd = daysInSolar(y, m); if (!(d >= 1 && d <= maxd)) d = 1;
@@ -1039,6 +1099,11 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
   function loadState(){
     var th = lsGet(KEY.theme); S.theme = (th === 'light' || th === 'dark') ? th : ((window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
     var ac = lsGet(KEY.accent); S.accent = PAL[ac] ? ac : 'honey';
+    S.ftpl = [];
+    try{
+      var tp = JSON.parse(lsGet(KEY.tpl) || '[]');
+      if (Array.isArray(tp)) tp.forEach(function(x){ var t = str(x, 20); if (t && S.ftpl.indexOf(t) < 0 && S.ftpl.length < 40) S.ftpl.push(t); });
+    }catch(e){ S.ftpl = []; }
     S.members = []; S.anivs = []; S.gifts = [];
     readIndex(KEY.midx).forEach(function(id){ if (S.members.some(function(x){ return x.id === id; })) return; var r = parseRec(lsGet(KEY.m(id))); if (!r) return; r.id = id; var n = normMember(r); if (n.call || n.name) S.members.push(n); });
     readIndex(KEY.aidx).forEach(function(id){ if (S.anivs.some(function(x){ return x.id === id; })) return; var r = parseRec(lsGet(KEY.a(id))); if (!r) return; r.id = id; var n = normAniv(r); if (n) S.anivs.push(n); });
@@ -1103,7 +1168,7 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
     S.anivs.forEach(function(a){
       var spec = { type: a.cal, m: a.m, d: a.d, leap: !!a.leap };
       var occ = nextOcc(spec, today); if (!occ) return;
-      out.push({ key: 'a:' + a.id, kind: 'aniv', id: a.id, label: a.title, type: a.type, spec: spec, occ: occ, days: occ.n - today });
+      out.push({ key: 'a:' + a.id, kind: 'aniv', id: a.id, label: a.title, type: a.type, memo: a.memo || '', spec: spec, occ: occ, days: occ.n - today });
     });
     out.sort(function(x, y){ return (x.days - y.days) || (x.kind === y.kind ? 0 : (x.kind === 'birth' ? -1 : 1)) || (x.key < y.key ? -1 : 1); });
     return out;
@@ -1172,12 +1237,19 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
     evFoot.hidden = events.length === 0;
     events.forEach(function(ev){
       var row = mk('div', 'evItem'); row.setAttribute('data-key', ev.key);
-      row.appendChild(mk('span', 'evD' + (ev.days === 0 ? ' today' : ''), dayLabel(ev.days)));
+      var main = mk('div', 'evMain');
+      main.appendChild(mk('span', 'evD' + (ev.days === 0 ? ' today' : ''), dayLabel(ev.days)));
       var body = mk('div', 'evBody');
       body.appendChild(mk('strong', 'evTitle', ev.label));
       body.appendChild(mk('span', 'evSub', evSubText(ev)));
-      row.appendChild(body);
+      if (ev.kind === 'aniv' && ev.memo) body.appendChild(mk('span', 'evNote', ev.memo));
+      main.appendChild(body);
+      row.appendChild(main);
       var acts = mk('div', 'evActs');
+      var editBtn = mk('button', 'toolBtn'); editBtn.type = 'button'; editBtn.setAttribute('data-act', 'edit');
+      editBtn.setAttribute('aria-label', ev.label + ' 수정'); editBtn.title = '수정';
+      editBtn.appendChild(icon('#i-edit', 'ic sm')); editBtn.appendChild(mk('span', '', '수정'));
+      acts.appendChild(editBtn);
       var icsBtn = mk('button', 'toolBtn iconOnly'); icsBtn.type = 'button'; icsBtn.setAttribute('data-act', 'ics'); icsBtn.setAttribute('aria-label', ev.label + ' 캘린더 파일 저장'); icsBtn.title = '캘린더(.ics) 저장';
       icsBtn.appendChild(icon('#i-cal', 'ic sm'));
       acts.appendChild(icsBtn);
@@ -1275,11 +1347,22 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
       if (m.dislike) facts.appendChild(factRow('싫어함', m.dislike));
       if (m.emergency) facts.appendChild(factRow('비상연락', m.emergency));
       if (m.memo) facts.appendChild(factRow('메모', m.memo));
+      (m.customFields || []).forEach(function(c){
+        if (!c || !c.value) return;
+        var box = mk('div', 'cFact');
+        box.appendChild(mk('span', 'cFactK', c.label || '메모'));
+        box.appendChild(mk('span', 'cFactV', c.value));
+        facts.appendChild(box);
+      });
       if (!facts.firstChild){
         var v = mk('span', 'factV muted', '아직 적어 둔 상세 정보가 없어요. 수정을 눌러 채워 보세요.'); v.style.flex = '1 1 auto';
         facts.appendChild(v);
       }
       card.appendChild(facts);
+      var cfAdd = mk('button', 'chipBtn cfCardBtn'); cfAdd.type = 'button'; cfAdd.setAttribute('data-act', 'addfield');
+      cfAdd.setAttribute('aria-label', (m.call || m.name || '가족') + ' 항목 직접 추가');
+      cfAdd.appendChild(icon('#i-plus', 'ic sm')); cfAdd.appendChild(mk('span', '', '항목 직접 추가'));
+      card.appendChild(cfAdd);
       var acts = mk('div', 'famActs');
       var editBtn = mk('button', 'toolBtn'); editBtn.type = 'button'; editBtn.setAttribute('data-act', 'edit');
       editBtn.appendChild(icon('#i-edit', 'ic sm')); editBtn.appendChild(mk('span', '', '수정'));
@@ -1309,6 +1392,7 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
       if (m.hosp || m.dept) lines.push('· 병원: ' + [m.hosp, m.dept].filter(Boolean).join(' · '));
       if (m.emergency) lines.push('· 비상연락처: ' + m.emergency);
       if (m.memo) lines.push('· 메모: ' + m.memo);
+      (m.customFields || []).forEach(function(c){ if (c && c.value) lines.push('· ' + (c.label || '메모') + ': ' + c.value); });
     });
     lines.push('');
     lines.push('ARUARU 부모님·가족 한 권 수첩 · 기기 안에만 저장');
@@ -1323,6 +1407,7 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
   var mBloodText = $('mBloodText'), mAllergy = $('mAllergy'), mBloodRow = $('mBloodRow');
   var mTop = $('mTop'), mBottom = $('mBottom'), mShoes = $('mShoes'), mOuter = $('mOuter'), mRing = $('mRing'), mMeds = $('mMeds'), mHosp = $('mHosp'), mDept = $('mDept');
   var mLikeFood = $('mLikeFood'), mLikeFlower = $('mLikeFlower'), mLikeBrand = $('mLikeBrand'), mDislike = $('mDislike'), mEmergency = $('mEmergency'), mMemo = $('mMemo');
+  var mCfChips = $('mCfChips'), mCfRows = $('mCfRows'), mCfEmpty = $('mCfEmpty'), mCfAdd = $('mCfAdd'), mCfCount = $('mCfCount'), mCfBlock = $('mCfBlock');
 
   function fillSelect(sel, items, value){
     clear(sel);
@@ -1369,7 +1454,75 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
   function syncBloodChips(){
     Array.prototype.forEach.call(mBloodRow.querySelectorAll('[data-blood]'), function(b){ var on = b.getAttribute('data-blood') === S.editBlood; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.classList.toggle('plain', on); });
   }
-  function openEditor(member){
+  /* ── v2 · 가족 커스텀 항목(내 항목) 편집기 + 전역 항목명 템플릿 ── */
+  function cfChipList(){
+    var out = CF_DEFAULT_CHIPS.slice();
+    S.ftpl.forEach(function(t){ if (out.indexOf(t) < 0) out.push(t); });
+    return out;
+  }
+  function renderCfChips(){
+    clear(mCfChips);
+    cfChipList().forEach(function(t){
+      var b = mk('button', 'chipBtn plain', t); b.type = 'button'; b.setAttribute('data-cftag', t); b.setAttribute('aria-pressed', 'false');
+      mCfChips.appendChild(b);
+    });
+  }
+  function renderCfRows(){
+    clear(mCfRows);
+    var n = S.editCf.length;
+    mCfCount.textContent = n + '개';
+    mCfEmpty.hidden = n > 0;
+    S.editCf.forEach(function(c, i){
+      var row = mk('div', 'cfRow'); row.setAttribute('data-ci', String(i));
+      var li = mk('input', 'inp cfLabel'); li.type = 'text'; li.maxLength = 20; li.value = c.label || ''; li.placeholder = '항목명 (예: 좋아하는 음식)'; li.setAttribute('data-cf', 'label'); li.setAttribute('aria-label', '항목명 ' + (i + 1)); li.autocomplete = 'off';
+      var vi = mk('input', 'inp cfValue'); vi.type = 'text'; vi.maxLength = 100; vi.value = c.value || ''; vi.placeholder = '내용 (예: 비빔밥)'; vi.setAttribute('data-cf', 'value'); vi.setAttribute('aria-label', '내용 ' + (i + 1)); vi.autocomplete = 'off';
+      var armed = S.cfArm === c.id;
+      var del = mk('button', 'toolBtn iconOnly danger' + (armed ? ' armed' : '')); del.type = 'button'; del.setAttribute('data-cf', 'del');
+      del.setAttribute('aria-label', armed ? '정말 삭제' : ((c.label || ('항목 ' + (i + 1))) + ' 삭제')); del.title = armed ? '정말 삭제?' : '삭제';
+      del.appendChild(icon(armed ? '#i-check' : '#i-trash', 'ic sm'));
+      row.appendChild(li); row.appendChild(vi); row.appendChild(del);
+      mCfRows.appendChild(row);
+    });
+  }
+  function focusCfRow(idx, which){
+    try{
+      var row = mCfRows.querySelector('.cfRow[data-ci="' + idx + '"]');
+      if (!row) return;
+      var inp = row.querySelector('[data-cf="' + (which || 'label') + '"]');
+      if (!inp) return;
+      inp.scrollIntoView({ block: 'center' });
+      inp.focus({ preventScroll: true });
+    }catch(e){}
+  }
+  function addCfRow(label, value){
+    if (S.editCf.length >= CF_MAX){ showToast('항목은 ' + CF_MAX + '개까지 추가할 수 있어요'); return -1; }
+    var c = { id: newId('c'), label: str(label || '', 20), value: str(value || '', 100) };
+    S.editCf.push(c); S.cfArm = ''; renderCfRows();
+    return S.editCf.length - 1;
+  }
+  function onCfTag(tag){
+    var i;
+    for (i = 0; i < S.editCf.length; i++){
+      if (S.editCf[i].label === tag){ focusCfRow(i, 'value'); showToast('이미 있는 항목이에요 — 내용을 고쳐 보세요', null, null, 2000); return; }
+    }
+    for (i = 0; i < S.editCf.length; i++){
+      if (!S.editCf[i].label){ S.editCf[i].label = tag; renderCfRows(); focusCfRow(i, 'value'); return; }
+    }
+    var idx = addCfRow(tag, '');
+    if (idx >= 0) focusCfRow(idx, 'value');
+  }
+  function rememberCfTemplates(cfs){
+    var added = false;
+    (cfs || []).forEach(function(c){
+      var lb = c.label;
+      if (!lb || CF_DEFAULT_CHIPS.indexOf(lb) >= 0 || S.ftpl.indexOf(lb) >= 0) return;
+      if (S.ftpl.length >= 40) return;
+      S.ftpl.push(lb); added = true;
+    });
+    if (added) lsSet(KEY.tpl, JSON.stringify(S.ftpl));
+  }
+
+  function openEditor(member, focusCf){
     S.editingId = member ? member.id : null;
     editorTitle.textContent = member ? (memberName(member) + ' 정보 수정') : '가족 추가';
     mCall.value = member ? member.call : '';
@@ -1400,14 +1553,18 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
     mDislike.value = member ? member.dislike : '';
     mEmergency.value = member ? member.emergency : '';
     mMemo.value = member ? member.memo : '';
+    S.editCf = (member && member.customFields ? member.customFields : []).map(function(c){ return { id: c.id || newId('c'), label: c.label || '', value: c.value || '' }; });
+    S.cfArm = '';
+    renderCfChips(); renderCfRows();
     syncBloodChips();
     clearBirthErr();
     memberEditor.hidden = false;
-    try{ var er = memberEditor.getBoundingClientRect(); window.scrollTo({ top: Math.max(0, er.top + window.pageYOffset - 68), behavior: 'smooth' }); }catch(e){}
-    try{ mCall.focus({ preventScroll: true }); }catch(e){}
+    try{ var er = focusCf ? mCfBlock.getBoundingClientRect() : memberEditor.getBoundingClientRect(); window.scrollTo({ top: Math.max(0, er.top + window.pageYOffset - 68), behavior: 'smooth' }); }catch(e){}
+    try{ (focusCf ? mCfAdd : mCall).focus({ preventScroll: true }); }catch(e){}
   }
   function closeEditor(){
     S.editingId = null; memberEditor.hidden = true; clearBirthErr();
+    S.editCf = []; S.cfArm = ''; S.cfArmTimer = 0;
   }
   function saveMemberForm(){
     var call = str(mCall.value, 12), name = str(mName.value, 16);
@@ -1429,14 +1586,23 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
       }
     }
     if (err){ showBirthErr(err); return; }
+    var cfs = [];
+    S.editCf.forEach(function(c){
+      var lb = str(c.label, 20), vl = str(c.value, 100);
+      if (!lb && !vl) return;
+      if (!lb) lb = '메모';
+      cfs.push({ id: c.id || newId('c'), label: lb, value: vl });
+    });
     var rec = normMember({
       call: call, name: name, rel: str(mRel.value, 12), birth: birth,
       blood: str(mBloodText.value, 6), allergy: str(mAllergy.value, 40),
       sizes: { top: str(mTop.value, 10), bottom: str(mBottom.value, 10), shoes: str(mShoes.value, 8), outer: str(mOuter.value, 10), ring: str(mRing.value, 10) },
       meds: str(mMeds.value, 80), hosp: str(mHosp.value, 30), dept: str(mDept.value, 16),
       likes: { food: str(mLikeFood.value, 30), flower: str(mLikeFlower.value, 24), brand: str(mLikeBrand.value, 24) },
-      dislike: str(mDislike.value, 40), emergency: str(mEmergency.value, 40), memo: str(mMemo.value, 120)
+      dislike: str(mDislike.value, 40), emergency: str(mEmergency.value, 40), memo: str(mMemo.value, 120),
+      customFields: cfs
     });
+    rememberCfTemplates(rec.customFields);
     if (S.editingId){
       var idx = S.members.findIndex(function(x){ return x.id === S.editingId; });
       if (idx >= 0){
@@ -1470,6 +1636,7 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
      8) 기념일 추가/삭제
      ═══════════════════════════════════════════════════════════════ */
   var anTitle = $('anTitle'), anM = $('anM'), anD = $('anD'), anLeap = $('anLeap'), anLeapWrap = $('anLeapWrap'), anLeapNote = $('anLeapNote'), anTypeRow = $('anTypeRow'), anCalSeg = $('anCalSeg');
+  var anMemo = $('anMemo'), anTypeText = $('anTypeText'), anFormTitle = $('anFormTitle'), anFormSub = $('anFormSub'), anSaveTxt = $('anSaveTxt'), anCancelEdit = $('anCancelEdit'), btnAddAniv = $('btnAddAniv');
   function anivDayMax(){
     if (S.anCal === 'lunar') return 30;
     return daysInSolar(2024, parseInt(anM.value, 10) || 1);
@@ -1490,18 +1657,71 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
       fillSelect(anD, dayItems(maxD2), cur);
     }
   }
+  function syncAnTypeChips(){
+    var cur = str(anTypeText.value, 16) || '기념일';
+    S.anType = cur;
+    Array.prototype.forEach.call(anTypeRow.querySelectorAll('[data-atype]'), function(x){ var on = x.getAttribute('data-atype') === cur; x.setAttribute('aria-pressed', on ? 'true' : 'false'); x.classList.toggle('plain', !on); });
+  }
+  function setAnCal(cal){
+    S.anCal = cal === 'lunar' ? 'lunar' : 'solar';
+    Array.prototype.forEach.call(anCalSeg.querySelectorAll('[data-acal]'), function(x){ var on = x.getAttribute('data-acal') === S.anCal; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    refreshAnivForm();
+  }
+  function exitAnivEdit(resetCal){
+    S.anEditId = null;
+    anTitle.value = ''; anMemo.value = ''; anLeap.checked = false;
+    anTypeText.value = '기념일'; syncAnTypeChips();
+    if (resetCal) setAnCal('solar');
+    anFormTitle.textContent = '기념일 직접 추가'; anFormSub.textContent = '매년 반복 · D-day 자동'; anSaveTxt.textContent = '기념일 저장';
+    anCancelEdit.hidden = true;
+  }
+  function openAnivEditor(id){
+    var a = S.anivs.filter(function(x){ return x.id === id; })[0]; if (!a) return;
+    S.anEditId = id;
+    anTitle.value = a.title; anMemo.value = a.memo || '';
+    anTypeText.value = a.type || '기념일'; syncAnTypeChips();
+    S.anCal = a.cal === 'lunar' ? 'lunar' : 'solar';
+    Array.prototype.forEach.call(anCalSeg.querySelectorAll('[data-acal]'), function(x){ var on = x.getAttribute('data-acal') === S.anCal; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    fillSelect(anM, monthItems(), a.m);
+    refreshAnivForm();
+    anD.value = String(a.d);
+    anLeap.checked = !!a.leap;
+    anFormTitle.textContent = '기념일 수정';
+    anFormSub.textContent = (a.cal === 'lunar' ? '음력 ' : '양력 ') + a.m + '월 ' + a.d + '일 기록';
+    anSaveTxt.textContent = '수정 저장';
+    anCancelEdit.hidden = false;
+    try{ var er = btnAddAniv.closest('.card').getBoundingClientRect(); window.scrollTo({ top: Math.max(0, er.top + window.pageYOffset - 68), behavior: 'smooth' }); }catch(e){}
+    try{ anTitle.focus({ preventScroll: true }); }catch(e){}
+  }
   function addAniv(){
     var title = str(anTitle.value, 24);
     if (!title){ showToast('기념일 이름을 적어 주세요'); anTitle.classList.add('shake'); setTimeout(function(){ anTitle.classList.remove('shake'); }, 320); try{ anTitle.focus(); }catch(e){} return; }
     var m = parseInt(anM.value, 10) || 1, d = parseInt(anD.value, 10) || 1;
-    var rec = normAniv({ title: title, type: S.anType, cal: S.anCal, m: m, d: d, leap: S.anCal === 'lunar' && anLeap.checked });
+    var type = str(anTypeText.value, 16) || S.anType || '기념일';
+    var memo = str(anMemo.value, 60);
+    if (S.anEditId){
+      var idx = S.anivs.findIndex(function(x){ return x.id === S.anEditId; });
+      if (idx >= 0){
+        var recE = normAniv({ id: S.anEditId, title: title, type: type, cal: S.anCal, m: m, d: d, leap: S.anCal === 'lunar' && anLeap.checked, memo: memo, at: S.anivs[idx].at || Date.now() });
+        if (!recE){ showToast('날짜를 다시 확인해 주세요'); return; }
+        if (recE.cal === 'lunar' && recE.leap && recE.d > 30) recE.leap = false;
+        S.anivs[idx] = recE;
+        lsSet(KEY.a(recE.id), JSON.stringify(recE));
+        exitAnivEdit(true);
+        renderAll();
+        showToast('기념일을 수정했어요');
+        return;
+      }
+      S.anEditId = null;
+    }
+    var rec = normAniv({ title: title, type: type, cal: S.anCal, m: m, d: d, leap: S.anCal === 'lunar' && anLeap.checked, memo: memo });
     if (!rec){ showToast('날짜를 다시 확인해 주세요'); return; }
     rec.id = newId('a'); rec.at = Date.now();
     if (rec.cal === 'lunar' && rec.leap && rec.d > 30) rec.leap = false;
     S.anivs.push(rec);
     lsSet(KEY.a(rec.id), JSON.stringify(rec));
     writeIndex(KEY.aidx, S.anivs.map(function(x){ return x.id; }));
-    anTitle.value = ''; anLeap.checked = false;
+    anTitle.value = ''; anMemo.value = ''; anLeap.checked = false;
     renderAll();
     showToast('기념일을 저장했어요');
   }
@@ -1510,6 +1730,7 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
     var a = S.anivs[idx];
     S.anivs.splice(idx, 1); lsRemove(KEY.a(id));
     writeIndex(KEY.aidx, S.anivs.map(function(x){ return x.id; }));
+    if (S.anEditId === id) exitAnivEdit(true);
     S.arming = null; renderAll(); showToast(a.title + ' 기념일을 지웠어요');
   }
 
@@ -1628,11 +1849,59 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
      ═══════════════════════════════════════════════════════════════ */
   var gFilterYear = $('gFilterYear'), gGive = $('gGive'), gRecv = $('gRecv'), gByMember = $('gByMember');
   var gMember = $('gMember'), gDirSeg = $('gDirSeg'), gTypeRow = $('gTypeRow'), gItem = $('gItem'), gAmount = $('gAmount'), gY = $('gY'), gM = $('gM'), gD = $('gD'), gMemo = $('gMemo');
+  var gTypeText = $('gTypeText'), gFormTitle = $('gFormTitle'), gFormSub = $('gFormSub'), gSaveTxt = $('gSaveTxt'), gCancelEdit = $('gCancelEdit'), btnAddGift = $('btnAddGift');
   var gDupWarn = $('gDupWarn'), gDupText = $('gDupText'), gDupAck = $('gDupAck');
   var giftList = $('giftList'), giftEmpty = $('giftEmpty'), giftEmptyT = $('giftEmptyT'), gListCount = $('gListCount');
   var ideaChips = $('ideaChips'), ideaInput = $('ideaInput'), ideaList = $('ideaList'), ideaHint = $('ideaHint');
 
   function won(n){ try{ return Number(n || 0).toLocaleString('ko-KR') + '원'; }catch(e){ return String(n || 0) + '원'; } }
+  function syncGTypeChips(){
+    var cur = str(gTypeText.value, 16) || '선물';
+    S.gType = cur;
+    Array.prototype.forEach.call(gTypeRow.querySelectorAll('[data-gtype]'), function(x){ var on = x.getAttribute('data-gtype') === cur; x.setAttribute('aria-pressed', on ? 'true' : 'false'); x.classList.toggle('plain', !on); });
+  }
+  function syncGDir(){
+    Array.prototype.forEach.call(gDirSeg.querySelectorAll('[data-dir]'), function(x){ var on = x.getAttribute('data-dir') === S.gDir; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  }
+  function fillGiftMembers(sel){
+    if (!S.members.length && !S.gEditId){ fillSelect(gMember, [['', '가족을 먼저 추가해 주세요']], ''); gMember.disabled = true; return; }
+    var opts = S.members.map(function(m){ return [m.id, memberName(m)]; });
+    if (S.gEditId){
+      var eg = S.gifts.filter(function(x){ return x.id === S.gEditId; })[0];
+      if (eg && eg.memberId && !S.members.some(function(m){ return m.id === eg.memberId; })) opts.unshift([eg.memberId, (eg.memberName || '이름 없음') + ' (삭제된 가족)']);
+    }
+    gMember.disabled = false;
+    var cur = sel || gMember.value;
+    fillSelect(gMember, opts, opts.some(function(o){ return o[0] === cur; }) ? cur : opts[0][0]);
+  }
+  function resetGiftForm(){
+    S.gEditId = null;
+    S.gDir = 'give'; syncGDir();
+    gTypeText.value = '선물'; syncGTypeChips();
+    gItem.value = ''; gAmount.value = ''; gMemo.value = ''; gDupAck.checked = false; gDupWarn.hidden = true;
+    gFormTitle.textContent = '선물 기록 추가'; gFormSub.textContent = '중복 선물 방지 체크'; gSaveTxt.textContent = '기록 저장';
+    gCancelEdit.hidden = true;
+    fillGiftMembers(); checkDup();
+  }
+  function openGiftEditor(id){
+    var g = S.gifts.filter(function(x){ return x.id === id; })[0]; if (!g) return;
+    S.gEditId = id;
+    S.gDir = g.dir === 'receive' ? 'receive' : 'give'; syncGDir();
+    gTypeText.value = g.type || '선물'; syncGTypeChips();
+    var ty = ymd(todayNum())[0];
+    fillSelect(gY, yearItems(Math.min(ty - 10, g.year), Math.max(ty + 1, g.year)), g.year);
+    fillSelect(gM, monthItems(), g.month);
+    fillSelect(gD, dayItems(daysInSolar(g.year, g.month)), g.day);
+    gItem.value = g.item; gAmount.value = g.amount ? String(g.amount) : '';
+    gMemo.value = g.memo || ''; gDupAck.checked = false; gDupWarn.hidden = true;
+    fillGiftMembers(g.memberId);
+    gFormTitle.textContent = '선물 기록 수정';
+    gFormSub.textContent = g.year + '년 ' + g.month + '월 ' + g.day + '일 기록';
+    gSaveTxt.textContent = '수정 저장'; gCancelEdit.hidden = false;
+    checkDup();
+    try{ var cr = btnAddGift.closest('.card').getBoundingClientRect(); window.scrollTo({ top: Math.max(0, cr.top + window.pageYOffset - 68), behavior: 'smooth' }); }catch(e){}
+    try{ gItem.focus({ preventScroll: true }); }catch(e){}
+  }
   function giftYears(){
     var set = {};
     var ty = ymd(todayNum())[0];
@@ -1675,6 +1944,10 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
       item.appendChild(top);
       if (g.memo) item.appendChild(mk('p', 'giftMemo', g.memo));
       var acts = mk('div', 'giftActs');
+      var editG = mk('button', 'toolBtn'); editG.type = 'button'; editG.setAttribute('data-act', 'edit');
+      editG.setAttribute('aria-label', g.item + ' 수정');
+      editG.appendChild(icon('#i-edit', 'ic sm')); editG.appendChild(mk('span', '', '수정'));
+      acts.appendChild(editG);
       var armed = S.arming === 'g:' + g.id;
       var del = mk('button', 'toolBtn danger' + (armed ? ' armed' : '')); del.type = 'button'; del.setAttribute('data-act', 'del');
       del.appendChild(icon(armed ? '#i-check' : '#i-trash', 'ic sm')); del.appendChild(mk('span', '', armed ? '정말 삭제?' : '삭제'));
@@ -1684,18 +1957,15 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
     });
     // 폼 구성원 선택
     var curSel = gMember.value;
-    if (!S.members.length){ fillSelect(gMember, [[ '', '가족을 먼저 추가해 주세요' ]], ''); gMember.disabled = true; }
-    else {
-      gMember.disabled = false;
-      fillSelect(gMember, S.members.map(function(m){ return [m.id, memberName(m)]; }), S.members.some(function(m){ return m.id === curSel; }) ? curSel : S.members[0].id);
-    }
+    fillGiftMembers(curSel);
     checkDup();
   }
   function normItem(s){ return String(s || '').toLowerCase().replace(/\s+/g, ''); }
-  function findDupGift(memberId, item){
+  function findDupGift(memberId, item, excludeId){
     var n = normItem(item); if (!n || !memberId) return null;
     var hit = null;
     S.gifts.forEach(function(g){
+      if (excludeId && g.id === excludeId) return;
       if (g.dir !== 'give' || g.memberId !== memberId) return;
       var a = normItem(g.item); if (!a) return;
       if (a === n || (n.length >= 2 && (a.indexOf(n) >= 0 || n.indexOf(a) >= 0))){ if (!hit || g.year > hit.year) hit = g; }
@@ -1704,7 +1974,7 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
   }
   function checkDup(){
     var dup = null;
-    if (S.gDir === 'give' && gMember.value) dup = findDupGift(gMember.value, gItem.value);
+    if (S.gDir === 'give' && gMember.value) dup = findDupGift(gMember.value, gItem.value, S.gEditId || null);
     if (dup){
       gDupWarn.hidden = false;
       gDupText.textContent = dup.year + '년에 ' + (dup.memberName || '같은 분') + '께 ‘' + dup.item + '’ 기록이 있어요. 같은 선물인지 확인해 주세요.';
@@ -1713,13 +1983,15 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
     }
   }
   function addGift(){
-    if (!S.members.length){ showToast('가족을 먼저 추가해 주세요'); return; }
+    var editing = S.gEditId ? S.gifts.filter(function(x){ return x.id === S.gEditId; })[0] : null;
+    if (!S.members.length && !editing){ showToast('가족을 먼저 추가해 주세요'); return; }
     var mid = gMember.value;
     var m = S.members.filter(function(x){ return x.id === mid; })[0];
-    if (!m){ showToast('구성원을 골라 주세요'); return; }
+    if (!m && !editing){ showToast('구성원을 골라 주세요'); return; }
+    if (!m && editing && mid !== editing.memberId){ showToast('구성원을 골라 주세요'); return; }
     var item = str(gItem.value, 40);
     if (!item){ showToast('선물·내역 내용을 적어 주세요'); gItem.classList.add('shake'); setTimeout(function(){ gItem.classList.remove('shake'); }, 320); try{ gItem.focus(); }catch(e){} return; }
-    var dup = S.gDir === 'give' ? findDupGift(mid, item) : null;
+    var dup = S.gDir === 'give' ? findDupGift(mid, item, S.gEditId || null) : null;
     if (dup && !gDupAck.checked){
       gDupWarn.hidden = false;
       gDupWarn.classList.add('shake'); setTimeout(function(){ gDupWarn.classList.remove('shake'); }, 320);
@@ -1729,8 +2001,21 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
     var amount = parseInt(String(gAmount.value || '').replace(/[^0-9]/g, ''), 10) || 0;
     amount = Math.max(0, Math.min(99999999, amount));
     var y = parseInt(gY.value, 10) || ymd(todayNum())[0], mo = parseInt(gM.value, 10) || 1, da = parseInt(gD.value, 10) || 1;
-    var rec = normGift({ memberId: mid, memberName: memberName(m), dir: S.gDir, type: S.gType, item: item, amount: amount, year: y, month: mo, day: da, memo: str(gMemo.value, 60) });
+    var type = str(gTypeText.value, 16) || S.gType || '선물';
+    var mName = m ? memberName(m) : ((editing && editing.memberName) || '이름 없음');
+    var rec = normGift({ memberId: mid, memberName: mName, dir: S.gDir, type: type, item: item, amount: amount, year: y, month: mo, day: da, memo: str(gMemo.value, 60) });
     if (!rec){ showToast('날짜를 다시 확인해 주세요'); return; }
+    if (editing){
+      rec.id = editing.id; rec.at = editing.at || Date.now();
+      var eidx = S.gifts.findIndex(function(x){ return x.id === rec.id; });
+      if (eidx >= 0) S.gifts[eidx] = rec;
+      lsSet(KEY.g(rec.id), JSON.stringify(rec));
+      resetGiftForm();
+      S.filterYear = rec.year;
+      renderGifts();
+      showToast('선물 기록을 수정했어요');
+      return;
+    }
     rec.id = newId('g'); rec.at = Date.now();
     S.gifts.push(rec);
     lsSet(KEY.g(rec.id), JSON.stringify(rec));
@@ -1744,11 +2029,13 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
     var idx = S.gifts.findIndex(function(x){ return x.id === id; }); if (idx < 0) return;
     S.gifts.splice(idx, 1); lsRemove(KEY.g(id));
     writeIndex(KEY.gidx, S.gifts.map(function(x){ return x.id; }));
+    if (S.gEditId === id) resetGiftForm();
     S.arming = null; renderGifts(); showToast('기록을 지웠어요');
   }
   function renderIdeas(today){
     clear(ideaChips); clear(ideaList);
     if (!S.members.length){
+      S.ideaEdit = null;
       ideaInput.disabled = true; $('btnAddIdea').disabled = true;
       ideaHint.textContent = '가족을 추가하면 다음 기념일과 함께 선물 아이디어를 메모할 수 있어요.';
       return;
@@ -1777,11 +2064,28 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
       return;
     }
     sel.ideas.forEach(function(t, i){
+      var editing = S.ideaEdit && S.ideaEdit.mid === sel.id && S.ideaEdit.idx === i;
+      if (editing){
+        var erow = mk('div', 'ideaItem editing');
+        var inp = mk('input', 'inp'); inp.type = 'text'; inp.id = 'ideaEditInput'; inp.maxLength = 40; inp.value = t; inp.setAttribute('aria-label', '아이디어 수정'); inp.autocomplete = 'off';
+        erow.appendChild(inp);
+        var saveBtn = mk('button', 'toolBtn'); saveBtn.type = 'button'; saveBtn.setAttribute('data-act', 'save');
+        saveBtn.appendChild(icon('#i-check', 'ic sm')); saveBtn.appendChild(mk('span', '', '저장'));
+        erow.appendChild(saveBtn);
+        var cancelBtn = mk('button', 'toolBtn'); cancelBtn.type = 'button'; cancelBtn.setAttribute('data-act', 'cancel');
+        cancelBtn.appendChild(mk('span', '', '취소'));
+        erow.appendChild(cancelBtn);
+        ideaList.appendChild(erow);
+        return;
+      }
       var row = mk('div', 'ideaItem');
       row.appendChild(mk('span', 'ideaText', t));
+      var editBtn = mk('button', 'toolBtn'); editBtn.type = 'button'; editBtn.setAttribute('data-act', 'edit'); editBtn.setAttribute('data-idx', String(i)); editBtn.setAttribute('aria-label', t + ' 수정');
+      editBtn.appendChild(icon('#i-edit', 'ic sm')); editBtn.appendChild(mk('span', '', '수정'));
+      row.appendChild(editBtn);
       var armed = S.arming === 'i:' + sel.id + ':' + i;
-      var del = mk('button', 'toolBtn danger' + (armed ? ' armed' : '')); del.type = 'button'; del.setAttribute('data-act', 'del'); del.setAttribute('data-idx', String(i));
-      del.appendChild(icon(armed ? '#i-check' : '#i-trash', 'ic sm'));
+      var del = mk('button', 'toolBtn danger' + (armed ? ' armed' : '')); del.type = 'button'; del.setAttribute('data-act', 'del'); del.setAttribute('data-idx', String(i)); del.setAttribute('aria-label', armed ? '정말 삭제' : t + ' 삭제');
+      del.appendChild(icon(armed ? '#i-check' : '#i-trash', 'ic sm')); del.appendChild(mk('span', '', armed ? '정말 삭제?' : '삭제'));
       row.appendChild(del);
       ideaList.appendChild(row);
     });
@@ -1794,16 +2098,32 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
     if (sel.ideas.length >= 12){ showToast('아이디어는 구성원당 12개까지 저장할 수 있어요'); return; }
     sel.ideas.push(t);
     lsSet(KEY.m(sel.id), JSON.stringify(sel));
-    ideaInput.value = '';
+    ideaInput.value = ''; S.ideaEdit = null;
     renderIdeas(todayNum());
     showToast('아이디어를 메모했어요');
+  }
+  function saveIdeaEdit(){
+    if (!S.ideaEdit) return;
+    var sel = S.members.filter(function(m){ return m.id === S.ideaEdit.mid; })[0];
+    var inp = $('ideaEditInput');
+    if (!sel || !inp){ S.ideaEdit = null; renderIdeas(todayNum()); return; }
+    var t = str(inp.value, 40);
+    if (!t){ showToast('아이디어를 적어 주세요'); try{ inp.focus(); }catch(e){} return; }
+    var i = S.ideaEdit.idx;
+    if (!(i >= 0 && i < sel.ideas.length)){ S.ideaEdit = null; renderIdeas(todayNum()); return; }
+    if (sel.ideas.some(function(x, k){ return k !== i && x === t; })){ showToast('이미 있는 아이디어예요'); return; }
+    sel.ideas[i] = t;
+    lsSet(KEY.m(sel.id), JSON.stringify(sel));
+    S.ideaEdit = null;
+    renderIdeas(todayNum());
+    showToast('아이디어를 수정했어요');
   }
   function deleteIdea(idx){
     var sel = S.members.filter(function(m){ return m.id === S.ideaSel; })[0]; if (!sel) return;
     if (!(idx >= 0 && idx < sel.ideas.length)) return;
     sel.ideas.splice(idx, 1);
     lsSet(KEY.m(sel.id), JSON.stringify(sel));
-    S.arming = null; renderIdeas(todayNum()); showToast('아이디어를 지웠어요');
+    S.ideaEdit = null; S.arming = null; renderIdeas(todayNum()); showToast('아이디어를 지웠어요');
   }
 
   /* ── 백업 내보내기 / 가져오기 ── */
@@ -1864,7 +2184,8 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
       Object.keys(S.restore.keys).forEach(function(k){ lsSet(k, S.restore.keys[k]); });
     }catch(e){}
     S.restore = null; $('restoreBox').hidden = true;
-    loadState(); renderAll();
+    S.ideaEdit = null;
+    loadState(); exitAnivEdit(true); resetGiftForm(); closeEditor(); renderAll();
     showToast('백업을 가져왔어요');
   }
 
@@ -2018,7 +2339,10 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
       var key = row.getAttribute('data-key') || '';
       var id = key.slice(2), kind = key.charAt(0);
       var act = b.getAttribute('data-act');
-      if (act === 'ics'){
+      if (act === 'edit'){
+        if (kind === 'a') openAnivEditor(id);
+        else if (kind === 'b'){ var em = S.members.filter(function(x){ return x.id === id; })[0]; if (em){ disarm(); setTab('family'); openEditor(em); } }
+      } else if (act === 'ics'){
         var today = todayNum();
         var evs = buildEvents(today).filter(function(x){ return x.key === key; });
         if (!evs.length) return;
@@ -2040,17 +2364,17 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
     });
     anTypeRow.addEventListener('click', function(e){
       var b = e.target.closest ? e.target.closest('[data-atype]') : null; if (!b) return;
-      S.anType = b.getAttribute('data-atype');
-      Array.prototype.forEach.call(anTypeRow.querySelectorAll('[data-atype]'), function(x){ var on = x === b; x.setAttribute('aria-pressed', on ? 'true' : 'false'); x.classList.toggle('plain', !on); });
+      anTypeText.value = b.getAttribute('data-atype');
+      syncAnTypeChips();
     });
+    anTypeText.addEventListener('input', syncAnTypeChips);
     anCalSeg.addEventListener('click', function(e){
       var b = e.target.closest ? e.target.closest('[data-acal]') : null; if (!b) return;
-      S.anCal = b.getAttribute('data-acal') === 'lunar' ? 'lunar' : 'solar';
-      Array.prototype.forEach.call(anCalSeg.querySelectorAll('[data-acal]'), function(x){ var on = x === b; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-      refreshAnivForm();
+      setAnCal(b.getAttribute('data-acal'));
     });
     anM.addEventListener('change', refreshAnivForm);
     $('btnAddAniv').addEventListener('click', addAniv);
+    anCancelEdit.addEventListener('click', function(){ exitAnivEdit(true); showToast('수정을 취소했어요', null, null, 1800); });
     anTitle.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); addAniv(); } });
 
     // 변환기
@@ -2077,6 +2401,35 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
     $('btnAddMember').addEventListener('click', function(){ openEditor(null); });
     $('mCancel').addEventListener('click', closeEditor);
     $('mSave').addEventListener('click', saveMemberForm);
+    mCfAdd.addEventListener('click', function(){ var ci = addCfRow('', ''); if (ci >= 0) focusCfRow(ci, 'label'); });
+    mCfChips.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('[data-cftag]') : null; if (!b) return;
+      onCfTag(b.getAttribute('data-cftag'));
+    });
+    mCfRows.addEventListener('input', function(e){
+      var t = e.target; if (!t || !t.getAttribute) return;
+      var kind = t.getAttribute('data-cf'); if (kind !== 'label' && kind !== 'value') return;
+      var row = t.closest ? t.closest('.cfRow') : null; if (!row) return;
+      var ci = parseInt(row.getAttribute('data-ci'), 10);
+      if (ci >= 0 && ci < S.editCf.length) S.editCf[ci][kind] = t.value.slice(0, kind === 'label' ? 20 : 100);
+    });
+    mCfRows.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('[data-cf="del"]') : null; if (!b) return;
+      var row = b.closest('.cfRow'); if (!row) return;
+      var ci = parseInt(row.getAttribute('data-ci'), 10);
+      if (!(ci >= 0 && ci < S.editCf.length)) return;
+      var cid = S.editCf[ci].id;
+      if (S.cfArm === cid){
+        S.editCf.splice(ci, 1); S.cfArm = '';
+        if (S.cfArmTimer){ clearTimeout(S.cfArmTimer); S.cfArmTimer = 0; }
+        renderCfRows(); showToast('항목을 뺐어요. 저장을 누르면 반영돼요', null, null, 2200);
+      } else {
+        S.cfArm = cid;
+        if (S.cfArmTimer) clearTimeout(S.cfArmTimer);
+        S.cfArmTimer = setTimeout(function(){ if (S.cfArm === cid){ S.cfArm = ''; renderCfRows(); } }, 3400);
+        renderCfRows();
+      }
+    });
     mBirthSeg.addEventListener('click', function(e){ var b = e.target.closest ? e.target.closest('[data-btype]') : null; if (b){ clearBirthErr(); setBirthType(b.getAttribute('data-btype')); } });
     mBY.addEventListener('input', function(){ clearBirthErr(); mBirthRefresh(); });
     mBM.addEventListener('change', function(){ clearBirthErr(); mBirthRefresh(); });
@@ -2092,6 +2445,7 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
       var card = b.closest('.famCard'); if (!card) return;
       var id = card.getAttribute('data-id'); var act = b.getAttribute('data-act');
       if (act === 'edit'){ var m = S.members.filter(function(x){ return x.id === id; })[0]; if (m) openEditor(m); }
+      else if (act === 'addfield'){ var mf = S.members.filter(function(x){ return x.id === id; })[0]; if (mf) openEditor(mf, true); }
       else if (act === 'del'){
         if (S.arming === 'm:' + id){ disarm(); deleteMember(id); }
         else { arm('m:' + id); renderFamily(todayNum()); showToast('한 번 더 누르면 가족에서 삭제돼요', null, null, 2000); }
@@ -2113,14 +2467,16 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
     gDirSeg.addEventListener('click', function(e){
       var b = e.target.closest ? e.target.closest('[data-dir]') : null; if (!b) return;
       S.gDir = b.getAttribute('data-dir') === 'receive' ? 'receive' : 'give';
-      Array.prototype.forEach.call(gDirSeg.querySelectorAll('[data-dir]'), function(x){ var on = x === b; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      syncGDir();
       checkDup();
     });
     gTypeRow.addEventListener('click', function(e){
       var b = e.target.closest ? e.target.closest('[data-gtype]') : null; if (!b) return;
-      S.gType = b.getAttribute('data-gtype');
-      Array.prototype.forEach.call(gTypeRow.querySelectorAll('[data-gtype]'), function(x){ var on = x === b; x.setAttribute('aria-pressed', on ? 'true' : 'false'); x.classList.toggle('plain', !on); });
+      gTypeText.value = b.getAttribute('data-gtype');
+      syncGTypeChips();
     });
+    gTypeText.addEventListener('input', syncGTypeChips);
+    gCancelEdit.addEventListener('click', function(){ resetGiftForm(); showToast('수정을 취소했어요', null, null, 1800); });
     gMember.addEventListener('change', checkDup);
     gItem.addEventListener('input', function(){ gDupAck.checked = false; checkDup(); });
     gDupAck.addEventListener('change', function(){ if (gDupAck.checked && gDupWarn.hidden === false) gDupWarn.hidden = true; });
@@ -2129,22 +2485,41 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
       var b = e.target.closest ? e.target.closest('[data-act]') : null; if (!b) return;
       var item = b.closest('.giftItem'); if (!item) return;
       var id = item.getAttribute('data-id');
+      var gact = b.getAttribute('data-act');
+      if (gact === 'edit'){ disarm(); openGiftEditor(id); return; }
+      if (gact !== 'del') return;
       if (S.arming === 'g:' + id){ disarm(); deleteGift(id); }
       else { arm('g:' + id); renderGifts(); showToast('한 번 더 누르면 기록이 삭제돼요', null, null, 2000); }
     });
     ideaChips.addEventListener('click', function(e){
       var b = e.target.closest ? e.target.closest('[data-idea-id]') : null; if (!b) return;
-      S.ideaSel = b.getAttribute('data-idea-id'); S.arming = null; renderIdeas(todayNum());
+      S.ideaSel = b.getAttribute('data-idea-id'); S.arming = null; S.ideaEdit = null; renderIdeas(todayNum());
     });
     $('btnAddIdea').addEventListener('click', addIdea);
     ideaInput.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); addIdea(); } });
     ideaList.addEventListener('click', function(e){
       var b = e.target.closest ? e.target.closest('[data-act]') : null; if (!b) return;
-      if (b.getAttribute('data-act') !== 'del') return;
+      var act = b.getAttribute('data-act');
+      if (act === 'edit'){
+        var i0 = parseInt(b.getAttribute('data-idx'), 10);
+        S.ideaEdit = { mid: S.ideaSel, idx: i0 }; S.arming = null; renderIdeas(todayNum());
+        try{ var ie = $('ideaEditInput'); if (ie){ ie.focus({ preventScroll: true }); ie.select(); } }catch(e2){}
+        return;
+      }
+      if (act === 'cancel'){ S.ideaEdit = null; renderIdeas(todayNum()); return; }
+      if (act === 'save'){ saveIdeaEdit(); return; }
+      if (act !== 'del') return;
       var idx = parseInt(b.getAttribute('data-idx'), 10);
       var key = 'i:' + S.ideaSel + ':' + idx;
       if (S.arming === key){ disarm(); deleteIdea(idx); }
       else { arm(key); renderIdeas(todayNum()); showToast('한 번 더 누르면 아이디어가 삭제돼요', null, null, 2000); }
+    });
+    ideaList.addEventListener('keydown', function(e){
+      if (!S.ideaEdit) return;
+      var t = e.target;
+      if (!t || t.id !== 'ideaEditInput') return;
+      if (e.key === 'Enter'){ e.preventDefault(); saveIdeaEdit(); }
+      else if (e.key === 'Escape'){ e.preventDefault(); S.ideaEdit = null; renderIdeas(todayNum()); }
     });
     $('btnBackup').addEventListener('click', exportBackup);
     $('btnRestorePick').addEventListener('click', function(){ try{ $('restoreInput').click(); }catch(e){} });
@@ -2172,8 +2547,11 @@ input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent); fle
     initConv();
     fillSelect(anM, monthItems(), 1); fillSelect(anD, dayItems(31), 1);
     refreshAnivForm();
+    anTypeText.value = '기념일'; syncAnTypeChips();
+    renderCfChips();
     fillSelect(gY, yearItems(ty - 10, ty + 1), ty);
     fillSelect(gM, monthItems(), 1); fillSelect(gD, dayItems(31), 1);
+    gTypeText.value = '선물'; syncGTypeChips();
     var td = ymd(todayNum()); gM.value = String(td[1]); fillSelect(gD, dayItems(daysInSolar(td[0], td[1])), td[2]);
     gY.addEventListener('change', function(){ var y = parseInt(gY.value, 10) || td[0]; var mm = parseInt(gM.value, 10) || td[1]; var cur = parseInt(gD.value, 10) || 1; var maxd = daysInSolar(y, mm); fillSelect(gD, dayItems(maxd), Math.min(cur, maxd)); });
     gM.addEventListener('change', function(){ var y = parseInt(gY.value, 10) || td[0]; var mm = parseInt(gM.value, 10) || td[1]; var cur = parseInt(gD.value, 10) || 1; var maxd = daysInSolar(y, mm); fillSelect(gD, dayItems(maxd), Math.min(cur, maxd)); });
