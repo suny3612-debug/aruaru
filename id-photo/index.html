@@ -566,7 +566,7 @@ html[data-theme="dark"] .acSw{ color:#1B1419; }
           </div>
           <label class="capBtn mini" for="fileInput"><svg class="ic" aria-hidden="true"><use href="#i-photo"></use></svg>다른 사진</label>
         </div>
-        <p class="hint" style="margin-top:8px">사진을 끌어서 위치를 옮기고, 두 손가락으로 벌리면 확대돼요. 정수리·눈높이·턱 가이드에 맞춰 주세요.</p>
+        <p class="hint" style="margin-top:8px">사진을 끌어서 위치를 옮기고, 두 손가락으로 벌리면 확대돼요. 정수리·눈높이·턱·어깨 가이드에 맞춰 주세요.</p>
       </div>
     </div>
     <div class="card">
@@ -925,6 +925,11 @@ function drawGuides(ctx, W, H, sp){
   ctx.setLineDash([]);
   /* 귀 안내 세로 눈금 */
   ctx.beginPath(); ctx.moveTo(W*0.20, ey); ctx.lineTo(W*0.20, ch); ctx.moveTo(W*0.80, ey); ctx.lineTo(W*0.80, ch); ctx.stroke();
+  /* 어깨선 안내 (아래쪽 완만한 아크) */
+  var shy = H * 0.905;
+  ctx.setLineDash([5, 4]);
+  ctx.beginPath(); ctx.moveTo(W * 0.04, H * 0.945); ctx.quadraticCurveTo(W * 0.5, shy - H * 0.03, W * 0.96, H * 0.945); ctx.stroke();
+  ctx.setLineDash([]);
   ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
   /* 라벨 태그 */
   function tag(txt, y, align){
@@ -937,7 +942,7 @@ function drawGuides(ctx, W, H, sp){
     ctx.fillStyle = '#FFFFFF'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
     ctx.fillText(txt, tx + 6, ty + ph/2 + 1);
   }
-  tag('정수리', cy, 'r'); tag('눈높이', ey, 'r'); tag('턱', ch, 'r');
+  tag('정수리', cy, 'r'); tag('눈높이', ey, 'r'); tag('턱', ch, 'r'); tag('어깨', H * 0.885, 'r');
   ctx.restore();
 }
 function roundRect(ctx, x, y, w, h, r){
