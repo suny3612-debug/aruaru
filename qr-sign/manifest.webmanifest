@@ -1,0 +1,26 @@
+{
+ "name": "QR 안내판 스튜디오 — ARUARU",
+ "short_name": "QR 안내판",
+ "description": "와이파이·계좌·링크·명함을 예쁜 QR 안내판으로 만드는 스튜디오. A4·4:5·16:9 PNG와 SVG 저장, 100% 오프라인·기기 안에서만 생성. 로그인·설치 없이 무료.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "theme_color": "#E8ECF2",
+ "background_color": "#E8ECF2",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
