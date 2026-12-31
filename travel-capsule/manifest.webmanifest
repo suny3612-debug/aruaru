@@ -1,5 +1,5 @@
 {
- "name": "여행 코디 & 캐리어 짐 싸기 v2 — ARUARU",
+ "name": "여행 코디 & 캐리어 짐 싸기 — ARUARU",
  "short_name": "여행 캐리어",
  "description": "99개 도시 · 17피스 코디 · 중복 제거 패킹. 로그인·설치·광고 없이 100% 무료.",
  "lang": "ko",
@@ -7,8 +7,8 @@
  "scope": "./",
  "display": "standalone",
  "orientation": "any",
- "theme_color": "#365345",
- "background_color": "#F6F3EC",
+ "theme_color": "#E8ECF2",
+ "background_color": "#E8ECF2",
  "icons": [
   {
    "src": "icon-192.png",
