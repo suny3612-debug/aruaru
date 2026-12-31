@@ -1,0 +1,26 @@
+{
+ "name": "연말정산·카드 25% 공제 계산기 — ARUARU",
+ "short_name": "연말정산 계산기",
+ "description": "2026년 귀속 연말정산 카드 25% 소득공제 계산기. 신용·체크·문화체육·전통시장·대중교통 사용액으로 예상 소득공제와 절세액을 계산하고, 누락 점검표와 2027년 자동차세 연납·세금 D-day까지 한 화면에. 로그인·설치 없이 무료.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "theme_color": "#E8ECF2",
+ "background_color": "#E8ECF2",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
