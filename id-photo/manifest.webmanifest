@@ -1,0 +1,26 @@
+{
+ "name": "여권·증명사진 4×6 인화지 스튜디오 — ARUARU",
+ "short_name": "증명사진 스튜디오",
+ "description": "여권·주민등록·운전면허 35×45mm, 반명함 30×40, 명함판 50×70, 미국 비자 2×2in, 중국·일본 비자까지 규격 크롭·보정·4×6 인화지 자동 배열로 저장하는 증명사진 스튜디오. 서버 전송 0% · 100% 기기 안에서 처리.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "theme_color": "#E8ECF2",
+ "background_color": "#E8ECF2",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
