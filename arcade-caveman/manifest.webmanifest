@@ -1,0 +1,26 @@
+{
+ "name": "세라믹 고인돌 어드벤처 — 태양의 고인돌의 전설 — ARUARU",
+ "short_name": "고인돌 어드벤처",
+ "description": "원시인 5총사가 태양의 고인돌 조각 5개를 되찾는 5월드 25스테이지 3D 클레이 콘솔 어드벤처. 보스 5종, 비밀 동굴 10곳, 파워업 4종, BGM 7트랙, 자랑 카드 PNG.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "theme_color": "#E8ECF2",
+ "background_color": "#E8ECF2",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
