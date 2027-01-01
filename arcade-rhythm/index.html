@@ -1097,6 +1097,8 @@ function prepareStage(idx, isManual, diff, speed) {
   lastBeat = -1; beatPulse = 0; hitFlash = 0; shake = 0; missPulse = 0; feverFlash = 0; modeSwitchFlash = 0;
   holdingLanes = [false, false, false, false]; lastPressPos = [-9, -9, -9, -9];
   activeHold = null; lastSpark = -9;
+  leadDuck = 1;
+  if (typeof applyLeadGain === 'function') applyLeadGain();
   manual = !!isManual;
   manualPos = 0;
   lastResult = null;
@@ -1453,6 +1455,7 @@ function stepAt(pos) {
 }
 
 function finishRun() {
+  leadDuck = 1; if (typeof applyLeadGain === 'function') applyLeadGain();
   if (phase !== 'playing' && phase !== 'countdown') return state();
   if (!run) return state();
   phase = 'result';
