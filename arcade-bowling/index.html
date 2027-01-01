@@ -122,7 +122,7 @@ svg.ic{ width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.
 .brandMark img{ width:100%; height:100%; display:block; }
 .brandTxt{ display:flex; flex-direction:column; min-width:0; }
 .brandName{ margin:0; font-family:var(--font-title); font-size:19px; font-weight:400; letter-spacing:-.02em; line-height:1.15; color:var(--ink); white-space:nowrap; }
-.brandSub{ font-family:var(--font-mono); font-size:10px; font-weight:600; letter-spacing:.06em; color:var(--ink2); white-space:nowrap; }
+.brandSub{ font-family:var(--font-mono); font-size:10px; font-weight:600; letter-spacing:.06em; color:var(--ink2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
 .barActions{ display:flex; align-items:center; gap:6px; flex:none; }
 .themePill{
   display:inline-flex; align-items:center; justify-content:center; gap:5px; height:36px; padding:0 10px;
@@ -493,7 +493,7 @@ html[data-theme="dark"] .gKnob{ background:linear-gradient(145deg,#F8FAFC,#CBD5E
       <span class="brandMark" aria-hidden="true"><img id="brandImg" alt=""></span>
       <span class="brandTxt">
         <h1 class="brandName">세라믹 볼링</h1>
-        <span class="brandSub">ARUARU ARCADE · #19 · v2</span>
+        <span class="brandSub">ARUARU ARCADE · #19</span>
       </span>
     </div>
     <div class="barActions">
