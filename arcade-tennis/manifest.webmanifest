@@ -1,0 +1,26 @@
+{
+ "name": "세라믹 코트 테니스 3D — 그랜드 슬램 3대 코트 — ARUARU",
+ "short_name": "세라믹 코트 테니스",
+ "description": "3/4 입체 3D 그랜드 슬램 3대 코트(에메랄드 잔디·테라코타 클레이·로열 블루 야간 하드)에서 즐기는 진짜 3D 포물선 테니스. 탑스핀·슬라이스·로브·드롭샷, PERFECT 타이밍, 정식 스코어, AI 4단, 타깃 챌린지 15선, 한 폰 2인 대전, 자랑 카드 PNG.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "theme_color": "#E8ECF2",
+ "background_color": "#E8ECF2",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
