@@ -1,0 +1,26 @@
+{
+ "name": "세라믹 밤 배틀 (4인 아레나) — ARUARU",
+ "short_name": "세라믹 밤 배틀",
+ "description": "유광 클레이 배틀러 4명이 십자 화염 폭발·연쇄 유폭·아이템 4종·서든데스 낙석으로 겨루는 4인 폭탄 아레나. 3개 아레나 · 5라운드 그랑프리 · AI 3단계 · 1080×1350 자랑 카드 PNG. 로그인·설치 없이 무료.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "theme_color": "#E8ECF2",
+ "background_color": "#E8ECF2",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
