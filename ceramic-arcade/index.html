@@ -8,13 +8,13 @@
 <meta name="description" content="세라믹 미니 오락실 8종 팩 — 2048 세라믹 슬라이드·세라믹 벽돌깨기·세라믹 블록 드롭·숫자 패턴 기억력·세라믹 스네이크·세라믹 지뢰찾기·세라믹 팝·세라믹 타워 스택. 오늘의 미니 도전 3종, 콤보 손맛, 최고 기록·1080×1350 자랑 카드 PNG. 로그인·설치 없이 무료.">
 <link rel="icon" href="data:,">
 <title>세라믹 미니 오락실 8종 팩</title>
-<meta name="description" content="세라믹 미니 오락실 8종 팩 — 2048 세라믹 슬라이드·세라믹 벽돌깨기·세라믹 블록 드롭·숫자 패턴 기억력·세라믹 스네이크·세라믹 지뢰찾기·세라믹 팝·세라믹 타워 스택. 오늘의 미니 도전 3종, 콤보 손맛, 최고 기록·1080×1350 자랑 카드 PNG. 로그인·설치 없이 무료.">
+<meta name="description" content="세라믹 미니 오락실 8종 팩 — 2048 v2.2 3D 보석·키캡·마카롱 테마 3종·3×3/4×4/5×5 보드·해머/스왑/청소 아이템·콤보와 세라믹 벽돌깨기·세라믹 블록 드롭·숫자 패턴 기억력·세라믹 스네이크·세라믹 지뢰찾기·세라믹 팝·세라믹 타워 스택. 오늘의 미니 도전 3종, 최고 기록·1080×1350 자랑 카드 PNG. 로그인·설치 없이 무료.">
 <link rel="canonical" href="https://suny3612-debug.github.io/aruaru/ceramic-arcade/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ARUARU">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="세라믹 미니 오락실 8종 팩 — 세라믹 뉴모피즘 일렉트릭 오키드">
-<meta property="og:description" content="2048·벽돌깨기·블록 드롭·기억력·스네이크·지뢰찾기·세라믹 팝·타워 스택 8가지 미니 게임을 한 팩에. 오늘의 미니 도전 3종, WebAudio 효과음, 1080×1350 최고 기록 자랑 카드 PNG.">
+<meta property="og:description" content="2048 v2.2 3D 보석·키캡·마카롱 테마 3종·3×3/4×4/5×5 보드·해머/스왑/청소 아이템·콤보 손맛. 벽돌깨기·블록 드롭·기억력·스네이크·지뢰찾기·세라믹 팝·타워 스택까지 8가지 미니 게임을 한 팩에. 1080×1350 최고 기록 자랑 카드 PNG.">
 <meta property="og:url" content="https://suny3612-debug.github.io/aruaru/ceramic-arcade/">
 <meta property="og:image" content="https://suny3612-debug.github.io/aruaru/og/ceramic-arcade.png">
 <meta property="og:image:type" content="image/png">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="세라믹 미니 오락실 8종 팩 — 일렉트릭 오키드 게임패드">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="세라믹 미니 오락실 8종 팩 — 세라믹 뉴모피즘 일렉트릭 오키드">
-<meta name="twitter:description" content="2048·벽돌깨기·블록 드롭·기억력·스네이크·지뢰찾기·세라믹 팝·타워 스택 8가지 미니 게임을 한 팩에. 오늘의 미니 도전 3종, WebAudio 효과음, 1080×1350 최고 기록 자랑 카드 PNG.">
+<meta name="twitter:description" content="2048 v2.2 3D 보석·키캡·마카롱 테마 3종·3×3/4×4/5×5 보드·해머/스왑/청소 아이템·콤보 손맛. 벽돌깨기·블록 드롭·기억력·스네이크·지뢰찾기·세라믹 팝·타워 스택까지 8가지 미니 게임을 한 팩에. 1080×1350 최고 기록 자랑 카드 PNG.">
 <meta name="twitter:image" content="https://suny3612-debug.github.io/aruaru/og/ceramic-arcade.png">
 <meta name="twitter:image:alt" content="세라믹 미니 오락실 8종 팩 — 일렉트릭 오키드 게임패드">
 
@@ -354,49 +354,195 @@ html[data-theme="dark"] .gameIco.g-vio, html[data-theme="dark"] .questIco.g-vio{
 .boardCard{ padding:12px; display:flex; flex-direction:column; gap:10px; border-radius:26px; }
 .boardWrap{ position:relative; width:100%; border-radius:20px; background:var(--cv-bg); box-shadow:var(--neu-in), 0 0 0 1px var(--line-soft); overflow:hidden; }
 
-/* 2048 */
-.board2048{ position:relative; width:100%; aspect-ratio:1/1; border-radius:22px; background:var(--bg); box-shadow:var(--neu-in), 0 0 0 1px var(--line-soft); overflow:hidden; touch-action:none; user-select:none; -webkit-user-select:none; }
-.cell4{ position:absolute; left:8px; top:8px; width:calc((100% - 40px) / 4); aspect-ratio:1/1; border-radius:14px; background:var(--line); box-shadow:var(--neu-in-sm); transform:translate(calc(var(--c) * (100% + 8px)), calc(var(--r) * (100% + 8px))); }
+/* ── 2048 v2.2 — 3D 보석·키캡·마카롱 테마 3종 · 보드 3종 · 아이템 바 · 진화 바 · 콤보 ── */
+.t48Row{ display:flex; gap:5px; min-width:0; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; padding:2px; margin:-2px; }
+.t48Row::-webkit-scrollbar{ display:none; }
+.t48Chip{ position:relative; flex:1 0 auto; height:36px; display:inline-flex; align-items:center; justify-content:center; gap:4px; padding:0 8px; border-radius:999px; background:var(--bg); color:var(--ink); font-size:13px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; box-shadow:var(--neu-in-sm); transition:transform .12s ease, box-shadow .16s ease, color .16s ease; }
+.t48Chip::after{ content:""; position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); height:44px; }
+.t48Chip:active{ transform:scale(.97); }
+.t48Chip[aria-pressed="true"]{ color:var(--accent-ink); background:var(--puck-grad); box-shadow:var(--neu-in-sm), 0 0 0 1.5px rgba(var(--acc-glow),.62), 0 0 12px rgba(var(--acc-glow),.36); }
+.thSw{ width:11px; height:11px; border-radius:50%; flex:none; box-shadow:0 1px 2px rgba(20,20,40,.3); }
+.thJewel{ background:linear-gradient(135deg,#6D28B8,#E8A800); }
+.thKeycap{ background:linear-gradient(135deg,#2C4A8A,#F2C14E); }
+.thMacaron{ background:linear-gradient(135deg,#B03A6E,#DCEFC8); }
+
+.b2048card{ position:relative; }
+.evoBar{ display:flex; align-items:flex-end; width:100%; padding:0 1px; }
+.evoStep{ position:relative; flex:1 1 0; min-width:0; text-align:center; font-family:var(--font-mono); font-size:9px; font-weight:700; color:var(--ink2); letter-spacing:-.02em; padding-top:9px; line-height:1.2; }
+.evoStep::before{ content:""; position:absolute; top:1px; left:50%; width:6px; height:6px; margin-left:-3px; border-radius:50%; background:var(--ring-track); box-shadow:var(--neu-in-sm); }
+.evoStep.done{ color:var(--accent-ink); font-weight:800; }
+.evoStep.done::before{ background:var(--acc-from); box-shadow:0 0 5px rgba(var(--acc-glow),.65); }
+.evoStep.next{ color:var(--accent-ink); font-weight:800; }
+.evoStep.next::before{ background:var(--bg); box-shadow:0 0 0 2px rgba(var(--acc-glow),.5); animation:evoPulse 1.15s ease-in-out infinite; }
+@keyframes evoPulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.55); } }
+
+.comboBadge{ position:absolute; left:50%; top:56px; transform:translate(-50%,-50%) scale(.6); z-index:6; display:inline-flex; align-items:center; height:24px; padding:0 11px; border-radius:999px; background:linear-gradient(135deg,#FFE08A,#F5B301); color:#3A2600; font-size:11.5px; font-weight:800; letter-spacing:.02em; white-space:nowrap; box-shadow:0 3px 10px rgba(200,140,0,.5), inset 0 1px 0 rgba(255,255,255,.7); opacity:0; pointer-events:none; transition:opacity .15s ease, transform .2s cubic-bezier(.3,1.6,.5,1); }
+.comboBadge.show{ opacity:1; transform:translate(-50%,-50%) scale(1); }
+
+.itemBar{ display:flex; gap:5px; min-width:0; }
+.iBtn{ position:relative; flex:1 1 0; min-width:0; height:44px; display:inline-flex; align-items:center; justify-content:center; gap:3px; padding:0 2px; border-radius:15px; background:var(--bg); color:var(--ink); font-size:15px; font-weight:800; letter-spacing:-.03em; white-space:nowrap; box-shadow:var(--neu-in-sm); transition:transform .1s ease, box-shadow .14s ease, color .16s ease; }
+.iBtn.undo{ flex:1.45 1 0; }
+.iBtn:active{ transform:scale(.96); }
+.iBtn .ic{ width:14px; height:14px; vertical-align:0; }
+.iBtn[aria-pressed="true"]{ background:linear-gradient(135deg, var(--danger-from), var(--danger-to)); color:var(--on-danger); box-shadow:var(--neu-in-sm), 0 0 0 1.5px rgba(var(--danger-glow),.55); }
+.iBtn[disabled]{ opacity:.45; }
+.iCnt{ position:absolute; top:-5px; right:-2px; min-width:17px; height:17px; padding:0 4px; border-radius:999px; background:var(--ink); color:var(--bg); font-family:var(--font-mono); font-size:10px; font-weight:800; line-height:17px; text-align:center; letter-spacing:0; box-shadow:0 0 0 1.5px var(--card); }
+
+.board2048{ --n:4; position:relative; width:100%; aspect-ratio:1/1; border-radius:22px; background:var(--bg); box-shadow:var(--neu-in), 0 0 0 1px var(--line-soft); overflow:hidden; touch-action:none; user-select:none; -webkit-user-select:none; transition:transform .1s ease, box-shadow .15s ease; }
+.board2048[data-n="3"]{ --n:3; }
+.board2048[data-n="4"]{ --n:4; }
+.board2048[data-n="5"]{ --n:5; }
+.board2048.arming{ box-shadow:var(--neu-in), 0 0 0 2px rgba(var(--danger-glow),.6), 0 0 14px rgba(var(--danger-glow),.35); }
+.dirHint{ position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .12s ease; z-index:4; }
+.board2048.hint-left .dirHint{ opacity:1; background:linear-gradient(to right, rgba(var(--acc-glow),.26), rgba(var(--acc-glow),0) 26%); }
+.board2048.hint-right .dirHint{ opacity:1; background:linear-gradient(to left, rgba(var(--acc-glow),.26), rgba(var(--acc-glow),0) 26%); }
+.board2048.hint-up .dirHint{ opacity:1; background:linear-gradient(to bottom, rgba(var(--acc-glow),.26), rgba(var(--acc-glow),0) 26%); }
+.board2048.hint-down .dirHint{ opacity:1; background:linear-gradient(to top, rgba(var(--acc-glow),.26), rgba(var(--acc-glow),0) 26%); }
+.cell4{ position:absolute; left:8px; top:8px; width:calc((100% - 8px * (var(--n) + 1)) / var(--n)); aspect-ratio:1/1; border-radius:15px; background:var(--line); box-shadow:var(--neu-in-sm); transform:translate(calc(var(--c) * (100% + 8px)), calc(var(--r) * (100% + 8px))); }
 .tile2048{
-  position:absolute; left:8px; top:8px; width:calc((100% - 40px) / 4); aspect-ratio:1/1; border-radius:14px;
+  position:absolute; left:8px; top:8px; width:calc((100% - 8px * (var(--n) + 1)) / var(--n)); aspect-ratio:1/1; border-radius:15px;
   display:flex; align-items:center; justify-content:center; font-family:var(--font-sans); font-weight:800; letter-spacing:-.04em; line-height:1;
   transform:translate(calc(var(--c) * (100% + 8px)), calc(var(--r) * (100% + 8px)));
   transition:transform .135s cubic-bezier(.22,1,.36,1), background-color .12s ease, color .12s ease;
-  box-shadow:inset 0 3px 0 rgba(255,255,255,.55), inset 0 -4px 6px rgba(30,35,43,.14), inset 3px 0 5px rgba(255,255,255,.16), 0 4px 9px rgba(120,131,155,.24);
+  box-shadow:inset 0 4px 0 rgba(255,255,255,.60), inset 0 -7px 9px rgba(12,16,40,.20), inset 3px 0 5px rgba(255,255,255,.18), 0 5px 0 rgba(30,26,62,.26), 0 9px 14px rgba(40,40,90,.26);
   will-change:transform; font-size:clamp(22px, 7.6vw, 32px); z-index:1;
 }
+.board2048[data-n="3"] .tile2048, .board2048[data-n="3"] .cell4{ border-radius:20px; }
+.board2048[data-n="5"] .tile2048, .board2048[data-n="5"] .cell4{ border-radius:11px; }
+.board2048[data-n="3"] .tile2048{ font-size:clamp(30px, 10.6vw, 46px); }
+.board2048[data-n="5"] .tile2048{ font-size:clamp(17px, 5.9vw, 25px); }
 .tile2048.ghost{ z-index:0; opacity:0; transition:transform .135s cubic-bezier(.22,1,.36,1), opacity .08s linear .12s; }
 .tile2048.d3{ font-size:clamp(19px, 6.4vw, 27px); }
 .tile2048.d4{ font-size:clamp(15.5px, 5.3vw, 22px); }
+.board2048[data-n="3"] .tile2048.d3{ font-size:clamp(26px, 9vw, 40px); }
+.board2048[data-n="3"] .tile2048.d4{ font-size:clamp(21px, 7.5vw, 33px); }
+.board2048[data-n="5"] .tile2048.d3{ font-size:clamp(15px, 5.2vw, 22px); }
+.board2048[data-n="5"] .tile2048.d4{ font-size:clamp(13px, 4.5vw, 19px); }
+.tile2048.vbig{ font-size:clamp(14px, 4.6vw, 20px); }
+.board2048[data-n="3"] .tile2048.vbig{ font-size:clamp(19px, 7vw, 30px); }
+.board2048[data-n="5"] .tile2048.vbig{ font-size:clamp(11px, 3.6vw, 15px); }
 .tile2048.spawn{ animation:tileSpawn .2s cubic-bezier(.22,1,.36,1); }
-.tile2048.merged{ animation:tileMerge .26s cubic-bezier(.22,1,.36,1); z-index:2; }
+.tile2048.merged{ animation:tileMerge .26s cubic-bezier(.22,1,.4,1); z-index:2; }
 @keyframes tileSpawn{ 0%{ scale:.35; opacity:.2; } 70%{ scale:1.08; opacity:1; } 100%{ scale:1; } }
-@keyframes tileMerge{ 0%{ scale:1; } 32%{ scale:1.18; } 58%{ scale:.92; } 78%{ scale:1.07; } 100%{ scale:1; } }
-.tile2048.v2{ background:linear-gradient(160deg,#F4F6FA,#E7ECF3); color:#1E232B; }
-.tile2048.v4{ background:linear-gradient(160deg,#E9EDF4,#DCE2EC); color:#1E232B; }
-.tile2048.v8{ background:linear-gradient(160deg,#EDD9F6,#DFC0EF); color:#2A1236; }
-.tile2048.v16{ background:linear-gradient(160deg,#E2C6F1,#D0A7E7); color:#2A1236; }
-.tile2048.v32{ background:linear-gradient(160deg,#D2ABE9,#BF8BDE); color:#22102C; }
-.tile2048.v64{ background:linear-gradient(160deg,#BF86DD,#A868D0); color:#1F0A28; }
-.tile2048.v128{ background:linear-gradient(160deg,#9E3DBB,#84209F); color:#FFFFFF; }
-.tile2048.v256{ background:linear-gradient(160deg,#8A23A6,#73178E); color:#FFFFFF; }
-.tile2048.v512{ background:linear-gradient(160deg,#751A91,#5F1178); color:#FFFFFF; }
-.tile2048.v1024{ background:linear-gradient(160deg,#5E1277,#4A0B5E); color:#FFFFFF; }
-.tile2048.v2048{ background:linear-gradient(160deg,#4A0D5D,#360848); color:#FFE9A8; box-shadow:inset 0 3px 0 rgba(255,255,255,.24), 0 0 0 2px rgba(255,214,110,.55), 0 4px 14px rgba(142,36,170,.45); }
-.tile2048.vbig{ background:#2A0836; color:#FFE9A8; font-size:clamp(14px, 4.6vw, 20px); }
-html[data-theme="dark"] .tile2048.v2{ background:linear-gradient(160deg,#313744,#2A2F3A); color:#E6EAF2; }
-html[data-theme="dark"] .tile2048.v4{ background:linear-gradient(160deg,#3B4250,#323845); color:#E6EAF2; }
-html[data-theme="dark"] .tile2048.v8{ background:linear-gradient(160deg,#4A3259,#3F2B4C); color:#F0DCFF; }
-html[data-theme="dark"] .tile2048.v16{ background:linear-gradient(160deg,#5D3C77,#4F3265); color:#F4E4FF; }
-html[data-theme="dark"] .tile2048.v32{ background:linear-gradient(160deg,#74489A,#643D86); color:#FFFFFF; }
-html[data-theme="dark"] .tile2048.v64{ background:linear-gradient(160deg,#8F59B4,#7A4A9C); color:#FFFFFF; }
-html[data-theme="dark"] .tile2048.v128{ background:linear-gradient(160deg,#8E4AB6,#74389B); color:#FFFFFF; }
-html[data-theme="dark"] .tile2048.v256{ background:linear-gradient(160deg,#8A45B2,#6E3395); color:#FFFFFF; }
-html[data-theme="dark"] .tile2048.v512{ background:linear-gradient(160deg,#803FA8,#652E8B); color:#FFFFFF; }
-html[data-theme="dark"] .tile2048.v1024{ background:linear-gradient(160deg,#743795,#5A2777); color:#FFFFFF; }
-html[data-theme="dark"] .tile2048.v2048{ background:linear-gradient(160deg,#F2E2FF,#E4CBF8); color:#2A0A33; box-shadow:inset 0 3px 0 rgba(255,255,255,.5), 0 0 0 2px rgba(255,214,110,.7), 0 4px 14px rgba(217,140,236,.4); }
-html[data-theme="dark"] .tile2048.vbig{ background:#FAF0FF; color:#2A0A33; }
-.tile2048::after{ content:""; position:absolute; inset:0; border-radius:14px; background:linear-gradient(160deg, rgba(255,255,255,.34), rgba(255,255,255,0) 46%); pointer-events:none; }
+@keyframes tileMerge{ 0%{ scale:1; } 30%{ scale:1.2; } 55%{ scale:.9; } 76%{ scale:1.08; } 100%{ scale:1; } }
+.tile2048::after{ content:""; position:absolute; inset:0; border-radius:15px; background:linear-gradient(160deg, rgba(255,255,255,.38), rgba(255,255,255,0) 46%); pointer-events:none; }
+.board2048[data-n="3"] .tile2048::after{ border-radius:20px; }
+.board2048[data-n="5"] .tile2048::after{ border-radius:11px; }
+.tile2048.sel{ box-shadow:inset 0 4px 0 rgba(255,255,255,.5), 0 0 0 3px #FFD86B, 0 0 16px rgba(255,200,60,.8); z-index:3; }
+.tile2048.shatter{ animation:tileShatter .3s ease-in forwards; pointer-events:none; z-index:3; }
+@keyframes tileShatter{ 0%{ scale:1; opacity:1; } 35%{ scale:1.14; rotate:4deg; } 100%{ scale:.35; opacity:0; rotate:14deg; } }
+.tile2048.sweep{ animation:tileSweep .32s ease-in forwards; pointer-events:none; z-index:3; }
+@keyframes tileSweep{ 0%{ scale:1; opacity:1; } 100%{ scale:.2; opacity:0; filter:blur(2px); } }
+.board2048.swapping .tile2048{ transition-duration:.3s; }
+
+/* ① 로열 쥬얼 & 세라믹 (기본) — 라이트 */
+
+.tile2048.v2{ background:linear-gradient(160deg,#FBFCFE,#E6ECF6); color:#1B2230; }
+.tile2048.v4{ background:linear-gradient(160deg,#E9EFF9,#CBD8EC); color:#152238; }
+.tile2048.v8{ background:linear-gradient(160deg,#FFD9CC,#FFBDA5); color:#4A1E12; }
+.tile2048.v16{ background:linear-gradient(160deg,#FFD5A6,#FFB765); color:#4A2400; }
+.tile2048.v32{ background:linear-gradient(160deg,#DD2255,#B5123F); color:#FFFFFF; }
+.tile2048.v64{ background:linear-gradient(160deg,#B01C56,#8A0F42); color:#FFFFFF; }
+.tile2048.v128{ background:linear-gradient(160deg,#E8A800,#C98A00); color:#2E1C00; }
+.tile2048.v256{ background:linear-gradient(160deg,#0A8058,#076649); color:#FFFFFF; }
+.tile2048.v512{ background:linear-gradient(160deg,#1B5FD6,#1245A8); color:#FFFFFF; }
+.tile2048.v1024{ background:linear-gradient(160deg,#6D28B8,#4E1790); color:#FFFFFF; }
+.tile2048.v2048{ background:linear-gradient(160deg,#7A4E00,#4A2C00); color:#FFE08A; }
+.tile2048.vbig{ background:linear-gradient(160deg,#6B21A8,#1E40AF,#0F766E); color:#FFFFFF; }
+
+/* ① 로열 쥬얼 — 다크 */
+
+html[data-theme="dark"] .tile2048.v2{ background:linear-gradient(160deg,#3A4152,#2E3444); color:#F2F5FB; }
+html[data-theme="dark"] .tile2048.v4{ background:linear-gradient(160deg,#46506A,#39425A); color:#DCE6FA; }
+html[data-theme="dark"] .tile2048.v8{ background:linear-gradient(160deg,#6B3A2E,#582E24); color:#FFD9CC; }
+html[data-theme="dark"] .tile2048.v16{ background:linear-gradient(160deg,#6E4520,#5A3718); color:#FFD5A6; }
+html[data-theme="dark"] .tile2048.v32{ background:linear-gradient(160deg,#C81E52,#96133E); color:#FFFFFF; }
+html[data-theme="dark"] .tile2048.v64{ background:linear-gradient(160deg,#9C1550,#771040); color:#FFFFFF; }
+html[data-theme="dark"] .tile2048.v128{ background:linear-gradient(160deg,#E8B93A,#C99A1E); color:#2A1A00; }
+html[data-theme="dark"] .tile2048.v256{ background:linear-gradient(160deg,#0B7A56,#085F42); color:#FFFFFF; }
+html[data-theme="dark"] .tile2048.v512{ background:linear-gradient(160deg,#2258C8,#173E96); color:#FFFFFF; }
+html[data-theme="dark"] .tile2048.v1024{ background:linear-gradient(160deg,#7A34CC,#551C9E); color:#FFFFFF; }
+html[data-theme="dark"] .tile2048.v2048{ background:linear-gradient(160deg,#5A3B00,#3A2600); color:#FFE08A; }
+html[data-theme="dark"] .tile2048.vbig{ background:linear-gradient(160deg,#3B1273,#1E2E8F,#0B4A52); color:#FFFFFF; }
+
+/* ② 기계식 키캡 — 3D 사출 스커트 + 눌렀다 팅! */
+[data-t48="keycap"] .tile2048{ border-radius:12px; box-shadow:inset 0 4px 0 rgba(255,255,255,.55), inset 0 -3px 0 rgba(0,0,0,.18), 0 7px 0 rgba(18,18,26,.55), 0 11px 14px rgba(20,20,40,.30); }
+[data-t48="keycap"] .tile2048::after{ border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0) 42%, rgba(0,0,0,.05) 100%); }
+[data-t48="keycap"] .tile2048.spawn{ animation:keySpawn .22s cubic-bezier(.22,1.4,.4,1); }
+[data-t48="keycap"] .tile2048.merged{ animation:keyPop .34s cubic-bezier(.3,1.4,.5,1); }
+@keyframes keySpawn{ 0%{ translate:0 -10px; scale:.8; opacity:.3; } 60%{ translate:0 2px; scale:1.06; opacity:1; } 100%{ translate:0 0; scale:1; } }
+@keyframes keyPop{ 0%{ translate:0 0; scale:1; } 22%{ translate:0 6px; scale:.94; } 52%{ translate:0 -5px; scale:1.08; } 76%{ translate:0 1px; scale:.985; } 100%{ translate:0 0; scale:1; } }
+/* ② 기계식 키캡 — 라이트 */
+
+[data-t48="keycap"] .tile2048.v2{ background:linear-gradient(160deg,#F8F4E9,#ECE5D3); color:#2B2416; }
+[data-t48="keycap"] .tile2048.v4{ background:linear-gradient(160deg,#E6E4DD,#D2CFC5); color:#24211B; }
+[data-t48="keycap"] .tile2048.v8{ background:linear-gradient(160deg,#D2E4F4,#B3D0EC); color:#10283E; }
+[data-t48="keycap"] .tile2048.v16{ background:linear-gradient(160deg,#C9EEDC,#A6DFC6); color:#0E3324; }
+[data-t48="keycap"] .tile2048.v32{ background:linear-gradient(160deg,#FFE9A8,#FFD66B); color:#3D2A00; }
+[data-t48="keycap"] .tile2048.v64{ background:linear-gradient(160deg,#FFC9A8,#FFA878); color:#3E1C00; }
+[data-t48="keycap"] .tile2048.v128{ background:linear-gradient(160deg,#C93028,#A81E18); color:#FFFFFF; }
+[data-t48="keycap"] .tile2048.v256{ background:linear-gradient(160deg,#177773,#0F5C59); color:#FFFFFF; }
+[data-t48="keycap"] .tile2048.v512{ background:linear-gradient(160deg,#2C4A8A,#1E3568); color:#FFFFFF; }
+[data-t48="keycap"] .tile2048.v1024{ background:linear-gradient(160deg,#5B2A9B,#3F1C73); color:#FFFFFF; }
+[data-t48="keycap"] .tile2048.v2048{ background:linear-gradient(160deg,#F2C14E,#D89E1E); color:#2A1A00; }
+[data-t48="keycap"] .tile2048.vbig{ background:linear-gradient(160deg,#23252B,#15161A); color:#FFD86B; }
+
+/* ② 기계식 키캡 — 다크 */
+
+html[data-theme="dark"] [data-t48="keycap"] .tile2048.v2{ background:linear-gradient(160deg,#4A4E58,#3C4049); color:#F5F1E4; }
+html[data-theme="dark"] [data-t48="keycap"] .tile2048.v4{ background:linear-gradient(160deg,#5A5F6B,#4A4F5A); color:#F1EFE8; }
+html[data-theme="dark"] [data-t48="keycap"] .tile2048.v8{ background:linear-gradient(160deg,#2E4E6C,#23405A); color:#D6ECFF; }
+html[data-theme="dark"] [data-t48="keycap"] .tile2048.v16{ background:linear-gradient(160deg,#235C48,#1A4A39); color:#CFF5E2; }
+html[data-theme="dark"] [data-t48="keycap"] .tile2048.v32{ background:linear-gradient(160deg,#6B5417,#574311); color:#FFE9A8; }
+html[data-theme="dark"] [data-t48="keycap"] .tile2048.v64{ background:linear-gradient(160deg,#6E3A20,#5A2E19); color:#FFD0B0; }
+html[data-theme="dark"] [data-t48="keycap"] .tile2048.v128{ background:linear-gradient(160deg,#8E2A24,#6F1E19); color:#FFDAD4; }
+html[data-theme="dark"] [data-t48="keycap"] .tile2048.v256{ background:linear-gradient(160deg,#10534F,#0C403D); color:#CFF5F2; }
+html[data-theme="dark"] [data-t48="keycap"] .tile2048.v512{ background:linear-gradient(160deg,#243D74,#1A2E58); color:#DCE8FF; }
+html[data-theme="dark"] [data-t48="keycap"] .tile2048.v1024{ background:linear-gradient(160deg,#4A2580,#36185F); color:#EBDCFF; }
+html[data-theme="dark"] [data-t48="keycap"] .tile2048.v2048{ background:linear-gradient(160deg,#6E5214,#4F3A0C); color:#FFE08A; }
+html[data-theme="dark"] [data-t48="keycap"] .tile2048.vbig{ background:linear-gradient(160deg,#1A1B20,#101116); color:#FFD86B; }
+
+/* ③ 파스텔 마카롱 — 말랑 라운드 + 소프트 베벨 */
+[data-t48="macaron"] .tile2048{ border-radius:19px; box-shadow:inset 0 4px 0 rgba(255,255,255,.72), inset 0 -6px 8px rgba(120,80,60,.16), 0 5px 0 rgba(120,86,66,.22), 0 8px 14px rgba(120,90,70,.24); }
+[data-t48="macaron"] .tile2048::after{ border-radius:19px; background:linear-gradient(165deg, rgba(255,255,255,.5), rgba(255,255,255,0) 50%); }
+/* ③ 파스텔 마카롱 — 라이트 */
+
+[data-t48="macaron"] .tile2048.v2{ background:linear-gradient(160deg,#FFF8EE,#F7EBD8); color:#4A3A24; }
+[data-t48="macaron"] .tile2048.v4{ background:linear-gradient(160deg,#FFE1E8,#FFC7D4); color:#4A1A26; }
+[data-t48="macaron"] .tile2048.v8{ background:linear-gradient(160deg,#FFE0CC,#FFC8A8); color:#4A2412; }
+[data-t48="macaron"] .tile2048.v16{ background:linear-gradient(160deg,#FFF6C2,#FFE98A); color:#453A00; }
+[data-t48="macaron"] .tile2048.v32{ background:linear-gradient(160deg,#DCEFC8,#C0E0A0); color:#26390E; }
+[data-t48="macaron"] .tile2048.v64{ background:linear-gradient(160deg,#D9DDF8,#B9C2F2); color:#1C2452; }
+[data-t48="macaron"] .tile2048.v128{ background:linear-gradient(160deg,#E8D9FA,#D2BAF5); color:#2E174E; }
+[data-t48="macaron"] .tile2048.v256{ background:linear-gradient(160deg,#7A4A34,#5E3322); color:#FFE9DC; }
+[data-t48="macaron"] .tile2048.v512{ background:linear-gradient(160deg,#9A5E20,#7C4812); color:#FFFFFF; }
+[data-t48="macaron"] .tile2048.v1024{ background:linear-gradient(160deg,#B03A6E,#8C2854); color:#FFFFFF; }
+[data-t48="macaron"] .tile2048.v2048{ background:linear-gradient(160deg,#F2C24E,#D89A1C); color:#3A2600; }
+[data-t48="macaron"] .tile2048.vbig{ background:linear-gradient(160deg,#3A2A22,#241813); color:#FFD86B; }
+
+/* ③ 파스텔 마카롱 — 다크 */
+
+html[data-theme="dark"] [data-t48="macaron"] .tile2048.v2{ background:linear-gradient(160deg,#4A4034,#3C342A); color:#FFF4E4; }
+html[data-theme="dark"] [data-t48="macaron"] .tile2048.v4{ background:linear-gradient(160deg,#5A2D39,#48232E); color:#FFE1E8; }
+html[data-theme="dark"] [data-t48="macaron"] .tile2048.v8{ background:linear-gradient(160deg,#5E3624,#4C2A1B); color:#FFE0CC; }
+html[data-theme="dark"] [data-t48="macaron"] .tile2048.v16{ background:linear-gradient(160deg,#5C5020,#494015); color:#FFF6C2; }
+html[data-theme="dark"] [data-t48="macaron"] .tile2048.v32{ background:linear-gradient(160deg,#33491F,#283A17); color:#DCEFC8; }
+html[data-theme="dark"] [data-t48="macaron"] .tile2048.v64{ background:linear-gradient(160deg,#2D3358,#232746); color:#D9DDF8; }
+html[data-theme="dark"] [data-t48="macaron"] .tile2048.v128{ background:linear-gradient(160deg,#3F2E5E,#32234C); color:#E8D9FA; }
+html[data-theme="dark"] [data-t48="macaron"] .tile2048.v256{ background:linear-gradient(160deg,#6B4030,#55301F); color:#FFE9DC; }
+html[data-theme="dark"] [data-t48="macaron"] .tile2048.v512{ background:linear-gradient(160deg,#7A4A14,#5F3710); color:#FFE3C2; }
+html[data-theme="dark"] [data-t48="macaron"] .tile2048.v1024{ background:linear-gradient(160deg,#7E2A50,#611E3B); color:#FFE1EE; }
+html[data-theme="dark"] [data-t48="macaron"] .tile2048.v2048{ background:linear-gradient(160deg,#6E5212,#4F3A0C); color:#FFE08A; }
+html[data-theme="dark"] [data-t48="macaron"] .tile2048.vbig{ background:linear-gradient(160deg,#241813,#150E0B); color:#FFD86B; }
+
+/* 2048 황금 다이아몬드 크라운 — 유광 골드 링 + 글로우 + 왕관 마크 (4096+ vbig 제외) */
+.tile2048.v2048:not(.vbig){ outline:2.5px solid #FFD86B; outline-offset:-1px; filter:drop-shadow(0 0 8px rgba(255,196,60,.62)); }
+html[data-theme="dark"] .tile2048.v2048:not(.vbig){ outline-color:#FFE08A; }
+.tile2048.v2048:not(.vbig)::before{ content:"\265B"; position:absolute; top:4%; left:50%; transform:translateX(-50%); font-size:.46em; line-height:1; letter-spacing:0; opacity:.96; pointer-events:none; text-shadow:0 1px 2px rgba(40,20,0,.35); }
+.tile2048.vbig{ outline:1.5px solid rgba(255,255,255,.45); outline-offset:-1px; }
+/* 4096+ 오로라 홀로그램 — 반짝이는 시머 */
+.tile2048.vbig::after{ background:linear-gradient(115deg, rgba(255,255,255,.46) 0%, rgba(255,255,255,0) 24%, rgba(255,255,255,.34) 46%, rgba(255,255,255,0) 66%, rgba(255,255,255,.42) 92%); background-size:220% 100%; animation:aurora 2.6s linear infinite; }
+@keyframes aurora{ 0%{ background-position:0% 0; } 100%{ background-position:-220% 0; } }
 
 .padRow{ display:flex; align-items:center; gap:8px; min-width:0; }
 .padBtn{
@@ -823,6 +969,9 @@ html[data-theme="dark"] .acSw{ color:#1B1419; }
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M5.5 9.5L12 16l6.5-6.5"/></symbol>
   <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5v8.5"/><path d="M7.5 7.5L12 12l4.5-4.5"/><path d="M5 19.5h14"/></symbol>
   <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 5.5L4.5 10 9 14.5"/><path d="M4.5 10h9a5 5 0 0 1 0 10H10"/></symbol>
+  <symbol id="i-hammer" viewBox="0 0 24 24"><path d="M13.5 4.5l6 6"/><path d="M12.2 5.8l3.2 3.2-2.6 2.6-3.2-3.2z"/><path d="M12.6 9.6L5 17.2"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M5 8.5h12"/><path d="M14 5.5l3 3-3 3"/><path d="M19 15.5H7"/><path d="M10 12.5l-3 3 3 3"/></symbol>
+  <symbol id="i-broom" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5"/><path d="M15.8 8.6l-4.4 4.4"/><path d="M11.4 13l-1.6 1.6c-1.4 1.4-1.8 3.4-1 5 1.6.8 3.6.4 5-1l1.6-1.6z"/></symbol>
   <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.2 18h5.6M10.2 21h3.6"/><path d="M12 3.5a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3.5z"/></symbol>
 </svg>
 
@@ -891,10 +1040,28 @@ html[data-theme="dark"] .acSw{ color:#1B1419; }
       <div class="hud" id="hudBox3"><span class="hudLabel" id="hudL3">최대 타일</span><span class="hudVal mono" id="hudExtra">0</span></div>
     </div>
 
-    <!-- ▸ 1. 2048 세라믹 슬라이드 -->
-    <div class="gamePane" id="pane-g2048">
-      <div class="card boardCard">
-        <div class="board2048" id="board2048" aria-label="2048 세라믹 보드 — 스와이프·방향 버튼·키보드로 밀어요"></div>
+    <!-- ▸ 1. 2048 세라믹 슬라이드 v2.2 — 보석·키캡·마카롱 테마 3종 · 3×3/4×4/5×5 보드 · 전술 아이템 4종 -->
+    <div class="gamePane" id="pane-g2048" data-t48="jewel">
+      <div class="t48Row chips" id="t48Modes" role="group" aria-label="2048 보드 크기">
+        <button class="t48Chip" type="button" data-n="3" aria-pressed="false">3×3 스피드</button>
+        <button class="t48Chip" type="button" data-n="4" aria-pressed="true">4×4 클래식</button>
+        <button class="t48Chip" type="button" data-n="5" aria-pressed="false">5×5 메가</button>
+      </div>
+      <div class="t48Row chips" id="t48Themes" role="group" aria-label="2048 타일 테마">
+        <button class="t48Chip" type="button" data-th="jewel" aria-pressed="true"><i class="thSw thJewel" aria-hidden="true"></i>로열 쥬얼</button>
+        <button class="t48Chip" type="button" data-th="keycap" aria-pressed="false"><i class="thSw thKeycap" aria-hidden="true"></i>기계식 키캡</button>
+        <button class="t48Chip" type="button" data-th="macaron" aria-pressed="false"><i class="thSw thMacaron" aria-hidden="true"></i>파스텔 마카롱</button>
+      </div>
+      <div class="card boardCard b2048card">
+        <div class="evoBar" id="evo2048" aria-label="진화 단계 바"></div>
+        <div class="board2048" id="board2048" data-n="4" aria-label="2048 세라믹 보드 — 스와이프·방향 버튼·키보드로 밀어요"></div>
+        <span class="comboBadge" id="combo2048" aria-live="polite">COMBO ×2</span>
+      </div>
+      <div class="itemBar" id="itemBar2048" role="group" aria-label="2048 전술 아이템">
+        <button class="iBtn undo" id="btn2048Undo" type="button"><svg class="ic" aria-hidden="true"><use href="#i-undo"></use></svg><span class="iLbl">되돌리기</span><b class="iCnt" id="cnt2048Undo">0</b></button>
+        <button class="iBtn" id="btn2048Hammer" type="button" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-hammer"></use></svg><span class="iLbl">해머</span><b class="iCnt" id="cnt2048Hammer">1</b></button>
+        <button class="iBtn" id="btn2048Swap" type="button" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-swap"></use></svg><span class="iLbl">스왑</span><b class="iCnt" id="cnt2048Swap">1</b></button>
+        <button class="iBtn" id="btn2048Clean" type="button"><svg class="ic" aria-hidden="true"><use href="#i-broom"></use></svg><span class="iLbl">청소</span><b class="iCnt" id="cnt2048Clean">1</b></button>
       </div>
       <div class="dpad" id="pad2048" role="group" aria-label="2048 방향 버튼">
         <button class="padBtn dp-up" type="button" data-dir="up" aria-label="위로 밀기"><svg class="ic" aria-hidden="true"><use href="#i-up"></use></svg></button>
@@ -904,10 +1071,9 @@ html[data-theme="dark"] .acSw{ color:#1B1419; }
         <button class="padBtn dp-down" type="button" data-dir="down" aria-label="아래로 밀기"><svg class="ic" aria-hidden="true"><use href="#i-down"></use></svg></button>
       </div>
       <div class="ctrlRow2">
-        <button class="capBtn" id="btn2048Undo" type="button"><svg class="ic" aria-hidden="true"><use href="#i-undo"></use></svg>되돌리기</button>
         <button class="capBtn" id="btn2048New" type="button"><svg class="ic" aria-hidden="true"><use href="#i-reset"></use></svg>새 게임</button>
       </div>
-      <p class="hint">스와이프 · 방향 버튼 · 키보드 화살표(WASD)로 밀어요. 같은 숫자가 만나면 합쳐지고, 한 수마다 2 또는 4가 새로 생겨요. 한 수에 여러 번 합치면 콤보 보너스! 되돌리기는 한 번.</p>
+      <p class="hint">스와이프 · 방향 버튼 · 키보드 화살표(WASD)로 밀어요. 한 수마다 2 또는 4가 새로 생기고, 연속으로 합치면 COMBO 보너스! 되돌리기는 최대 5스텝 · 해머(타일 1칸 깨기) · 스왑(두 타일 교환) · 청소(최소 숫자 2타일 제거)를 전략적으로 쓰세요. 2048을 만들면 ∞ 계속하기!</p>
     </div>
 
     <!-- ▸ 2. 세라믹 벽돌깨기 -->
@@ -1161,7 +1327,7 @@ var ACCENTS = [
 ];
 var CATS = { all:'전체', puzzle:'퍼즐', action:'액션', reflex:'순발력' };
 var GAMES = {
-  g2048:  { id:'g2048',  name:'2048 세라믹 슬라이드', short:'2048',      bar:'2048',     cardName:'2048 슬라이드', icon:'#i-2048',   cls:'',       cat:'puzzle', desc:'밀어서 합치는 4×4 · 병합 콤보 · 1회 되돌리기', hud:['점수','최고','최대 타일'] },
+  g2048:  { id:'g2048',  name:'2048 세라믹 슬라이드', short:'2048',      bar:'2048',     cardName:'2048 슬라이드', icon:'#i-2048',   cls:'',       cat:'puzzle', desc:'3×3·4×4·5×5 · 테마 3종 · 아이템 4종 · 콤보', hud:['점수','최고','최대 타일'] },
   brick:  { id:'brick',  name:'세라믹 벽돌깨기',       short:'벽돌깨기',  bar:'벽돌깨기', cardName:'벽돌깨기',      icon:'#i-brick',  cls:'g-rasp', cat:'action', desc:'5스테이지 · 아머 벽돌 · 낙하 아이템 4종', hud:['점수','최고','스테이지'] },
   blocks: { id:'blocks', name:'세라믹 블록 드롭',      short:'블록 드롭', bar:'블록드롭', cardName:'블록 드롭',     icon:'#i-blocks', cls:'g-cob',  cat:'puzzle', desc:'홀드 · 다음 3개 · 줄 삭제 스윕 · 콤보', hud:['점수','최고','레벨'] },
   memory: { id:'memory', name:'숫자·패턴 기억력',      short:'기억력',    bar:'기억력',   cardName:'기억력',        icon:'#i-memory', cls:'g-hon',  cat:'reflex', desc:'3×3 → 5×5 · 피버 콤보 ×2 · 힌트 1회', hud:['점수','최고','레벨'] },
@@ -1307,6 +1473,13 @@ function sfx(kind, opt){
     case 'hold': tone(500, 0.06, { type:'triangle', vol:0.045, f2:640 }); break;
     case 'swipe': tone(520, 0.05, { type:'triangle', vol:0.035, f2:640 }); break;
     case 'launch': tone(400, 0.08, { type:'triangle', vol:0.05, f2:700 }); break;
+    case 'marimba': { var mp = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98, 1760, 2093, 2349.32]; var mf = mp[Math.max(0, Math.min(mp.length - 1, opt.step || 0))]; tone(mf, 0.2, { type:'sine', vol:0.075, f2: mf * 1.004 }); tone(mf * 4, 0.05, { type:'sine', vol:0.022 }); tone(mf * 2, 0.09, { type:'triangle', vol:0.016, delay:0.012 }); break; }
+    case 'thock': { var tp = 150 + Math.min(8, opt.step || 0) * 16; if (opt.soft){ tone(tp, 0.04, { type:'triangle', vol:0.045, f2: tp * 0.8 }); noise(0.018, 0.025, 0, 2000); } else { noise(0.022, 0.06, 0, 2600); tone(tp, 0.055, { type:'triangle', vol:0.065, f2: tp * 0.72 }); tone(tp * 2.2, 0.03, { type:'square', vol:0.018, delay:0.012 }); } break; }
+    case 'shatter': noise(0.16, 0.09, 0, 2600); noise(0.12, 0.055, 0.03, 4200); tone(880, 0.09, { type:'triangle', vol:0.045, f2: 280 }); break;
+    case 'swap': tone(420, 0.16, { type:'sine', vol:0.05, f2: 880 }); tone(880, 0.14, { type:'triangle', vol:0.032, delay:0.08, f2: 520 }); break;
+    case 'clean': tone(700, 0.2, { type:'sine', vol:0.045, f2: 1500 }); noise(0.2, 0.04, 0, 1900); break;
+    case 'charge': [783.99, 1046.5, 1318.51].forEach(function(f, i){ tone(f, 0.13, { type:'triangle', vol:0.05, delay: i * 0.06 }); }); break;
+    case 'combo': [880, 1108.73, 1318.51].forEach(function(f, i){ tone(f, 0.12, { type:'sine', vol:0.045, delay: i * 0.045 }); }); break;
   }
 }
 function buzz(ms){ try{ if (navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
@@ -1777,7 +1950,7 @@ function recordPlay(game, score, detail, extra){
   var prev = data.best[game] || null;
   var cand = { score: Math.max(0, Math.round(score || 0)), at: Date.now() };
   var isNew = false;
-  if (game === 'g2048'){ cand.tile = extra.tile || 0; isNew = !prev || cand.score > prev.score; if (isNew) data.best[game] = cand; }
+  if (game === 'g2048'){ cand.tile = extra.tile || 0; if (extra.theme) cand.theme = extra.theme; if (extra.n) cand.n = extra.n; isNew = !prev || cand.score > prev.score; if (isNew) data.best[game] = cand; }
   else if (game === 'brick'){ cand.stage = extra.stage || 1; isNew = !prev || cand.score > prev.score; if (isNew) data.best[game] = cand; }
   else if (game === 'blocks'){ cand.level = extra.level || 1; cand.lines = extra.lines || 0; isNew = !prev || cand.score > prev.score; if (isNew) data.best[game] = cand; }
   else if (game === 'memory'){ cand.level = extra.level || 1; isNew = !prev || cand.level > prev.level || (cand.level === prev.level && cand.score > prev.score); if (isNew) data.best[game] = cand; }
@@ -1982,6 +2155,35 @@ function drawCard(){
     ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 2; ctx.stroke();
     ctx.fillStyle = '#FFFFFF'; ctx.font = '800 13px ' + MONO; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(String(i + 1), bpx, bpy + 1);
+    /* 2048 — 테마 · 보드 크기 · 최고 타일 배지 반영 (v2.2) */
+    if (id === 'g2048' && typeof g2048 !== 'undefined' && g2048.cardInfo){
+      var ci = g2048.cardInfo();
+      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = '#1E232B'; ctx.font = '800 30px ' + SANS;
+      ctx.fillText(GAMES[id].cardName, x + 96, y + 50);
+      ctx.fillStyle = '#5A6475'; ctx.font = '700 21px ' + SANS;
+      ctx.fillText(ci.themeName + ' · ' + ci.label, x + 96, y + 84);
+      ctx.fillStyle = has ? '#6A1487' : '#8A93A3'; ctx.font = has ? '800 32px ' + SANS : '700 26px ' + SANS;
+      ctx.fillText(has ? bt.value : '—', x + 96, y + 126);
+      if (has && ci.tile){
+        var bw = 74, bx = x + tileW - 18 - bw, by = y + (tileH - bw) / 2;
+        var pal = ci.pal[ci.tile] || ci.pal[4096] || ['#5A2BB8', '#0E6E8C', '#FFFFFF'];
+        if (pal.length >= 4) pal = [pal[0], pal[2], pal[3]];
+        var tg = ctx.createLinearGradient(bx, by, bx + bw, by + bw);
+        tg.addColorStop(0, pal[0]); tg.addColorStop(1, pal[1]);
+        rrect(ctx, bx, by, bw, bw, 16); ctx.fillStyle = tg; ctx.fill();
+        ctx.save(); rrect(ctx, bx, by, bw, bw, 16); ctx.clip();
+        ctx.fillStyle = 'rgba(255,255,255,0.32)'; ctx.fillRect(bx, by, bw, 5);
+        ctx.fillStyle = 'rgba(0,0,0,0.16)'; ctx.fillRect(bx, by + bw - 5, bw, 5);
+        ctx.restore();
+        ctx.fillStyle = pal[2]; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        var ts = String(ci.tile);
+        ctx.font = '800 ' + (ts.length >= 4 ? 20 : (ts.length === 3 ? 24 : 30)) + 'px ' + SANS;
+        ctx.fillText(ts, bx + bw / 2, by + bw / 2 - 1);
+        ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      }
+      continue;
+    }
     /* 이름 · 서브 */
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = '#1E232B'; ctx.font = '800 30px ' + SANS;
@@ -2174,27 +2376,50 @@ function updateHud(a, b, c){
 }
 
 /* ══════════════════════════════════════════════════════════════════
-   게임 1 · 2048 세라믹 슬라이드 v2 (슬라이드 보간 · 병합 젤리 팝 · 콤보 · 1회 되돌리기)
+   게임 1 · 2048 세라믹 슬라이드 v2.2 — 3D 보석·키캡·마카롱 테마 3종 · 3×3/4×4/5×5 보드
+   · 전술 아이템 4종(되돌리기 5스텝 · 해머 · 스왑 · 청소) · 콤보 체인 · 진화 단계 바 · ∞ 계속하기
    ══════════════════════════════════════════════════════════════════ */
 var g2048 = (function(){
   var N = 4;
+  var MAX_UNDO = 5;
+  var EVO = [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048];
+  var MODE_NAME = { 3:'스피드', 4:'클래식', 5:'메가' };
+  var THEMES = {
+    jewel:   { name:'로열 쥬얼' },
+    keycap:  { name:'기계식 키캡' },
+    macaron: { name:'파스텔 마카롱' }
+  };
+  var CARD_PAL = {"jewel":{"2":["#FBFCFE","#E6ECF6","#1B2230"],"4":["#E9EFF9","#CBD8EC","#152238"],"8":["#FFD9CC","#FFBDA5","#4A1E12"],"16":["#FFD5A6","#FFB765","#4A2400"],"32":["#DD2255","#B5123F","#FFFFFF"],"64":["#B01C56","#8A0F42","#FFFFFF"],"128":["#E8A800","#C98A00","#2E1C00"],"256":["#0A8058","#076649","#FFFFFF"],"512":["#1B5FD6","#1245A8","#FFFFFF"],"1024":["#6D28B8","#4E1790","#FFFFFF"],"2048":["#7A4E00","#4A2C00","#FFE08A"],"4096":["#6B21A8","#1E40AF","#0F766E","#FFFFFF"]},"keycap":{"2":["#F8F4E9","#ECE5D3","#2B2416"],"4":["#E6E4DD","#D2CFC5","#24211B"],"8":["#D2E4F4","#B3D0EC","#10283E"],"16":["#C9EEDC","#A6DFC6","#0E3324"],"32":["#FFE9A8","#FFD66B","#3D2A00"],"64":["#FFC9A8","#FFA878","#3E1C00"],"128":["#C93028","#A81E18","#FFFFFF"],"256":["#177773","#0F5C59","#FFFFFF"],"512":["#2C4A8A","#1E3568","#FFFFFF"],"1024":["#5B2A9B","#3F1C73","#FFFFFF"],"2048":["#F2C14E","#D89E1E","#2A1A00"],"4096":["#23252B","#15161A","#FFD86B"]},"macaron":{"2":["#FFF8EE","#F7EBD8","#4A3A24"],"4":["#FFE1E8","#FFC7D4","#4A1A26"],"8":["#FFE0CC","#FFC8A8","#4A2412"],"16":["#FFF6C2","#FFE98A","#453A00"],"32":["#DCEFC8","#C0E0A0","#26390E"],"64":["#D9DDF8","#B9C2F2","#1C2452"],"128":["#E8D9FA","#D2BAF5","#2E174E"],"256":["#7A4A34","#5E3322","#FFE9DC"],"512":["#9A5E20","#7C4812","#FFFFFF"],"1024":["#B03A6E","#8C2854","#FFFFFF"],"2048":["#F2C24E","#D89A1C","#3A2600"],"4096":["#3A2A22","#241813","#FFD86B"]}};
+
   var tiles = [];            /* {id, v, r, c, spawn, merged} */
   var nextId = 1;
-  var score = 0, over = false, won = false;
-  var snapshot = null;       /* {score, tiles} */
+  var score = 0, over = false, won = false, continued = false;
+  var undoStack = [];        /* 최대 5스텝 스냅샷 {score, tiles} */
+  var items = { hammer:1, swap:1, clean:1 };
+  var awarded = {};          /* 밀레스톤 충전 {512:true, 1024:true, 2048:true} */
+  var armed = null;          /* 'hammer' | 'swap' | null */
+  var swapFirst = null;      /* 스왑 첫 번째 타일 id */
+  var comboStreak = 0, comboShow = 0, moves = 0, bestMerge = 0, combos = 0, bestComboChain = 0;
+  var themeId = 'jewel';
   var domMap = {};           /* id → element */
   var elBoard = document.getElementById('board2048');
-  var active = false;
+  var elPane = document.getElementById('pane-g2048');
+  var evoEl = document.getElementById('evo2048');
+  var comboEl = document.getElementById('combo2048');
+  var modeRow = document.getElementById('t48Modes');
+  var themeRow = document.getElementById('t48Themes');
   var btnUndo = document.getElementById('btn2048Undo');
-  var moveStreak = 0, moves = 0, bestMerge = 0, combos = 0;
-
-  (function cells(){
-    var h = '';
-    for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) h += '<div class="cell4" style="--r:' + r + ';--c:' + c + '"></div>';
-    elBoard.innerHTML = h;
-  })();
+  var btnHammer = document.getElementById('btn2048Hammer');
+  var btnSwap = document.getElementById('btn2048Swap');
+  var btnClean = document.getElementById('btn2048Clean');
+  var cntUndo = document.getElementById('cnt2048Undo');
+  var cntHammer = document.getElementById('cnt2048Hammer');
+  var cntSwap = document.getElementById('cnt2048Swap');
+  var cntClean = document.getElementById('cnt2048Clean');
+  var active = false;
 
   function tileAt(r, c){ for (var i = 0; i < tiles.length; i++) if (tiles[i].r === r && tiles[i].c === c) return tiles[i]; return null; }
+  function tileById(id){ for (var i = 0; i < tiles.length; i++) if (tiles[i].id === id) return tiles[i]; return null; }
   function maxTile(){ var m = 0; for (var i = 0; i < tiles.length; i++) if (tiles[i].v > m) m = tiles[i].v; return m; }
   function bestScore(){ return data.best.g2048 ? data.best.g2048.score : 0; }
   function valueClass(v){ return v <= 2048 ? ('v' + v) : 'v2048 vbig'; }
@@ -2215,7 +2440,8 @@ var g2048 = (function(){
     return el;
   }
   function gridOf(){
-    var b = [[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+    var b = [];
+    for (var r = 0; r < N; r++){ var row = []; for (var c = 0; c < N; c++) row.push(0); b.push(row); }
     for (var i = 0; i < tiles.length; i++) b[tiles[i].r][tiles[i].c] = tiles[i].v;
     return b;
   }
@@ -2243,24 +2469,122 @@ var g2048 = (function(){
   function snapshotNow(){
     return { score: score, tiles: tiles.map(function(t){ return { id: t.id, v: t.v, r: t.r, c: t.c }; }) };
   }
+  function pushUndo(){
+    undoStack.push(snapshotNow());
+    if (undoStack.length > MAX_UNDO) undoStack.shift();
+  }
+  function buildCells(){
+    var h = '<span class="dirHint" aria-hidden="true"></span>';
+    for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) h += '<div class="cell4" style="--r:' + r + ';--c:' + c + '"></div>';
+    elBoard.innerHTML = h;
+    elBoard.setAttribute('data-n', String(N));
+  }
+  function buildEvo(){
+    var h = '';
+    for (var i = 0; i < EVO.length; i++) h += '<span class="evoStep" data-v="' + EVO[i] + '">' + EVO[i] + '</span>';
+    evoEl.innerHTML = h;
+  }
+  function renderEvo(){
+    var mx = maxTile(), nextSet = false, done = 0, nextV = 0;
+    for (var i = 0; i < evoEl.children.length; i++){
+      var el = evoEl.children[i]; var v = +el.getAttribute('data-v');
+      var isDone = mx >= v;
+      var isNext = !isDone && !nextSet;
+      if (isDone) done++;
+      if (isNext){ nextSet = true; nextV = v; }
+      el.className = 'evoStep' + (isDone ? ' done' : (isNext ? ' next' : ''));
+    }
+    return { done: done, next: nextV };
+  }
+  function renderCombo(val){
+    comboShow = val || 0;
+    if (comboShow >= 2){ comboEl.textContent = 'COMBO ×' + comboShow; comboEl.classList.add('show'); }
+    else comboEl.classList.remove('show');
+  }
+  function renderItems(){
+    cntUndo.textContent = String(undoStack.length);
+    cntHammer.textContent = String(items.hammer);
+    cntSwap.textContent = String(items.swap);
+    cntClean.textContent = String(items.clean);
+    btnUndo.disabled = over || undoStack.length === 0;
+    btnHammer.disabled = over || items.hammer <= 0;
+    btnSwap.disabled = over || items.swap <= 0;
+    btnClean.disabled = over || items.clean <= 0;
+    btnHammer.setAttribute('aria-pressed', armed === 'hammer' ? 'true' : 'false');
+    btnSwap.setAttribute('aria-pressed', armed === 'swap' ? 'true' : 'false');
+    elBoard.classList.toggle('arming', !!armed);
+  }
+  function syncChips(){
+    var mc = modeRow.querySelectorAll('.t48Chip');
+    for (var i = 0; i < mc.length; i++) mc[i].setAttribute('aria-pressed', (+mc[i].getAttribute('data-n') === N) ? 'true' : 'false');
+    var tc = themeRow.querySelectorAll('.t48Chip');
+    for (var j = 0; j < tc.length; j++) tc[j].setAttribute('aria-pressed', (tc[j].getAttribute('data-th') === themeId) ? 'true' : 'false');
+  }
   function refreshHud(){
     updateHud(score, Math.max(bestScore(), score), maxTile());
-    btnUndo.disabled = !snapshot || over;
+    renderItems();
+  }
+  function clearSel(){
+    var s = elBoard.querySelectorAll('.tile2048.sel');
+    for (var i = 0; i < s.length; i++) s[i].classList.remove('sel');
   }
   function newGame(){
-    tiles = []; domMap = {}; nextId = 1; score = 0; over = false; won = false; snapshot = null;
-    moveStreak = 0; moves = 0; bestMerge = 0; combos = 0;
+    tiles = []; domMap = {}; nextId = 1; score = 0; over = false; won = false; continued = false;
+    undoStack = []; items = { hammer:1, swap:1, clean:1 }; awarded = {}; armed = null; swapFirst = null;
+    comboStreak = 0; comboShow = 0; moves = 0; bestMerge = 0; combos = 0; bestComboChain = 0;
     var olds = elBoard.querySelectorAll('.tile2048');
     for (var i = 0; i < olds.length; i++) olds[i].remove();
     addRandom(); addRandom();
-    refreshHud();
+    renderCombo(0);
+    refreshHud(); renderEvo();
+  }
+  function setTheme(id, persist){
+    if (!THEMES[id]) id = 'jewel';
+    themeId = id;
+    elPane.setAttribute('data-t48', id);
+    syncChips();
+    if (persist) lsSet('ca_t48_theme', id);
+    if (typeof g2048 !== 'undefined' && typeof drawCard === 'function'){ try{ drawCard(); }catch(e){} }
+  }
+  function setMode(n, persist){
+    if ([3, 4, 5].indexOf(n) < 0 || n === N) return;
+    N = n;
+    buildCells();
+    newGame();
+    syncChips();
+    if (persist) lsSet('ca_t48_n', String(n));
+    toast(n + '×' + n + ' ' + MODE_NAME[n] + ' 보드로 새 게임!');
   }
   function screenCenter(el){
     var r = el.getBoundingClientRect();
     return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
   }
+  function cellCenter(r, c){
+    var br = elBoard.getBoundingClientRect();
+    var pad = 8, gap = 8;
+    var cell = (br.width - gap * (N + 1)) / N;
+    return { x: br.left + pad + c * (cell + gap) + cell / 2, y: br.top + pad + r * (cell + gap) + cell / 2 };
+  }
+  function removeTile(t, el, cls){
+    tiles = tiles.filter(function(x){ return x.id !== t.id; });
+    delete domMap[t.id];
+    if (el){
+      el.className = 'tile2048 ' + valueClass(t.v) + digitClass(t.v) + ' ' + cls;
+      (function(e){ setTimeout(function(){ if (e.parentNode) e.remove(); }, 320); })(el);
+    }
+  }
+  function endGame(){
+    over = true;
+    var res = recordPlay('g2048', score, '최대 타일 ' + maxTile() + (N !== 4 ? ' · ' + N + '×' + N + ' ' + MODE_NAME[N] : ''), { tile: maxTile(), theme: themeId, n: N });
+    sfx('over'); buzz([30, 40, 30]); FX.shake(2);
+    showModal({ badge: res.isNew ? '신기록 달성!' : '게임 오버', gold: res.isNew,
+      label:'더 이상 움직일 수 없어요 · 최대 타일 ' + maxTile() + ' · 최고 콤보 ×' + Math.max(1, bestComboChain, bestMerge),
+      title: fmt(score) + '점', delta: res.delta,
+      meta: '최고 ' + fmt(Math.max(bestScore(), score)) + '점', againText:'한 번 더!', onAgain: newGame });
+    refreshHud();
+  }
   function move(dir){
-    if (over || modal.open) return false;
+    if (over || modal.open || armed) return false;
     var before = snapshotNow();
     var dead = [], mergedHeads = [], moved = false, gained = 0, mergeCount = 0;
     for (var li = 0; li < N; li++){
@@ -2299,6 +2623,8 @@ var g2048 = (function(){
     }
     if (!moved) return false;
     moves++;
+    undoStack.push(before);
+    if (undoStack.length > MAX_UNDO) undoStack.shift();
     /* 이전 애니메이션 플래그 초기화 */
     for (var p = 0; p < tiles.length; p++){ tiles[p].spawn = false; tiles[p].merged = false; }
     /* 병합으로 사라진 타일: 모델에서 빼고, DOM은 합쳐질 칸까지 슬라이드 후 제거 */
@@ -2314,7 +2640,6 @@ var g2048 = (function(){
         (function(e){ setTimeout(function(){ if (e.parentNode) e.remove(); }, 190); })(el);
       }
     }
-    snapshot = before;
     score += gained;
     for (var hI = 0; hI < mergedHeads.length; hI++) mergedHeads[hI].merged = true;
     var nt = addRandom();
@@ -2322,94 +2647,323 @@ var g2048 = (function(){
       if (nt && tiles[q].id === nt.id) continue;
       paint(tiles[q]);
     }
-    /* 애니메이션 클래스 정리 */
     (function(ntRef, mh){
       setTimeout(function(){
         if (ntRef && domMap[ntRef.id]) domMap[ntRef.id].classList.remove('spawn');
         for (var i = 0; i < mh.length; i++){ var e = domMap[mh[i].id]; if (e) e.classList.remove('merged'); }
-      }, 300);
+      }, 380);
     })(nt, mergedHeads);
-    /* 점수 팝업 · 파티클 · 콤보 */
-    var pal = FX.palette();
-    for (var hJ = 0; hJ < mergedHeads.length; hJ++){
-      var hh = mergedHeads[hJ]; var hel = domMap[hh.id];
-      if (hel){
-        var pt = screenCenter(hel);
-        FX.popup(pt.x, pt.y - 4, '+' + hh.v, { tone:'acc', size:19 });
-        FX.burst(pt.x, pt.y, { n:9, colors:[pal.accFrom, pal.accTo, pal.gold], power:150, size:4, life:0.45, gravity:420 });
+
+    /* ── 밀레스톤 아이템 충전: 512 → 해머 +1 · 1024 → 해머 +1·스왑 +1 · 2048 → 해머 +1 ── */
+    var charged = [];
+    for (var mI = 0; mI < mergedHeads.length; mI++){
+      var mv = mergedHeads[mI].v;
+      if ((mv === 512 || mv === 1024 || mv === 2048) && !awarded[mv]){
+        awarded[mv] = true;
+        if (mv === 512){ items.hammer += 1; charged.push('해머 +1'); }
+        if (mv === 1024){ items.hammer += 1; items.swap += 1; charged.push('해머 +1 · 스왑 +1'); }
+        if (mv === 2048){ items.hammer += 1; charged.push('해머 +1'); }
       }
     }
-    if (mergeCount >= 2){
-      var bonus = 10 * (mergeCount - 1);
+
+    /* ── 콤보 체인 (연속 수 합체 + 한 수 다중 합체) ── */
+    if (mergeCount > 0) comboStreak++; else comboStreak = 0;
+    if (mergeCount > bestMerge) bestMerge = mergeCount;
+    if (comboStreak > bestComboChain) bestComboChain = comboStreak;
+    var dispCombo = Math.max(comboStreak, mergeCount);
+    var bonus = 0;
+    if (mergeCount >= 2 || comboStreak >= 2){
+      bonus = 10 * Math.max(0, mergeCount - 1) + (comboStreak >= 2 ? 10 * (comboStreak - 1) * Math.min(mergeCount, 3) : 0);
       score += bonus; combos++;
+    }
+    renderCombo(dispCombo);
+
+    /* ── JUICE: 점수 팝업 · 스파클 · 빛의 링 · 마림바 상승 음계 ── */
+    var pal = FX.palette();
+    var maxMerged = 0;
+    for (var hJ = 0; hJ < mergedHeads.length; hJ++){
+      var hh = mergedHeads[hJ]; var hel = domMap[hh.id];
+      if (hh.v > maxMerged) maxMerged = hh.v;
+      if (hel){
+        var pt = screenCenter(hel);
+        FX.popup(pt.x, pt.y - 4, '+' + hh.v, { tone:'acc', size: hh.v >= 128 ? 20 : 17 });
+        var big = hh.v >= 128;
+        FX.burst(pt.x, pt.y, { n: big ? 14 : 8, colors:[pal.accFrom, pal.accTo, pal.gold, '#FFFFFF'], power: big ? 190 : 140, size: big ? 4.5 : 3.5, life:0.5, gravity:460, shape: big ? 'star' : 'rect' });
+        if (big) FX.ring(pt.x, pt.y, { r0: 8, r1: 62, color: pal.gold, max: 0.48, w: 4.5 });
+        else FX.ring(pt.x, pt.y, { r0: 4, r1: 30, color: pal.accFrom, max: 0.3, w: 3 });
+        var exp = Math.log(hh.v) / Math.LN2;
+        var step = clamp(Math.round(hJ + Math.max(0, comboStreak - 1) + Math.max(0, (exp - 4) / 2)), 0, 11);
+        if (themeId === 'keycap') sfx('thock', { step: step }); else sfx('marimba', { step: step });
+      }
+    }
+    if (charged.length){
+      var brc = elBoard.getBoundingClientRect();
+      FX.popup(brc.left + brc.width / 2, brc.bottom - 32, '아이템 충전! ' + charged[0], { tone:'gold', size:16, rise:34 });
+      sfx('charge');
+      toast('밀레스톤 달성! ' + charged.join(' · ') + ' 충전');
+    }
+    if (mergeCount >= 2 || comboStreak >= 2){
       var br = elBoard.getBoundingClientRect();
-      FX.popup(br.left + br.width / 2, br.top + br.height * 0.42, 'COMBO ×' + mergeCount + ' +' + bonus, { tone:'gold', size:19, rise:40 });
-      FX.ring(br.left + br.width / 2, br.top + br.height / 2, { r1: br.width * 0.42, color: pal.gold, max: 0.45 });
+      FX.popup(br.left + br.width / 2, br.top + br.height * 0.52, 'COMBO ×' + dispCombo + ' +' + bonus, { tone:'gold', size: dispCombo >= 3 ? 21 : 18, rise:42 });
+      FX.ring(br.left + br.width / 2, br.top + br.height / 2, { r0: 12, r1: br.width * 0.46, color: pal.gold, max: 0.5, w: 5 });
+      sfx('combo');
       buzz([8, 24, 8]);
     }
-    if (mergeCount > bestMerge) bestMerge = mergeCount;
-    moveStreak = mergeCount ? moveStreak + 1 : 0;
-    if (mergeCount){ sfx('merge', { combo: moveStreak }); buzz(6); } else sfx('move');
+    if (!mergeCount){
+      if (themeId === 'keycap') sfx('thock', { step: 0, soft: true }); else sfx('move');
+    }
+    if (maxMerged >= 512) FX.shake(1);
+    if (mergeCount) buzz(6);
     refreshHud();
+    renderEvo();
     if (maxTile() >= 2048 && !won){
       won = true;
-      sfx('win'); buzz([20, 40, 20]); FX.shake(1);
-      showModal({ badge:'축하해요!', gold:true, label:'2048 달성! 계속 이어서 더 큰 타일에도 도전해 보세요.', title:'2048 달성!', delta:'최대 타일 ' + maxTile() + ' · +500 보너스', meta: fmt(score) + '점', againText:'계속하기', onAgain: function(){} });
+      score += 500;
+      refreshHud();
+      sfx('win'); buzz([20, 40, 20]); FX.shake(1); FX.confetti(110);
+      var brw = elBoard.getBoundingClientRect();
+      FX.popup(brw.left + brw.width / 2, brw.top + brw.height * 0.4, '2048 달성! +500', { tone:'gold', size:24, rise:44, max:1.2, strokeW:5 });
+      showModal({ badge:'축하해요!', gold:true, label:'2048 달성! ∞ 계속하기를 누르면 게임오버 없이 더 큰 타일에도 계속 도전할 수 있어요.', title:'2048 달성!', delta:'최대 타일 ' + maxTile() + ' · +500 보너스', meta: fmt(score) + '점', againText:'∞ 계속하기', onAgain: function(){ continued = true; if (!hasMoves()) endGame(); } });
       return true;
     }
-    if (!hasMoves()){
-      over = true;
-      var res = recordPlay('g2048', score, '최대 타일 ' + maxTile(), { tile: maxTile() });
-      sfx('over'); buzz([30, 40, 30]); FX.shake(2);
-      showModal({ badge: res.isNew ? '신기록 달성!' : '게임 오버', gold: res.isNew,
-        label:'더 이상 움직일 수 없어요 · 최대 타일 ' + maxTile() + ' · 최고 콤보 ×' + Math.max(1, bestMerge),
-        title: fmt(score) + '점', delta: res.delta,
-        meta: '최고 ' + fmt(Math.max(bestScore(), score)) + '점', againText:'한 번 더!', onAgain: newGame });
-      refreshHud();
-    }
+    if (!hasMoves()) endGame();
     return true;
   }
   function undo(){
-    if (!snapshot || over || modal.open) return;
-    var s = snapshot; snapshot = null;
+    if (!undoStack.length || over || modal.open) return;
+    var s = undoStack.pop();
+    if (armed){ armed = null; swapFirst = null; clearSel(); }
     tiles = s.tiles.map(function(t){ return { id: t.id, v: t.v, r: t.r, c: t.c, spawn:false, merged:false }; });
     score = s.score;
+    comboStreak = 0;
     var olds = elBoard.querySelectorAll('.tile2048');
     for (var i = 0; i < olds.length; i++) olds[i].remove();
     domMap = {};
     for (var j = 0; j < tiles.length; j++) paint(tiles[j]);
     sfx('click'); buzz(4);
-    FX.popup(elBoard.getBoundingClientRect().left + elBoard.getBoundingClientRect().width / 2, elBoard.getBoundingClientRect().top + 30, '되돌리기!', { tone:'ink', size:16, rise:28 });
-    refreshHud();
+    var br = elBoard.getBoundingClientRect();
+    FX.popup(br.left + br.width / 2, br.top + 34, '되돌리기! (남은 ' + undoStack.length + '스텝)', { tone:'ink', size:16, rise:28 });
+    renderCombo(0);
+    refreshHud(); renderEvo();
   }
-  /* ── 스와이프 ── */
+  function toggleArm(kind){
+    if (over || modal.open) return;
+    if (armed === kind){ armed = null; swapFirst = null; clearSel(); sfx('click'); renderItems(); return; }
+    if (kind === 'hammer' && items.hammer <= 0){ toast('해머가 없어요'); return; }
+    if (kind === 'swap' && items.swap <= 0){ toast('스왑이 없어요'); return; }
+    armed = kind; swapFirst = null; clearSel(); sfx('click'); renderItems();
+    toast(kind === 'hammer' ? '해머 장착 — 깨고 싶은 타일을 탭하세요' : '스왑 장착 — 바꿀 두 타일을 차례로 탭하세요');
+  }
+  function cancelArm(){
+    if (!armed){ swapFirst = null; return; }
+    armed = null; swapFirst = null; clearSel(); renderItems();
+  }
+  function doHammer(t){
+    if (items.hammer <= 0 || over || !t) return;
+    pushUndo();
+    var el = domMap[t.id]; var pt = el ? screenCenter(el) : null;
+    items.hammer--; armed = null; swapFirst = null; clearSel();
+    removeTile(t, el, 'shatter');
+    sfx('shatter'); buzz([6, 18, 6]); FX.shake(1);
+    if (pt){
+      var pal = FX.palette();
+      FX.burst(pt.x, pt.y, { n: 18, colors: [pal.accFrom, pal.accTo, pal.gold, '#FFFFFF', pal.danger], power: 250, size: 5.5, life: 0.55, gravity: 640 });
+      FX.ring(pt.x, pt.y, { r0: 6, r1: 58, color: pal.danger, max: 0.36, w: 4.5 });
+      FX.popup(pt.x, pt.y - 8, '해머!', { tone:'danger', size:17 });
+    }
+    refreshHud(); renderEvo();
+  }
+  function arcSwap(el, dx, dy, lift){
+    if (!el || !el.animate) return;
+    var len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var nx = -dy / len * lift, ny = dx / len * lift;
+    try{
+      el.animate([
+        { translate: '0px 0px' },
+        { translate: (dx * 0.5 + nx).toFixed(1) + 'px ' + (dy * 0.5 + ny).toFixed(1) + 'px', offset: 0.5 },
+        { translate: '0px 0px' }
+      ], { duration: 320, easing: 'cubic-bezier(.35,.05,.3,1)' });
+    }catch(e){}
+  }
+  function doSwap(a, b){
+    if (!a || !b || a.id === b.id || items.swap <= 0 || over) return;
+    pushUndo();
+    items.swap--; armed = null; swapFirst = null; clearSel();
+    var ra = a.r, ca = a.c;
+    var elA = domMap[a.id], elB = domMap[b.id];
+    var ctrA = elA ? screenCenter(elA) : null, ctrB = elB ? screenCenter(elB) : null;
+    a.r = b.r; a.c = b.c; b.r = ra; b.c = ca;
+    elBoard.classList.add('swapping');
+    if (ctrA && ctrB){
+      var dx = ctrB.x - ctrA.x, dy = ctrB.y - ctrA.y;
+      var lift = Math.sqrt(dx * dx + dy * dy) * 0.26;
+      arcSwap(elA, dx, dy, lift);
+      arcSwap(elB, -dx, -dy, lift);
+    }
+    paint(a); paint(b);
+    setTimeout(function(){ elBoard.classList.remove('swapping'); }, 380);
+    sfx('swap'); buzz(8);
+    if (ctrA && ctrB){
+      var mx = (ctrA.x + ctrB.x) / 2, my = (ctrA.y + ctrB.y) / 2;
+      FX.ring(mx, my, { r0: 8, r1: 70, color: FX.palette().accFrom, max: 0.42, w: 4 });
+      FX.popup(mx, my - 10, '스왑!', { tone:'acc', size:17 });
+    }
+    refreshHud(); renderEvo();
+  }
+  function doClean(){
+    if (items.clean <= 0 || over || modal.open) return;
+    var sorted = tiles.slice().sort(function(a, b){ return (a.v - b.v) || (a.r - b.r) || (a.c - b.c); });
+    if (sorted.length < 2) return;
+    pushUndo();
+    items.clean--; armed = null; swapFirst = null; clearSel();
+    var targets = sorted.slice(0, 2);
+    var pal = FX.palette();
+    for (var i = 0; i < targets.length; i++){
+      var t = targets[i]; var el = domMap[t.id]; var pt = el ? screenCenter(el) : null;
+      removeTile(t, el, 'sweep');
+      if (pt){
+        FX.burst(pt.x, pt.y, { n: 12, colors: [pal.ok, pal.accFrom, pal.accTo], power: 170, size: 4.5, life: 0.5, gravity: 380, shape: 'circ' });
+        FX.ring(pt.x, pt.y, { r0: 5, r1: 46, color: pal.ok, max: 0.38, w: 4 });
+      }
+    }
+    sfx('clean'); buzz([5, 15]);
+    var br = elBoard.getBoundingClientRect();
+    FX.popup(br.left + br.width / 2, br.top + br.height * 0.5, '청소! 최소 타일 2개 제거', { tone:'ok', size:16 });
+    refreshHud(); renderEvo();
+  }
+  function handleTap(e){
+    var el = e.target && e.target.closest ? e.target.closest('.tile2048') : null;
+    if (!el){ if (swapFirst != null){ swapFirst = null; clearSel(); } return; }
+    var id = +el.getAttribute('data-id');
+    var t = tileById(id); if (!t) return;
+    if (armed === 'hammer') doHammer(t);
+    else if (armed === 'swap'){
+      if (swapFirst == null){ swapFirst = id; el.classList.add('sel'); sfx('click'); }
+      else if (swapFirst === id){ swapFirst = null; clearSel(); }
+      else { doSwap(tileById(swapFirst), t); }
+    }
+  }
+
+  /* ── 스와이프 · 드래그 방향 피드백 · 아이템 탭 ── */
   var sx = 0, sy = 0, swiping = false;
+  function hintDir(dir){
+    elBoard.classList.remove('hint-left', 'hint-right', 'hint-up', 'hint-down');
+    if (dir) elBoard.classList.add('hint-' + dir);
+  }
   elBoard.addEventListener('pointerdown', function(e){
     if (over || modal.open) return;
     swiping = true; sx = e.clientX; sy = e.clientY;
   });
-  elBoard.addEventListener('pointerup', function(e){
-    if (!swiping) return; swiping = false;
+  elBoard.addEventListener('pointermove', function(e){
+    if (!swiping || armed) return;
     var dx = e.clientX - sx, dy = e.clientY - sy;
-    if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
+    hintDir(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+    elBoard.style.transform = 'translate(' + clamp(dx * 0.05, -5, 5).toFixed(1) + 'px,' + clamp(dy * 0.05, -5, 5).toFixed(1) + 'px)';
+  });
+  function endPointer(e, cancel){
+    if (!swiping) return; swiping = false;
+    elBoard.style.transform = '';
+    var dx = e.clientX - sx, dy = e.clientY - sy;
+    var dist = Math.max(Math.abs(dx), Math.abs(dy));
+    setTimeout(function(){ hintDir(null); }, 70);
+    if (!cancel && dist < 22){
+      if (armed === 'hammer' || armed === 'swap') handleTap(e);
+      return;
+    }
+    if (cancel || armed || dist < 22) return;
     if (Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? 'right' : 'left');
     else move(dy > 0 ? 'down' : 'up');
-  });
-  elBoard.addEventListener('pointercancel', function(){ swiping = false; });
+  }
+  elBoard.addEventListener('pointerup', function(e){ endPointer(e, false); });
+  elBoard.addEventListener('pointercancel', function(){ swiping = false; elBoard.style.transform = ''; hintDir(null); });
   elBoard.addEventListener('touchmove', function(e){ if (e.cancelable) e.preventDefault(); }, { passive:false });
+
   document.getElementById('pad2048').addEventListener('click', function(e){
     var b = e.target && e.target.closest ? e.target.closest('[data-dir]') : null;
     if (!b) return;
     move(b.getAttribute('data-dir'));
   });
   document.getElementById('btn2048New').addEventListener('click', function(){ if (modal.open) return; sfx('click'); newGame(); toast('새 게임을 시작했어요'); });
-  document.getElementById('btn2048Undo').addEventListener('click', undo);
+  btnUndo.addEventListener('click', undo);
+  btnHammer.addEventListener('click', function(){ toggleArm('hammer'); });
+  btnSwap.addEventListener('click', function(){ toggleArm('swap'); });
+  btnClean.addEventListener('click', function(){ sfx('click'); doClean(); });
+  modeRow.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('[data-n]') : null;
+    if (!b) return;
+    sfx('click'); setMode(+b.getAttribute('data-n'), true);
+  });
+  themeRow.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('[data-th]') : null;
+    if (!b) return;
+    sfx('click'); setTheme(b.getAttribute('data-th'), true);
+    toast(THEMES[themeId].name + ' 테마 적용!');
+  });
 
+  /* ── 카드용 정보 ── */
+  function cardInfo(){
+    var b = data.best.g2048;
+    var th = (b && THEMES[b.theme]) ? b.theme : themeId;
+    var n = (b && (b.n === 3 || b.n === 4 || b.n === 5)) ? b.n : N;
+    var tile = (b && b.tile) ? b.tile : 0;
+    return { theme: th, themeName: THEMES[th].name, n: n, label: n + '×' + n + ' ' + MODE_NAME[n], tile: tile, hasRecord: !!(b && b.score > 0), pal: CARD_PAL[th] };
+  }
+  function debug(){
+    var ev = renderEvo();
+    return {
+      board: gridOf(), tiles: tiles.map(function(t){ return { v: t.v, r: t.r, c: t.c }; }), score: score, over: over, won: won,
+      undoAvailable: undoStack.length > 0, maxTile: maxTile(), count: tiles.length, moves: moves,
+      streak: comboStreak, bestMerge: bestMerge, combos: combos, bestComboChain: bestComboChain,
+      n: N, theme: themeId, themeName: THEMES[themeId].name, modeName: MODE_NAME[N],
+      undoSteps: undoStack.length, items: { hammer: items.hammer, swap: items.swap, clean: items.clean },
+      armed: armed, swapFirst: swapFirst, comboStreak: comboStreak, comboShow: comboShow,
+      comboBadge: comboEl.classList.contains('show'), comboText: comboEl.textContent,
+      evoSteps: evoEl.children.length, evoDone: ev.done, evoNext: ev.next,
+      awarded: Object.keys(awarded), continued: continued
+    };
+  }
+  var _test = {
+    setBoard: function(cfg){
+      var grid = cfg.grid || [];
+      var nn = cfg.n || grid.length;
+      if (nn !== N){ N = nn; buildCells(); }
+      else if (elBoard.getAttribute('data-n') !== String(N)){ buildCells(); }
+      var olds = elBoard.querySelectorAll('.tile2048');
+      for (var oi = 0; oi < olds.length; oi++) olds[oi].remove();
+      tiles = []; domMap = {}; nextId = 1;
+      score = cfg.score || 0; over = false; won = !!cfg.won; continued = !!cfg.continued;
+      undoStack = []; armed = null; swapFirst = null;
+      comboStreak = cfg.comboStreak || 0; comboShow = 0; moves = cfg.moves || 0; bestMerge = 0; combos = 0; bestComboChain = 0;
+      awarded = cfg.awarded || {};
+      items = cfg.items ? { hammer: cfg.items.hammer || 0, swap: cfg.items.swap || 0, clean: cfg.items.clean || 0 } : { hammer: 1, swap: 1, clean: 1 };
+      for (var r = 0; r < grid.length; r++) for (var c = 0; c < grid[r].length; c++){
+        var v = grid[r][c];
+        if (v > 0) tiles.push({ id: nextId++, v: v, r: r, c: c, spawn: false, merged: false });
+      }
+      for (var k = 0; k < tiles.length; k++) paint(tiles[k]);
+      syncChips();
+      renderCombo(0);
+      refreshHud(); renderEvo();
+      return debug();
+    },
+    cell: function(r, c){ return cellCenter(r, c); },
+    tileIdAt: function(r, c){ var t = tileAt(r, c); return t ? t.id : 0; }
+  };
+
+  /* ── 초기화 (읽기 전용 — 저장값 쓰기 0) ── */
+  buildEvo();
+  var _th = lsGet('ca_t48_theme'); if (THEMES[_th]) themeId = _th;
+  var _nn = parseInt(lsGet('ca_t48_n'), 10); if (_nn === 3 || _nn === 4 || _nn === 5) N = _nn;
+  elPane.setAttribute('data-t48', themeId);
+  buildCells();
+  syncChips();
   newGame();
+
   return {
-    move: move, undo: undo, newGame: newGame, refreshHud: refreshHud,
-    setActive: function(on){ active = !!on; if (on) refreshHud(); },
-    debug: function(){ return { board: gridOf(), tiles: tiles.map(function(t){ return { v:t.v, r:t.r, c:t.c }; }), score: score, over: over, won: won, undoAvailable: !!snapshot, maxTile: maxTile(), count: tiles.length, moves: moves, streak: moveStreak, bestMerge: bestMerge, combos: combos }; }
+    move: move, undo: undo, newGame: newGame, refreshHud: refreshHud, cancelArm: cancelArm, cardInfo: cardInfo,
+    setActive: function(on){ active = !!on; if (on){ refreshHud(); renderEvo(); } },
+    debug: debug, _test: _test
   };
 })();
 gameHooks.g2048 = g2048;
@@ -4825,6 +5379,7 @@ document.addEventListener('keydown', function(e){
     var map = { ArrowLeft:'left', ArrowRight:'right', ArrowUp:'up', ArrowDown:'down', a:'left', d:'right', w:'up', s:'down' };
     var dir = map[key];
     if (dir){ e.preventDefault(); if (!e.repeat) g2048.move(dir); }
+    else if (key === 'Escape'){ g2048.cancelArm(); }
   } else if (state.game === 'brick'){
     if (key === 'ArrowLeft' || key === 'a'){ e.preventDefault(); brick._state.keyL = true; }
     else if (key === 'ArrowRight' || key === 'd'){ e.preventDefault(); brick._state.keyR = true; }
@@ -4895,6 +5450,8 @@ window.__caTest = {
   setAccent: function(id){ applyAccent(id, false); },
   brickCapsule: function(kind){ return brick._test.dropCapsuleAtPaddle(kind); },
   popSpawn: function(type){ return pop._test.spawnType(type); },
+  t48: g2048._test,
+  t48CardInfo: function(){ return g2048.cardInfo(); },
   dateSeed: function(){ return daySeed('ca-quest-' + todayStr()); }
 };
 
