@@ -1918,17 +1918,25 @@ function drawRotorObj(r, S){
 function drawWindmillObj(wm, S){
   var ang = wm.spd * clock + wm.ph, arms = wm.arms || 4, hubR = wm.hubR || 2.6;
   groundShadow(wm.cx, wm.cy, wm.len * 0.5, 0.12, 0.45);
-  /* 지면 회전 날개 (물리 충돌과 동일) */
+  /* 지면 회전 날개 (물리 충돌과 동일 · 타워 돛과 같은 목재 돛대로 통일) */
   for (var k = 0; k < arms; k++){
     var a = ang + k * TAU / arms, ca = Math.cos(a), sa = Math.sin(a);
     var ax = wm.cx + ca * hubR, ay = wm.cy + sa * hubR;
     var bx = wm.cx + ca * wm.len, by = wm.cy + sa * wm.len;
     var nx = -(by - ay), ny = (bx - ax), L = Math.sqrt(nx * nx + ny * ny) || 1; nx = nx / L * wm.th; ny = ny / L * wm.th;
     var pts = [[ax + nx, ay + ny], [bx + nx, by + ny], [bx - nx, by - ny], [ax - nx, ay - ny]];
-    drawPrism(pts, 0, 2.2, { topA:S.rotorA, topB:S.rotorB, sideA:S.rotorB, sideB:S.rotorA, hi:'rgba(255,255,255,0.85)', edge:S.wallEdge });
-    drawCyl(bx, by, wm.th * 0.72, 2.4, { topA:S.rotorTip, topB:S.rotorTip, sideA:S.rotorTip, sideB:'rgba(0,0,0,0.35)' });
+    ctx.save(); ctx.globalAlpha = 0.22;
+    pathPoly(ctx, projPoly([[ax + nx * 1.1 + 0.3, ay + ny * 1.1 + 0.4], [bx + nx * 1.1 + 0.3, by + ny * 1.1 + 0.4], [bx - nx * 1.1 + 0.3, by - ny * 1.1 + 0.4], [ax - nx * 1.1 + 0.3, ay - ny * 1.1 + 0.4]], 0));
+    ctx.fillStyle = '#04100A'; ctx.fill(); ctx.restore();
+    drawPrism(pts, 0, 2.0, { topA:'#FFFCF2', topB:'#EFE4CD', sideA:'#E2D5B8', sideB:'#C9B894', hi:'rgba(255,255,255,0.9)', edge:'rgba(95,74,42,0.55)' });
+    /* 돛 격자 (물리 판과 같은 면 위) */
+    var g1 = pj(wm.cx + ca * (hubR + (wm.len - hubR) * 0.45), wm.cy + sa * (hubR + (wm.len - hubR) * 0.45), 2.0);
+    var g2 = pj(wm.cx + ca * (hubR + (wm.len - hubR) * 0.8), wm.cy + sa * (hubR + (wm.len - hubR) * 0.8), 2.0);
+    ctx.save(); ctx.strokeStyle = 'rgba(138,90,52,0.55)'; ctx.lineWidth = 0.3; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(g1[0], g1[1]); ctx.lineTo(g2[0], g2[1]); ctx.stroke(); ctx.restore();
+    drawCyl(bx, by, wm.th * 0.62, 2.15, { topA:S.pinHi, topB:S.pin, sideA:S.pin, sideB:'rgba(80,50,10,0.6)' });
   }
-  drawCyl(wm.cx, wm.cy, hubR, 3.0, { topA:S.pinHi, topB:S.pin, sideA:S.pin, sideB:'rgba(80,50,10,0.6)', edge:'rgba(60,40,10,0.55)' });
+  drawCyl(wm.cx, wm.cy, hubR, 2.9, { topA:S.pinHi, topB:S.pin, sideA:S.pin, sideB:'rgba(80,50,10,0.6)', edge:'rgba(60,40,10,0.55)' });
   if (CAM.mode === 'top') return;
   /* 입체 풍차 타워 + 회전 돛 (화면 빌보드) */
   var base = pj(wm.cx, wm.cy, 0), topP = pj(wm.cx, wm.cy, 14.5), sailP = pj(wm.cx, wm.cy, 10.6);
@@ -2820,7 +2828,10 @@ function switchTab(name, silent){
   try{ sessionStorage.setItem('mg_tab', name); }catch(e){}
   if (name === 'map') renderMap();
   if (name === 'card') renderScorecard();
-  if (name === 'play'){ resizeCanvas(); drawFrame(); }
+  if (name === 'play'){
+    try{ window.scrollTo(0, 0); }catch(e){}
+    resizeCanvas(); drawFrame();
+  }
 }
 
 function totalStars(){ var t = 0; for (var k in bests) if (bests.hasOwnProperty(k)) t += bests[k].st; return t; }
