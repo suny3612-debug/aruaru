@@ -1,0 +1,26 @@
+{
+ "name": "슈퍼 세라믹 점프 러너 — 3월드 9스테이지 — ARUARU",
+ "short_name": "세라믹 점프 러너",
+ "description": "세라믹 모찌의 토이 디오라마 횡스크롤 플랫포머. 초원 언덕·구름 하늘·별빛 성 3월드 9스테이지, 물음표 블록·별 무적·자석 파워업, 적 밟기 콤보·킹 블록 보스, 스테이지별 별 3개(총 27개)와 1080×1350 자랑 카드 PNG. 로그인·설치 없이 무료.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "theme_color": "#E8ECF2",
+ "background_color": "#E8ECF2",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
