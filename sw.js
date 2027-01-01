@@ -1,9 +1,9 @@
-/* ARUARU 무료 웹툴 28종 — 포털 전용 Service Worker (GitHub Pages /aruaru/ 루트 · aruaru-portal-v4 · 2027-01-01)
+/* ARUARU 무료 웹툴 30종 + 3D 아케이드 21게임 — 포털 전용 Service Worker (GitHub Pages /aruaru/ 루트 · aruaru-portal-v5 · 2027-01-01)
    · HTML(문서·navigate·?src= 쿼리)은 항상 network-first(cache:'no-store') — 4초 타임아웃 후 오프라인일 때만 캐시 fallback
    · 포털 자체 리소스(./, index.html, manifest, icon-*, apple-touch-icon, og/portal.png)만 캐시/제어
    · 하위 앱(/aruaru/<app>/ …)·그 밖의 경로 요청은 respondWith 하지 않고 브라우저 네트워크로 패스스루
      → 각 앱의 독립 스코프 SW(aruaru-<app>-v1)와 충돌하지 않음 */
-const CACHE = 'aruaru-portal-v4';
+const CACHE = 'aruaru-portal-v5';
 const BASE = new URL('./', self.location.href).pathname; /* 예: /aruaru/ */
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './og/portal.png'];
 const OWN = [BASE, BASE + 'index.html', BASE + 'manifest.webmanifest', BASE + 'icon-192.png', BASE + 'icon-512.png', BASE + 'apple-touch-icon.png', BASE + 'og/portal.png'];

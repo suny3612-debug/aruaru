@@ -5,32 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#E8ECF2" id="metaTheme">
-<title>ARUARU — 무료 웹툴 30종 컬렉션</title>
-<meta name="description" content="로그인·설치·광고 없이 100% 무료. 업무·문서 9종, 돈·비즈니스 7종, 건강·가족 4종, 스타일·여행 6종, 소리·게임 4종 — 무료 웹툴 30종을 한눈에. 모든 계산과 이미지 처리는 내 기기 안에서만.">
+<title>ARUARU — 무료 웹툴 30종 + 3D 아케이드 21게임 컬렉션</title>
+<meta name="description" content="로그인·설치·광고 없이 100% 무료. 업무·문서 9종, 돈·비즈니스 7종, 건강·가족 4종, 스타일·여행 6종, 소리·게임 6종 — 무료 웹툴 30종 + 3D 아케이드 21게임(아케이드 월드 21 · 세라믹 당구 클럽 v2)을 한눈에. 모든 계산과 이미지 처리는 내 기기 안에서만.">
 <link rel="canonical" href="https://suny3612-debug.github.io/aruaru/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ARUARU">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="ARUARU 무료 웹툴 30종 컬렉션">
-<meta property="og:description" content="로그인 0 · 설치 무료 · 서버 전송 0%. 업무·문서 9종 + 돈·비즈니스 7종 + 건강·가족 4종 + 스타일·여행 6종 + 소리·게임 4종을 한눈에.">
+<meta property="og:title" content="ARUARU — 무료 웹툴 30종 + 3D 아케이드 21게임">
+<meta property="og:description" content="로그인 0 · 설치 무료 · 서버 전송 0%. 무료 웹툴 30종 + 3D 아케이드 21게임(아케이드 월드 21 · 보너스 #21 세라믹 당구 클럽 v2)을 한눈에.">
 <meta property="og:url" content="https://suny3612-debug.github.io/aruaru/">
 <meta property="og:image" content="https://suny3612-debug.github.io/aruaru/og/portal.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ARUARU 무료 웹툴 30종 컬렉션 — 업무·문서 9, 돈·비즈니스 7, 건강·가족 4, 스타일·여행 6, 소리·게임 4">
+<meta property="og:image:alt" content="ARUARU 무료 웹툴 30종 + 3D 아케이드 21게임 — 로그인·설치 0">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ARUARU 무료 웹툴 30종 컬렉션">
-<meta name="twitter:description" content="로그인 0 · 설치 무료 · 서버 전송 0%. 무료 웹툴 30종을 한눈에.">
+<meta name="twitter:title" content="ARUARU — 무료 웹툴 30종 + 3D 아케이드 21게임">
+<meta name="twitter:description" content="로그인 0 · 설치 무료 · 서버 전송 0%. 무료 웹툴 30종 + 3D 아케이드 21게임을 한눈에.">
 <meta name="twitter:image" content="https://suny3612-debug.github.io/aruaru/og/portal.png">
-<meta name="twitter:image:alt" content="ARUARU 무료 웹툴 30종 컬렉션">
+<meta name="twitter:image:alt" content="ARUARU 무료 웹툴 30종 + 3D 아케이드 21게임">
 <link rel="icon" type="image/png" href="./icon-192.png">
 <!-- ARUARU_PWA_HEAD -->
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="ARUARU 30종">
+<meta name="apple-mobile-web-app-title" content="ARUARU 32종">
 <meta name="mobile-web-app-capable" content="yes">
 <!-- /ARUARU_PWA_HEAD -->
 <script>
@@ -45,7 +45,7 @@
 </script>
 <style>
 /* ==================================================================
-   ARUARU — 무료 웹툴 30종 마스터 쇼케이스 포털 (GitHub Pages)
+   ARUARU — 무료 웹툴 30종 + 3D 아케이드 21게임 마스터 쇼케이스 포털 (GitHub Pages) · v5 (32종)
    Cool Ceramic Neumorphism + Royal Navy · Sapphire (2027-01-01)
    — 라이트: 쿨 포슬린 세라믹 #E8ECF2 · 카드 #EDF0F5 · 잉크 #1E232B
    — 다크:   딥 세라믹 #1E2128 · 카드 #232730 · 잉크 #F1F3F7
@@ -211,6 +211,71 @@ h1 em { font-style: normal; color: var(--accent-ink); }
 .artTile img { width: 100%; height: 100%; display: block; object-fit: cover; }
 @media (max-width: 1150px) { .heroArt { display: none; } }
 
+/* ── 카드 태그 (카테고리 + 핫 배지) ─────────────────────── */
+.cardTags { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+.hotBadge {
+  display: inline-flex; align-items: center; height: 25px; padding: 0 9px; border-radius: 999px;
+  background: #1D2333; color: #FFD98A; font-size: 11px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap;
+}
+
+/* ── 피처드 배너 — ARUARU 아케이드 월드 21 (21 / 21 LIVE) ── */
+.featured { margin: 14px 0 2px; }
+.featCard {
+  position: relative; overflow: hidden; display: flex; align-items: center; gap: 18px; justify-content: space-between;
+  padding: 20px 22px; border-radius: 26px; color: #F3F6FB;
+  background: linear-gradient(135deg, #1B2236 0%, #111624 55%, #2A1230 100%);
+  border: 1px solid rgba(255,255,255,.10);
+  box-shadow: 0 18px 34px -20px rgba(6,10,20,.70), var(--neu-out-sm);
+}
+.featCard::before {
+  content: ""; position: absolute; left: -40px; top: -70px; width: 240px; height: 240px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(230,57,86,.42), rgba(230,57,86,0) 70%); pointer-events: none;
+}
+.featCard::after {
+  content: ""; position: absolute; right: -60px; bottom: -90px; width: 280px; height: 240px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(12,140,233,.40), rgba(12,140,233,0) 70%); pointer-events: none;
+}
+.featMain { position: relative; z-index: 1; min-width: 0; flex: 1; }
+.featEyebrow { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: .12em; color: #FFD98A; margin: 0 0 8px; }
+.featEyebrow i { width: 7px; height: 7px; border-radius: 50%; background: linear-gradient(135deg, #FF6A86, #F2456A); flex: none; }
+.featTitle { margin: 0 0 6px; font-size: clamp(19px, 2.6vw, 26px); line-height: 1.18; letter-spacing: -.035em; font-weight: 800; color: #FFFFFF; word-break: keep-all; }
+.featTitle a { color: inherit; }
+.featDesc { margin: 0; font-size: 13px; line-height: 1.62; color: #C9D3E6; max-width: 640px; word-break: keep-all; }
+.featDesc strong { color: #FFE3A6; font-weight: 800; }
+.featBtns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.featBtn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px; padding: 0 16px;
+  border-radius: 999px; font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap;
+  background: rgba(255,255,255,.10); color: #F3F6FB; border: 1px solid rgba(255,255,255,.22);
+  transition: transform .16s ease, background .16s ease;
+}
+.featBtn.primary { background: linear-gradient(135deg, #FF6A86, #E63956); color: #1F0509; border-color: transparent; box-shadow: 0 10px 20px -12px rgba(230,57,86,.85); }
+.featBtn:active { transform: scale(.98); }
+.featBtn svg { width: 15px; height: 15px; flex: none; }
+.featArt { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, 54px); gap: 8px; flex: none; }
+.featArt span { display: block; width: 54px; height: 54px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,.22); box-shadow: 0 8px 18px -10px rgba(0,0,0,.8); background: rgba(255,255,255,.08); }
+.featArt span img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.featArt span:nth-child(2) { transform: translateY(-6px); }
+.featArt span:nth-child(3) { transform: translateY(4px); }
+.featArt span:nth-child(6) { transform: translateY(-5px); }
+.featArt span:nth-child(7) { transform: translateY(4px); }
+@media (max-width: 899px) { .featArt { display: none; } }
+.featMore { margin-top: 10px; border-radius: 20px; background: var(--surface-grad); border: 1px solid var(--edge-hi); box-shadow: var(--neu-out-xs); overflow: hidden; }
+.featMore summary { cursor: pointer; list-style: none; padding: 12px 16px; font-size: 13px; font-weight: 800; letter-spacing: -.01em; color: var(--accent-ink); }
+.featMore summary::-webkit-details-marker { display: none; }
+.featMore summary::before { content: "▸ "; }
+.featMore[open] summary::before { content: "▾ "; }
+.featList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 12px 14px; }
+.featList li { min-width: 0; }
+.featGo { display: flex; flex-direction: column; gap: 1px; min-width: 0; padding: 9px 12px; border-radius: 14px; background: var(--bg); box-shadow: var(--neu-in-sm); color: var(--ink); }
+.featGo b { font-size: 12.5px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+.featGo span { font-size: 11.5px; line-height: 1.45; color: var(--ink2); word-break: keep-all; }
+.featGo:active { transform: scale(.99); }
+@media (max-width: 640px) {
+  .featCard { padding: 16px 16px 15px; border-radius: 22px; }
+  .featList { grid-template-columns: 1fr; }
+}
+
 /* ── 스티키 툴바 (검색 + 카테고리 칩) ───────────────────── */
 .toolbar {
   position: sticky; top: 0; z-index: 40;
@@ -266,7 +331,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
 }
 .resetBtn:active { box-shadow: var(--neu-in-sm); }
 
-/* ── 30종 카드 그리드 ───────────────────────────────────── */
+/* ── 32종 카드 그리드 ───────────────────────────────────── */
 .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
 .cell { min-width: 0; }
 .cell[hidden] { display: none; }
@@ -437,7 +502,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
   <header class="topbar">
     <a class="brand" href="./" aria-label="ARUARU 홈">
       <span class="brandMark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.4 19 12 5.1 18.6 19h-3.2l-1.1-2.4H9.7L8.6 19H5.4zm6.6-4.9 1.1-2.5 1.1 2.5h-2.2z" fill="currentColor"/></svg></span>
-      <span class="brandTxt">ARUARU<small>FREE WEB TOOLS · 30</small></span>
+      <span class="brandTxt">ARUARU<small>FREE WEB TOOLS · 32</small></span>
     </a>
     <div class="topActions">
       <button class="iconBtn" id="themeToggle" type="button" aria-label="다크 모드로 전환" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.3 8.3 0 1 0 10.5 10.5z"/></svg></button>
@@ -453,14 +518,14 @@ h1 em { font-style: normal; color: var(--accent-ink); }
       <a class="chanTop" href="https://www.instagram.com/suny3612/" target="_blank" rel="noopener" aria-label="ARUARU Instagram">Instagram</a>
       <a class="chanTop" href="https://www.threads.com/@suny3612" target="_blank" rel="noopener" aria-label="ARUARU Threads">Threads</a>
     </nav>
-    <span class="topNote">GITHUB PAGES · 30 APPS</span>
+    <span class="topNote">GITHUB PAGES · 32 APPS</span>
   </div>
 
   <section class="hero" aria-labelledby="heroTitle">
     <div class="heroCard">
       <p class="eyebrow"><i aria-hidden="true"></i>ARUARU MASTER SHOWCASE · 2027</p>
-      <h1 id="heroTitle">무료 웹툴 <em>30종</em> 컬렉션</h1>
-      <p class="lead">업무·문서부터 돈·건강·스타일·미니게임까지 — 설치도 회원가입도 없이 브라우저에서 바로 쓰고, <strong>모든 계산과 이미지 처리는 내 기기 안에서만</strong> 이뤄집니다.</p>
+      <h1 id="heroTitle">무료 웹툴 <em>30종</em> + 3D 아케이드 21게임</h1>
+      <p class="lead"><strong>ARUARU 아케이드 월드 21</strong>(21 / 21 LIVE)과 <strong>세라믹 당구 클럽 v2</strong>까지 — 업무·문서부터 돈·건강·스타일·미니게임까지 설치도 회원가입도 없이 브라우저에서 바로 쓰고, <strong>모든 계산과 이미지 처리는 내 기기 안에서만</strong> 이뤄집니다.</p>
       <ul class="badges" aria-label="이용 안내">
         <li class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>로그인 0</li>
         <li class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M8.5 10.5 12 14l3.5-3.5"/><path d="M5 19h14"/></svg>설치 무료</li>
@@ -477,10 +542,65 @@ h1 em { font-style: normal; color: var(--accent-ink); }
           <span class="artTile"><img src="./family-book/icon-192.png" width="52" height="52" alt=""></span>
           <span class="artTile"><img src="./wardrobe-stylist/icon-192.png" width="52" height="52" alt=""></span>
           <span class="artTile"><img src="./pinball-pick/icon-192.png" width="52" height="52" alt=""></span>
+          <span class="artTile"><img src="./arcade-world/icon-192.png" width="52" height="52" alt=""></span>
+          <span class="artTile"><img src="./billiards-club/icon-192.png" width="52" height="52" alt=""></span>
+          <span class="artTile"><img src="./mini-golf/icon-192.png" width="52" height="52" alt=""></span>
+          <span class="artTile"><img src="./id-watermark/icon-192.png" width="52" height="52" alt=""></span>
           <span class="artTile"><img src="./ceramic-arcade/icon-192.png" width="52" height="52" alt=""></span>
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- ══════════ 피처드 배너 · ARUARU 아케이드 월드 21 (21 / 21 LIVE) ══════════ -->
+  <section class="featured" aria-labelledby="featTitle">
+    <div class="featCard">
+      <div class="featMain">
+        <p class="featEyebrow"><i aria-hidden="true"></i>FEATURED · 21 / 21 LIVE · 3D 아케이드 월드</p>
+        <h2 class="featTitle" id="featTitle"><a href="./arcade-world/">ARUARU 아케이드 월드 21 — 세라믹 콘솔 허브</a></h2>
+        <p class="featDesc">2048 v2.2 · 원탭 미니골프 v2(45코스) · 리듬 팩토리 v3 · 별빛 우주선 슈터 v2 · 세라믹 볼링 v2 · <strong>보너스 #21 세라믹 당구 클럽 v2</strong>까지 — 21종 전부 로그인·설치 없이 바로 플레이!</p>
+        <div class="featBtns">
+          <a class="featBtn primary" href="./arcade-world/">콘솔 허브 열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></a>
+          <a class="featBtn" href="./billiards-club/">세라믹 당구 클럽 v2</a>
+        </div>
+      </div>
+      <div class="featArt" aria-hidden="true">
+        <span><img src="./arcade-world/icon-192.png" width="54" height="54" alt=""></span>
+        <span><img src="./billiards-club/icon-192.png" width="54" height="54" alt=""></span>
+        <span><img src="./mini-golf/icon-192.png" width="54" height="54" alt=""></span>
+        <span><img src="./ceramic-arcade/icon-192.png" width="54" height="54" alt=""></span>
+        <span><img src="./arcade-bowling/icon-192.png" width="54" height="54" alt=""></span>
+        <span><img src="./arcade-rhythm/icon-192.png" width="54" height="54" alt=""></span>
+        <span><img src="./arcade-shooter/icon-192.png" width="54" height="54" alt=""></span>
+        <span><img src="./arcade-water/icon-192.png" width="54" height="54" alt=""></span>
+      </div>
+    </div>
+    <details class="featMore">
+      <summary>아케이드 월드 21종 바로가기 — 21 / 21 LIVE 전체 목록</summary>
+      <ul class="featList">
+          <li><a class="featGo" href="./ceramic-arcade/?game=g2048"><b>#1 2048 v2.2</b><span>보석·키캡·마카롱 3테마 · 3보드 · 전술 아이템 4종</span></a></li>
+          <li><a class="featGo" href="./ceramic-arcade/?game=brick"><b>#2 벽돌깨기</b><span>5스테이지 · 아머 벽돌 · 캡슐 4종</span></a></li>
+          <li><a class="featGo" href="./ceramic-arcade/?game=blocks"><b>#3 블록 드롭</b><span>홀드 · 다음 3개 · 줄 삭제 스윕</span></a></li>
+          <li><a class="featGo" href="./ceramic-arcade/?game=memory"><b>#4 숫자·패턴 기억력</b><span>3×3 → 5×5 · 피버 콤보 ×2</span></a></li>
+          <li><a class="featGo" href="./ceramic-arcade/?game=snake"><b>#5 세라믹 스네이크</b><span>황금 사과 ×2 피버 · 콤보 배수</span></a></li>
+          <li><a class="featGo" href="./ceramic-arcade/?game=mines"><b>#6 지뢰찾기</b><span>9×9 · 11×11 · 열기↔깃발 모드</span></a></li>
+          <li><a class="featGo" href="./ceramic-arcade/?game=pop"><b>#7 세라믹 팝</b><span>30초 두더지 · 골든 +30 · 폭탄 -20</span></a></li>
+          <li><a class="featGo" href="./ceramic-arcade/?game=tower"><b>#8 타워 스택</b><span>원탭 타워 쌓기 · PERFECT 콤보</span></a></li>
+          <li><a class="featGo" href="./mini-golf/"><b>#9 원탭 미니골프 v2</b><span>4계절 3D 디오라마 4월드 · 45코스 · 3D 퍼터</span></a></li>
+          <li><a class="featGo" href="./arcade-suika/"><b>#10 클레이 과일 합치기 v2</b><span>11단계 과일 · 클래식 왕국 · 3분 피버</span></a></li>
+          <li><a class="featGo" href="./arcade-runner/"><b>#11 슈퍼 세라믹 점프 러너</b><span>3월드 9스테이지 · 별 27개 · 킹 블록 보스</span></a></li>
+          <li><a class="featGo" href="./arcade-kart/"><b>#12 미니 드리프트 카트 레이싱 v2</b><span>3서킷 3랩 4인 AI 그랑프리 · 드리프트 3단 부스터</span></a></li>
+          <li><a class="featGo" href="./arcade-bomb/"><b>#13 세라믹 밤 배틀</b><span>4인 폭탄 아레나 · 5라운드 · 3개 아레나</span></a></li>
+          <li><a class="featGo" href="./arcade-water/"><b>#14 물방울 숲 워터 퍼즐 50+</b><span>12색 · 50스테이지 · A* 검증 스마트 힌트</span></a></li>
+          <li><a class="featGo" href="./arcade-bubble/"><b>#15 구름 버블 매칭</b><span>30스테이지 · 벽 반사 에임 · 엔드리스 클라우드</span></a></li>
+          <li><a class="featGo" href="./arcade-rhythm/"><b>#16 리듬 팩토리 v3</b><span>8무대 · 8장르 풀 편성 · 5노트 메커닉</span></a></li>
+          <li><a class="featGo" href="./arcade-match3/"><b>#17 크리스탈 퀘스트 v2</b><span>보스 3챕터 15스테이지 · 번개 빔 · 무지개 프리즘</span></a></li>
+          <li><a class="featGo" href="./arcade-shooter/"><b>#18 별빛 우주선 슈터 v2</b><span>기체 5종 · 무기 8종 · 20스테이지 4섹터</span></a></li>
+          <li><a class="featGo" href="./arcade-bowling/"><b>#19 세라믹 볼링 & 스핀 v2</b><span>네온 락볼링 · 거울 반사 레인 · 3D 핀세터 · 6볼 · 15챌린지</span></a></li>
+          <li><a class="featGo" href="./arcade-board/"><b>#20 오목 & 세라믹 알까기 왕국</b><span>AI 초·중·고 오목 · 렌주 금수 · 알까기 3맵</span></a></li>
+          <li><a class="featGo" href="./billiards-club/"><b>#21 세라믹 당구 클럽 v2 (보너스)</b><span>진짜 3/4 입체 3D 테이블 · 5종 종목 · 줌·로우뷰·공 배치</span></a></li>
+      </ul>
+    </details>
   </section>
 
   <div class="toolbar" id="toolbar">
@@ -491,28 +611,60 @@ h1 em { font-style: normal; color: var(--accent-ink); }
         <button class="qClear" id="qClear" type="button" aria-label="검색어 지우기" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </label>
       <nav class="chips" aria-label="카테고리 필터">
-        <button class="chip is-on" type="button" data-cat="all" aria-pressed="true">전체 <span class="cnt">30</span></button>
+        <button class="chip is-on" type="button" data-cat="all" aria-pressed="true">전체 <span class="cnt">32</span></button>
         <button class="chip" type="button" data-cat="work" aria-pressed="false">업무·문서 <span class="cnt">9</span></button>
         <button class="chip" type="button" data-cat="money" aria-pressed="false">돈·비즈니스 <span class="cnt">7</span></button>
         <button class="chip" type="button" data-cat="health" aria-pressed="false">건강·가족 <span class="cnt">4</span></button>
         <button class="chip" type="button" data-cat="style" aria-pressed="false">스타일·여행 <span class="cnt">6</span></button>
-        <button class="chip" type="button" data-cat="play" aria-pressed="false">소리·게임 <span class="cnt">4</span></button>
+        <button class="chip" type="button" data-cat="play" aria-pressed="false">소리·게임 <span class="cnt">6</span></button>
       </nav>
     </div>
   </div>
 
   <main id="main">
     <div class="resultHead">
-      <h2 class="resultTitle" id="resultTitle" role="status" aria-live="polite">전체 30종</h2>
+      <h2 class="resultTitle" id="resultTitle" role="status" aria-live="polite">전체 32종</h2>
       <button class="resetBtn" id="resetBtn" type="button" hidden>필터 초기화</button>
     </div>
 
-    <ul class="grid" id="grid" aria-label="무료 웹툴 30종">
+    <ul class="grid" id="grid" aria-label="무료 웹툴 30종 + 3D 아케이드 21게임">
+      <li class="cell" data-cat="play">
+        <a class="card" href="./arcade-world/" data-slug="arcade-world" data-q="arcade-world aruaru 아케이드 월드 21 21 / 21 live 세라믹 콘솔 허브 · 3d 아케이드 21게임 · bgm 3곡 아케이드 월드 콘솔 허브 게임 21종 3d 오락실 레트로 콘솔 2048 벽돌깨기 블록 드롭 기억력 스네이크 지뢰찾기 팝 타워 스택 미니골프 수박 수박왕국 우주선 슈터 볼링 리듬 팩토리 당구 클럽 e숍 bgm 소리·게임 21 / 21 live" style="--c1:#E63956;--c2:#0C8CE9">
+          <span class="cardTop">
+            <span class="iconTile"><img src="./arcade-world/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
+            <span class="cardTags"><span class="catBadge">소리·게임</span><span class="hotBadge">21 / 21 LIVE</span></span>
+          </span>
+          <span class="cardBody">
+            <span class="name">ARUARU 아케이드 월드 21</span>
+            <span class="desc">21 / 21 LIVE 세라믹 콘솔 허브 · 3D 아케이드 21게임 · BGM 3곡</span>
+          </span>
+          <span class="cardFoot">
+            <span class="ptDot" aria-hidden="true"></span>
+            <span class="open">바로 열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></span>
+          </span>
+        </a>
+      </li>
+      <li class="cell" data-cat="play">
+        <a class="card" href="./billiards-club/" data-slug="billiards-club" data-q="billiards-club 세라믹 당구 클럽 v2 보너스 #21 · 진짜 3/4 3d 테이블 · 5종 종목 · 줌·로우뷰·공 배치 아케이드 당구 당구장 세라믹 당구 클럽 3쿠션 한국 3쿠션 4구 포켓 8볼 9볼 트릭샷 30선 3d 테이블 스핀 궤적 v2 소리·게임 보너스 #21 · v2" style="--c1:#1E9A72;--c2:#0B4A35">
+          <span class="cardTop">
+            <span class="iconTile"><img src="./billiards-club/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
+            <span class="cardTags"><span class="catBadge">소리·게임</span><span class="hotBadge">보너스 #21 · v2</span></span>
+          </span>
+          <span class="cardBody">
+            <span class="name">세라믹 당구 클럽 v2</span>
+            <span class="desc">보너스 #21 · 진짜 3/4 3D 테이블 · 5종 종목 · 줌·로우뷰·공 배치</span>
+          </span>
+          <span class="cardFoot">
+            <span class="ptDot" aria-hidden="true"></span>
+            <span class="open">바로 열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></span>
+          </span>
+        </a>
+      </li>
       <li class="cell" data-cat="work">
         <a class="card" href="./hub/" data-slug="hub" data-q="hub 제안서·ppt 실무 체크리스트 마감 전 22항목 체크 · 영상 20편 · 무료 툴 3종 허브 본진 체크리스트 제안서 ppt 발표 마감 점검 영상 유튜브 툴모음 업무·문서" style="--c1:#2B4C8C;--c2:#182F5E">
           <span class="cardTop">
             <span class="iconTile"><img src="./hub/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">업무·문서</span>
+            <span class="cardTags"><span class="catBadge">업무·문서</span></span>
           </span>
           <span class="cardBody">
             <span class="name">제안서·PPT 실무 체크리스트</span>
@@ -528,7 +680,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
         <a class="card" href="./color-studio/" data-slug="color-studio" data-q="color-studio 컬러 배색·폰트 스튜디오 60·30·10 배색과 폰트 조합을 한 번에 컬러 색상 배색 폰트 글꼴 조합 wcag 대비 팔레트 hex css 업무·문서" style="--c1:#B23A82;--c2:#7A1C57">
           <span class="cardTop">
             <span class="iconTile"><img src="./color-studio/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">업무·문서</span>
+            <span class="cardTags"><span class="catBadge">업무·문서</span></span>
           </span>
           <span class="cardBody">
             <span class="name">컬러 배색·폰트 스튜디오</span>
@@ -544,7 +696,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
         <a class="card" href="./crop-preview/" data-slug="crop-preview" data-q="crop-preview 이미지 규격 미리보기 인스타·유튜브·ppt 잘리는 영역 미리보고 png 저장 이미지 규격 크롭 안전영역 잘림 인스타 피드 릴스 유튜브 쇼츠 썸네일 스레드 블로그 상세페이지 a4 리사이즈 업무·문서" style="--c1:#8B7CFF;--c2:#6D5EF5">
           <span class="cardTop">
             <span class="iconTile"><img src="./crop-preview/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">업무·문서</span>
+            <span class="cardTags"><span class="catBadge">업무·문서</span></span>
           </span>
           <span class="cardBody">
             <span class="name">이미지 규격 미리보기</span>
@@ -560,7 +712,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
         <a class="card" href="./photo-clean/" data-slug="photo-clean" data-q="photo-clean 사진 용량 줄이기·모자이크 사진 용량 압축 · 모자이크 · 위치정보 삭제 사진 용량 줄이기 압축 모자이크 블러 가림 exif gps 위치정보 삭제 업무·문서" style="--c1:#64748B;--c2:#334155">
           <span class="cardTop">
             <span class="iconTile"><img src="./photo-clean/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">업무·문서</span>
+            <span class="cardTags"><span class="catBadge">업무·문서</span></span>
           </span>
           <span class="cardBody">
             <span class="name">사진 용량 줄이기·모자이크</span>
@@ -576,7 +728,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
         <a class="card" href="./idea-board/" data-slug="idea-board" data-q="idea-board 아이디어 브레인스토밍 보드 생각을 포스트잇 카드로 붙이고 이어 보는 보드 아이디어 브레인스토밍 보드 포스트잇 마인드맵 메모 정리 무한 캔버스 업무·문서" style="--c1:#F59E0B;--c2:#D97706">
           <span class="cardTop">
             <span class="iconTile"><img src="./idea-board/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">업무·문서</span>
+            <span class="cardTags"><span class="catBadge">업무·문서</span></span>
           </span>
           <span class="cardBody">
             <span class="name">아이디어 브레인스토밍 보드</span>
@@ -592,7 +744,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
         <a class="card" href="./weekly-onepage/" data-slug="weekly-onepage" data-q="weekly-onepage 주간보고 한장 한 줄 메모로 a4 주간 업무 보고 1장 완성 주간보고 한장 주간 업무 보고서 a4 png pdf 템플릿 메모 업무·문서" style="--c1:#5B8CFF;--c2:#3B6FF5">
           <span class="cardTop">
             <span class="iconTile"><img src="./weekly-onepage/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">업무·문서</span>
+            <span class="cardTags"><span class="catBadge">업무·문서</span></span>
           </span>
           <span class="cardBody">
             <span class="name">주간보고 한장</span>
@@ -608,7 +760,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
         <a class="card" href="./rfp-matrix/" data-slug="rfp-matrix" data-q="rfp-matrix rfp 요구사항 추적표 rfp 요구사항 자동 정리 · 충족률 · 누락 경고 rfp 제안서 요구사항 추적표 rtm 자동 매칭 충족률 도넛 누락 csv 업무·문서" style="--c1:#D63A24;--c2:#BE3220">
           <span class="cardTop">
             <span class="iconTile"><img src="./rfp-matrix/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">업무·문서</span>
+            <span class="cardTags"><span class="catBadge">업무·문서</span></span>
           </span>
           <span class="cardBody">
             <span class="name">RFP 요구사항 추적표</span>
@@ -624,7 +776,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
         <a class="card" href="./meeting-minutes/" data-slug="meeting-minutes" data-q="meeting-minutes 회의록 1장 요약·할 일 정리기 회의 메모를 결정·할 일 1장으로 자동 정리 회의록 회의 요약 할일 담당 마감일 추출 체크리스트 ics csv a4 png 업무·문서" style="--c1:#14B8A6;--c2:#0D9488">
           <span class="cardTop">
             <span class="iconTile"><img src="./meeting-minutes/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">업무·문서</span>
+            <span class="cardTags"><span class="catBadge">업무·문서</span></span>
           </span>
           <span class="cardBody">
             <span class="name">회의록 1장 요약·할 일 정리기</span>
@@ -637,14 +789,14 @@ h1 em { font-style: normal; color: var(--accent-ink); }
         </a>
       </li>
       <li class="cell" data-cat="work">
-        <a class="card" href="./id-watermark/" data-slug="id-watermark" data-q="id-watermark 신분증·통장사본 안전 워터마크 &amp; 가림기 주민등록번호 뒷자리 계좌번호 가리기 마스킹 워터마크 모자이크 블러 검정 막대 A4 인쇄 신분증 사본 통장사본 제출용 업무·문서" style="--c1:#16795A;--c2:#0F5A43">
+        <a class="card" href="./id-watermark/" data-slug="id-watermark" data-q="id-watermark 신분증·통장사본 안전 워터마크 & 가림기 신분증·통장사본 사본에 안전 워터마크와 가림 처리를 한 번에 신분증 통장사본 사본 워터마크 가림 가리기 마스킹 개인정보 안전 보안 유출 방지 업무·문서 new" style="--c1:#1F6F8B;--c2:#134B5F">
           <span class="cardTop">
             <span class="iconTile"><img src="./id-watermark/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">업무·문서</span>
+            <span class="cardTags"><span class="catBadge">업무·문서</span><span class="hotBadge">NEW</span></span>
           </span>
           <span class="cardBody">
-            <span class="name">신분증·통장사본 안전 워터마크 &amp; 가림기</span>
-            <span class="desc">주민번호·계좌번호 가림 · 대각선 워터마크 · A4 인쇄</span>
+            <span class="name">신분증·통장사본 안전 워터마크 & 가림기</span>
+            <span class="desc">신분증·통장사본 사본에 안전 워터마크와 가림 처리를 한 번에</span>
           </span>
           <span class="cardFoot">
             <span class="ptDot" aria-hidden="true"></span>
@@ -656,7 +808,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
         <a class="card" href="./money-leak-check/" data-slug="money-leak-check" data-q="money-leak-check 주간 가계부·구독료 누수 점검기 새는 구독료와 이번 주 지출을 한눈에 가계부 구독료 구독 누수 점검 주간 지출 절약 목표 리포트 csv ics 돈·비즈니스" style="--c1:#22A682;--c2:#108A68">
           <span class="cardTop">
             <span class="iconTile"><img src="./money-leak-check/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">돈·비즈니스</span>
+            <span class="cardTags"><span class="catBadge">돈·비즈니스</span></span>
           </span>
           <span class="cardBody">
             <span class="name">주간 가계부·구독료 누수 점검기</span>
@@ -672,7 +824,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
         <a class="card" href="./yearend-tax/" data-slug="yearend-tax" data-q="yearend-tax 연말정산·카드 25% 공제 계산기 카드 25% 소득공제 · 예상 절세액 계산 연말정산 카드 25% 소득공제 체크 문화체육 전통시장 대중교통 절세 계산기 돈·비즈니스" style="--c1:#E27A3C;--c2:#C2581E">
           <span class="cardTop">
             <span class="iconTile"><img src="./yearend-tax/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">돈·비즈니스</span>
+            <span class="cardTags"><span class="catBadge">돈·비즈니스</span></span>
           </span>
           <span class="cardBody">
             <span class="name">연말정산·카드 25% 공제 계산기</span>
@@ -688,7 +840,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
         <a class="card" href="./salary-calc/" data-slug="salary-calc" data-q="salary-calc 2027 연봉 실수령 계산기 2027 실수령액 · 최저시급 · 주휴 · 퇴직금 연봉 실수령 최저시급 주휴수당 퇴직금 급여 월급 4대보험 세후 계산기 돈·비즈니스" style="--c1:#5B6DC4;--c2:#4859A8">
           <span class="cardTop">
             <span class="iconTile"><img src="./salary-calc/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">돈·비즈니스</span>
+            <span class="cardTags"><span class="catBadge">돈·비즈니스</span></span>
           </span>
           <span class="cardBody">
             <span class="name">2027 연봉 실수령 계산기</span>
@@ -704,7 +856,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
         <a class="card" href="./quote-maker/" data-slug="quote-maker" data-q="quote-maker 1분 견적서·거래명세서 발행기 품목·단가만 넣으면 부가세까지 견적서 발행 견적서 거래명세서 영수증 세금계산서 부가세 원천징수 프리랜서 3.3% 발행기 돈·비즈니스" style="--c1:#3D6B82;--c2:#2C4C5E">
           <span class="cardTop">
             <span class="iconTile"><img src="./quote-maker/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">돈·비즈니스</span>
+            <span class="cardTags"><span class="catBadge">돈·비즈니스</span></span>
           </span>
           <span class="cardBody">
             <span class="name">1분 견적서·거래명세서 발행기</span>
@@ -720,7 +872,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
         <a class="card" href="./bio-card/" data-slug="bio-card" data-q="bio-card 디지털 명함 & 미니 링크 생성기 구독 없이 내 명함을 내 파일로 만드는 생성기 디지털 명함 미니 링크 프로필 생성기 양면 명함 png 공유 카드 sns 돈·비즈니스" style="--c1:#7B5544;--c2:#5B3C2F">
           <span class="cardTop">
             <span class="iconTile"><img src="./bio-card/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">돈·비즈니스</span>
+            <span class="cardTags"><span class="catBadge">돈·비즈니스</span></span>
           </span>
           <span class="cardBody">
             <span class="name">디지털 명함 & 미니 링크 생성기</span>
@@ -736,7 +888,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
         <a class="card" href="./qr-sign/" data-slug="qr-sign" data-q="qr-sign qr 안내판 스튜디오 와이파이·계좌·링크를 예쁜 qr 안내판으로 qr 안내판 와이파이 계좌 링크 명함 스튜디오 a4 4:5 16:9 png svg 돈·비즈니스" style="--c1:#1E88A8;--c2:#0C6B8A">
           <span class="cardTop">
             <span class="iconTile"><img src="./qr-sign/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">돈·비즈니스</span>
+            <span class="cardTags"><span class="catBadge">돈·비즈니스</span></span>
           </span>
           <span class="cardBody">
             <span class="name">QR 안내판 스튜디오</span>
@@ -752,7 +904,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
         <a class="card" href="./id-photo/" data-slug="id-photo" data-q="id-photo 여권·증명사진 스튜디오 여권·증명사진 규격 크롭 · 4×6 인화지 배열 여권 증명사진 반명함 비자 4x6 인화지 규격 크롭 보정 300dpi 스튜디오 돈·비즈니스" style="--c1:#457FB5;--c2:#336699">
           <span class="cardTop">
             <span class="iconTile"><img src="./id-photo/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">돈·비즈니스</span>
+            <span class="cardTags"><span class="catBadge">돈·비즈니스</span></span>
           </span>
           <span class="cardBody">
             <span class="name">여권·증명사진 스튜디오</span>
@@ -768,7 +920,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
         <a class="card" href="./focus-dial/" data-slug="focus-dial" data-q="focus-dial 집중 다이얼 & 하루 루틴 타이머 손가락 다이얼 집중 타이머 · 하루 루틴 집중 다이얼 루틴 타이머 뽀모도로 물 영양제 스트레칭 7일 리포트 건강·가족" style="--c1:#9D84E8;--c2:#7C5FD4">
           <span class="cardTop">
             <span class="iconTile"><img src="./focus-dial/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">건강·가족</span>
+            <span class="cardTags"><span class="catBadge">건강·가족</span></span>
           </span>
           <span class="cardBody">
             <span class="name">집중 다이얼 & 하루 루틴 타이머</span>
@@ -784,7 +936,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
         <a class="card" href="./med-log/" data-slug="med-log" data-q="med-log 내 몸·영양제·복약 수첩 복약 체크 · 영양제 궁합 · 혈압·당뇨 기록 복약 영양제 수첩 당뇨 혈압 체중 수면 그래프 궁합 상극 시너지 스트릭 건강·가족" style="--c1:#6EA34C;--c2:#5A8A3C">
           <span class="cardTop">
             <span class="iconTile"><img src="./med-log/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">건강·가족</span>
+            <span class="cardTags"><span class="catBadge">건강·가족</span></span>
           </span>
           <span class="cardBody">
             <span class="name">내 몸·영양제·복약 수첩</span>
@@ -800,7 +952,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
         <a class="card" href="./family-book/" data-slug="family-book" data-q="family-book 부모님·가족 한 권 수첩 음력 생신 d-day · 가족 프로필·선물 기록 부모님 가족 수첩 음력 생신 생일 기념일 가족 프로필 선물 기록 ics 건강·가족" style="--c1:#D99F38;--c2:#B87D1E">
           <span class="cardTop">
             <span class="iconTile"><img src="./family-book/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">건강·가족</span>
+            <span class="cardTags"><span class="catBadge">건강·가족</span></span>
           </span>
           <span class="cardBody">
             <span class="name">부모님·가족 한 권 수첩</span>
@@ -816,7 +968,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
         <a class="card" href="./baby-log/" data-slug="baby-log" data-q="baby-log 아기 수유·기저귀·수면 수첩 수유·수면 타이머 · 기저귀 · 예방접종 d-day 아기 신생아 수유 모유 분유 기저귀 수면 타이머 체온 예방접종 접종표 일정 건강·가족" style="--c1:#E88A76;--c2:#D46E5A">
           <span class="cardTop">
             <span class="iconTile"><img src="./baby-log/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">건강·가족</span>
+            <span class="cardTags"><span class="catBadge">건강·가족</span></span>
           </span>
           <span class="cardBody">
             <span class="name">아기 수유·기저귀·수면 수첩</span>
@@ -832,7 +984,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
         <a class="card" href="./drape-mirror/" data-slug="drape-mirror" data-q="drape-mirror 퍼스널 컬러 드레이프 미러 드레이프 천으로 피부톤이 사는 컬러 찾기 퍼스널 컬러 드레이프 미러 실크 천 피부톤 진단 립 옷 매칭 스타일·여행" style="--c1:#64748B;--c2:#475569">
           <span class="cardTop">
             <span class="iconTile"><img src="./drape-mirror/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">스타일·여행</span>
+            <span class="cardTags"><span class="catBadge">스타일·여행</span></span>
           </span>
           <span class="cardBody">
             <span class="name">퍼스널 컬러 드레이프 미러</span>
@@ -848,7 +1000,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
         <a class="card" href="./travel-capsule/" data-slug="travel-capsule" data-q="travel-capsule 여행 코디 & 캐리어 짐 싸기 99개 도시 · 17피스 코디 · 중복 없는 짐 싸기 여행 코디 캐리어 짐싸기 패킹 도시 17피스 체크리스트 스타일·여행" style="--c1:#0EA5E9;--c2:#0284C7">
           <span class="cardTop">
             <span class="iconTile"><img src="./travel-capsule/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">스타일·여행</span>
+            <span class="cardTags"><span class="catBadge">스타일·여행</span></span>
           </span>
           <span class="cardBody">
             <span class="name">여행 코디 & 캐리어 짐 싸기</span>
@@ -864,7 +1016,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
         <a class="card" href="./nail-atelier/" data-slug="nail-atelier" data-q="nail-atelier 네일 컬러 & 쉐입 시안 미러 손 사진 위에 네일 컬러·쉐입을 올려 보기 네일 컬러 쉐입 시안 미러 손 사진 아트 네일샵 스타일·여행" style="--c1:#E06484;--c2:#C44166">
           <span class="cardTop">
             <span class="iconTile"><img src="./nail-atelier/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">스타일·여행</span>
+            <span class="cardTags"><span class="catBadge">스타일·여행</span></span>
           </span>
           <span class="cardBody">
             <span class="name">네일 컬러 & 쉐입 시안 미러</span>
@@ -880,7 +1032,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
         <a class="card" href="./vanity-routine/" data-slug="vanity-routine" data-q="vanity-routine 화장대·스킨케어 루틴 아침·저녁 궁합 체크 · 격일 교대 스킨케어 화장대 스킨케어 루틴 아침 저녁 궁합 격일 교대 레티놀 스타일·여행" style="--c1:#6B9080;--c2:#4A6D5E">
           <span class="cardTop">
             <span class="iconTile"><img src="./vanity-routine/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">스타일·여행</span>
+            <span class="cardTags"><span class="catBadge">스타일·여행</span></span>
           </span>
           <span class="cardBody">
             <span class="name">화장대·스킨케어 루틴</span>
@@ -896,7 +1048,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
         <a class="card" href="./scent-atelier/" data-slug="scent-atelier" data-q="scent-atelier 향수 노트 & 레이어링 아틀리에 3d 유리 보틀 · 18종 향수 · 레이어링 룩북 향수 노트 레이어링 아틀리에 3d 유리 보틀 18종 궁합 룩북 스타일·여행" style="--c1:#8E244D;--c2:#6B1737">
           <span class="cardTop">
             <span class="iconTile"><img src="./scent-atelier/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">스타일·여행</span>
+            <span class="cardTags"><span class="catBadge">스타일·여행</span></span>
           </span>
           <span class="cardBody">
             <span class="name">향수 노트 & 레이어링 아틀리에</span>
@@ -912,7 +1064,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
         <a class="card" href="./wardrobe-stylist/" data-slug="wardrobe-stylist" data-q="wardrobe-stylist 옷장 코디·컬러 조합 플래너 실착 화보 50선 · 5피스 보드 · 48색 매칭 옷장 코디 컬러 조합 플래너 실착 화보 5피스 보드 48색 이너 매칭 스타일·여행" style="--c1:#B85A3A;--c2:#9C4630">
           <span class="cardTop">
             <span class="iconTile"><img src="./wardrobe-stylist/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">스타일·여행</span>
+            <span class="cardTags"><span class="catBadge">스타일·여행</span></span>
           </span>
           <span class="cardBody">
             <span class="name">옷장 코디·컬러 조합 플래너</span>
@@ -925,10 +1077,26 @@ h1 em { font-style: normal; color: var(--accent-ink); }
         </a>
       </li>
       <li class="cell" data-cat="play">
+        <a class="card" href="./mini-golf/" data-slug="mini-golf" data-q="mini-golf 원탭 미니골프 퍼팅 v2 4계절 3d 디오라마 4월드 · 45코스 · 3d 퍼터 아케이드 미니골프 골프 퍼팅 원탭 45코스 4계절 3d 디오라마 풍차 점프 램프 홀인원 v2 소리·게임 v2 · 45코스" style="--c1:#2E9E5B;--c2:#1E6E36">
+          <span class="cardTop">
+            <span class="iconTile"><img src="./mini-golf/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
+            <span class="cardTags"><span class="catBadge">소리·게임</span><span class="hotBadge">v2 · 45코스</span></span>
+          </span>
+          <span class="cardBody">
+            <span class="name">원탭 미니골프 퍼팅 v2</span>
+            <span class="desc">4계절 3D 디오라마 4월드 · 45코스 · 3D 퍼터</span>
+          </span>
+          <span class="cardFoot">
+            <span class="ptDot" aria-hidden="true"></span>
+            <span class="open">바로 열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></span>
+          </span>
+        </a>
+      </li>
+      <li class="cell" data-cat="play">
         <a class="card" href="./music-box/" data-slug="music-box" data-q="music-box 세라믹 오르골 & 비트 패드 이름·날짜로 오르골 멜로디 · wav·악보 카드 오르골 비트 패드 세라믹 음악 멜로디 wav 악보 카드 16스텝 소리·게임" style="--c1:#C77290;--c2:#A34E6D">
           <span class="cardTop">
             <span class="iconTile"><img src="./music-box/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">소리·게임</span>
+            <span class="cardTags"><span class="catBadge">소리·게임</span></span>
           </span>
           <span class="cardBody">
             <span class="name">세라믹 오르골 & 비트 패드</span>
@@ -944,7 +1112,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
         <a class="card" href="./pinball-pick/" data-slug="pinball-pick" data-q="pinball-pick 오늘 뭐 먹지? 물리 핀볼 & 룰렛 물리 핀볼·세라믹 룰렛으로 오늘의 한 끼 결정 오늘 뭐 먹지 점심 메뉴 핀볼 룰렛 제비뽑기 커피 내기 랜덤 추첨 소리·게임" style="--c1:#E83B7C;--c2:#D62467">
           <span class="cardTop">
             <span class="iconTile"><img src="./pinball-pick/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">소리·게임</span>
+            <span class="cardTags"><span class="catBadge">소리·게임</span></span>
           </span>
           <span class="cardBody">
             <span class="name">오늘 뭐 먹지? 물리 핀볼 & 룰렛</span>
@@ -957,30 +1125,14 @@ h1 em { font-style: normal; color: var(--accent-ink); }
         </a>
       </li>
       <li class="cell" data-cat="play">
-        <a class="card" href="./ceramic-arcade/" data-slug="ceramic-arcade" data-q="ceramic-arcade 세라믹 미니 오락실 8종 팩 2048·벽돌깨기·블록 드롭·기억력·스네이크·지뢰찾기·세라믹 팝·타워 스택 8종 팩 오락실 미니게임 2048 벽돌깨기 블록 드롭 테트리스 기억력 숫자 패턴 스네이크 지뢰찾기 두더지 타워 쌓기 소리·게임" style="--c1:#9C27B0;--c2:#8E24AA">
+        <a class="card" href="./ceramic-arcade/" data-slug="ceramic-arcade" data-q="ceramic-arcade 세라믹 미니 오락실 8종 팩 2048 v2.2 · 벽돌깨기 · 블록 드롭 · 숫자·패턴 기억력 등 8종 팩 아케이드 오락실 미니게임 2048 벽돌깨기 블록 드롭 테트리스 기억력 숫자 패턴 스네이크 지뢰찾기 팝 타워 스택 8종 v2.2 소리·게임 v2.2 · 8종 팩" style="--c1:#9C27B0;--c2:#8E24AA">
           <span class="cardTop">
             <span class="iconTile"><img src="./ceramic-arcade/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">소리·게임</span>
+            <span class="cardTags"><span class="catBadge">소리·게임</span><span class="hotBadge">v2.2 · 8종 팩</span></span>
           </span>
           <span class="cardBody">
             <span class="name">세라믹 미니 오락실 8종 팩</span>
-            <span class="desc">2048·벽돌깨기·블록 드롭·기억력·스네이크·지뢰찾기·세라믹 팝·타워 8종 팩</span>
-          </span>
-          <span class="cardFoot">
-            <span class="ptDot" aria-hidden="true"></span>
-            <span class="open">바로 열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></span>
-          </span>
-        </a>
-      </li>
-      <li class="cell" data-cat="play">
-        <a class="card" href="./mini-golf/" data-slug="mini-golf" data-q="mini-golf 원탭 미니골프 퍼팅 벽 반사 30코스 슬링샷 퍼팅 홀인원 미니골프 골프 퍼팅 30홀 미니게임 벽 반사 모래 벙커 워터 부스터 범퍼 회전바 슬로프 스코어카드 소리·게임" style="--c1:#2B7A4B;--c2:#1E5C38">
-          <span class="cardTop">
-            <span class="iconTile"><img src="./mini-golf/icon-192.png" width="54" height="54" alt="" loading="lazy" decoding="async"></span>
-            <span class="catBadge">소리·게임</span>
-          </span>
-          <span class="cardBody">
-            <span class="name">원탭 미니골프 퍼팅 — 30코스</span>
-            <span class="desc">슬링샷 퍼팅 · 벽 반사 · 기믹 6종 · 30홀 스코어카드</span>
+            <span class="desc">2048 v2.2 · 벽돌깨기 · 블록 드롭 · 숫자·패턴 기억력 등 8종 팩</span>
           </span>
           <span class="cardFoot">
             <span class="ptDot" aria-hidden="true"></span>
@@ -994,13 +1146,13 @@ h1 em { font-style: normal; color: var(--accent-ink); }
       <span class="emptyIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/><path d="M8.6 11h4.8"/></svg></span>
       <p class="emptyTitle">찾는 앱이 없어요</p>
       <p class="emptyDesc">다른 검색어로 찾아보거나 카테고리를 전체로 바꿔 보세요.</p>
-      <button class="emptyBtn" id="emptyReset" type="button">전체 30종 보기</button>
+      <button class="emptyBtn" id="emptyReset" type="button">전체 32종 보기</button>
     </div>
   </main>
 
   <footer class="footer">
     <div class="footCard">
-      <p class="footBrand"><span class="fm" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.4 19 12 5.1 18.6 19h-3.2l-1.1-2.4H9.7L8.6 19H5.4zm6.6-4.9 1.1-2.5 1.1 2.5h-2.2z" fill="currentColor"/></svg></span>ARUARU <small>무료 웹툴 30종 컬렉션</small></p>
+      <p class="footBrand"><span class="fm" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.4 19 12 5.1 18.6 19h-3.2l-1.1-2.4H9.7L8.6 19H5.4zm6.6-4.9 1.1-2.5 1.1 2.5h-2.2z" fill="currentColor"/></svg></span>ARUARU <small>무료 웹툴 30종 + 3D 아케이드 21게임</small></p>
       <p class="footNote">모든 앱은 사용자의 브라우저 안에서만 동작합니다. 입력한 내용은 서버로 전송되지 않고, 이 기기의 저장 공간에만 남습니다.</p>
       <nav class="channels" aria-label="ARUARU 채널">
         <a class="chan" href="https://www.youtube.com/channel/UCgjOX33NUT6kNhEQwRQLMUg" target="_blank" rel="noopener">YouTube @aruaru-v5c</a>
@@ -1009,7 +1161,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
       </nav>
       <p class="tip">홈 화면에 추가하면 앱처럼 1초 실행 · 모든 입력값은 이 기기 브라우저에만 저장돼요.</p>
       <div class="footList">
-        <span>무료 웹툴 30종</span><span>·</span><span>로그인 없음</span><span>·</span><span>광고 없음</span><span>·</span><span>GitHub Pages</span>
+        <span>무료 웹툴 30종 + 3D 아케이드 21게임</span><span>·</span><span>로그인 없음</span><span>·</span><span>광고 없음</span><span>·</span><span>GitHub Pages</span>
       </div>
     </div>
   </footer>
@@ -1017,7 +1169,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
 </div>
 
 <script>
-/* ARUARU 30종 포털 — ?src= 전파 · 라이트/다크 토글 · 실시간 검색 · 카테고리 필터 (외부 요청 0) */
+/* ARUARU 32종 포털 — ?src= 전파 · 라이트/다크 토글 · 실시간 검색 · 카테고리 필터 (외부 요청 0) */
 (function(){
   'use strict';
 
@@ -1039,7 +1191,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
     if (src && SRC_RE.test(src)){ try{ sessionStorage.setItem(SRC_KEY, src); }catch(e){} }
     else { try{ src = sessionStorage.getItem(SRC_KEY); }catch(e){} }
     if (src && SRC_RE.test(src)){
-      var links = document.querySelectorAll('a.card[href]');
+      var links = document.querySelectorAll('a.card[href], a.featBtn[href], .featList a[href]');
       for (var i = 0; i < links.length; i++){
         var href = links[i].getAttribute('href');
         if (!href) continue;
@@ -1110,7 +1262,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
       chips[k].setAttribute('aria-pressed', on ? 'true' : 'false');
     }
     var title;
-    if (state.cat === 'all' && !q) title = '전체 30종';
+    if (state.cat === 'all' && !q) title = '전체 32종';
     else if (q) title = (state.cat === 'all' ? '' : CATNAME[state.cat] + ' · ') + '‘' + state.q.trim().slice(0, 24) + '’ 검색 · ' + shown + '종';
     else title = CATNAME[state.cat] + ' · ' + shown + '종';
     if (resultTitle) resultTitle.textContent = title;
@@ -1163,7 +1315,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
   var scrim = document.getElementById('pwaScrim');
   var sheet = document.getElementById('pwaSheet');
   if (!btns.length || !wraps.length || !scrim || !sheet) return;
-  var APP = 'ARUARU 30종';
+  var APP = 'ARUARU 32종';
   function setOn(on){ for (var i = 0; i < wraps.length; i++) wraps[i].classList.toggle('on', !!on); }
 
   var standalone = false;
