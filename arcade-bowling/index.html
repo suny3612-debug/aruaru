@@ -241,14 +241,15 @@ main{ max-width:560px; margin:0 auto; padding:8px 12px 10px; }
 .zoomBtn:active{ transform:scale(.97); }
 .zoomBtn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
 
-/* 클린 3D 결과 배너 (v2 — 미니 레인 이미지 제거 · 깨끗한 왕관/트로피 + 입체 리본 · 핀덱 연출을 가리지 않게 상단 배치) */
+/* 클린 3D 결과 배너 (v2 — 미니 레인 이미지 제거 · 왕관/트로피는 리본 옆에 나란히 · 전광판·핀덱을 가리지 않는 빈 벽 구역) */
 .rollToast{
-  position:absolute; left:50%; top:21%; transform:translate(-50%,-50%) scale(.7); z-index:6; pointer-events:none;
-  display:flex; flex-direction:column; align-items:center; gap:5px; opacity:0; width:max-content; max-width:calc(100% - 16px);
+  position:absolute; left:50%; top:27.5%; transform:translate(-50%,-50%) scale(.7); z-index:6; pointer-events:none;
+  display:flex; flex-direction:column; align-items:center; gap:4px; opacity:0; width:max-content; max-width:calc(100% - 12px);
 }
-.rollToast .bArt{ display:none; width:66px; height:66px; align-items:center; justify-content:center; }
-.rollToast .bArt.trophy{ width:62px; height:62px; }
-.rollToast .bArt img{ width:100%; height:100%; object-fit:contain; display:block; filter:drop-shadow(0 8px 12px rgba(0,0,0,.55)); }
+.rollToast .bRow{ display:flex; align-items:center; justify-content:center; gap:6px; max-width:100%; }
+.rollToast .bArt{ display:none; width:54px; height:54px; flex:none; align-items:center; justify-content:center; }
+.rollToast .bArt.trophy{ width:50px; height:50px; }
+.rollToast .bArt img{ width:100%; height:100%; object-fit:contain; display:block; filter:drop-shadow(0 6px 10px rgba(0,0,0,.5)); }
 .rollToast .bTitle{
   display:inline-block; padding:4px 20px 5px; border-radius:999px; max-width:100%;
   font-family:var(--font-title); font-size:27px; line-height:1.15; letter-spacing:.01em; white-space:nowrap;
@@ -273,10 +274,10 @@ main{ max-width:560px; margin:0 auto; padding:8px 12px 10px; }
   100%{ opacity:0; transform:translate(-50%,-56%) scale(.94); }
 }
 @media (max-width:340px){
-  .rollToast .bTitle{ font-size:23px; padding:4px 15px 5px; }
-  .rollToast.perfect .bTitle{ font-size:20px; }
-  .rollToast .bArt{ width:56px; height:56px; }
-  .rollToast .bArt.trophy{ width:52px; height:52px; }
+  .rollToast .bTitle{ font-size:22px; padding:3px 13px 4px; }
+  .rollToast.perfect .bTitle{ font-size:19px; }
+  .rollToast .bArt{ width:46px; height:46px; }
+  .rollToast .bArt.trophy{ width:42px; height:42px; }
 }
 
 /* ── 게이지 & 컨트롤 ── */
@@ -524,8 +525,10 @@ html[data-theme="dark"] .gKnob{ background:linear-gradient(145deg,#F8FAFC,#CBD5E
         <button type="button" class="zoomBtn" id="zoomBtn" aria-pressed="false" aria-label="스테이지 줌 전환 (클로즈업 스핀 에임)"><svg class="ic" aria-hidden="true"><use href="#i-zoom"/></svg><span id="zoomLabel">줌</span></button>
       </div>
       <div class="rollToast" id="rollToast" role="status" aria-live="polite">
-        <div class="bArt" id="bannerArtWrap"><img id="bannerArt" alt=""></div>
-        <div class="bTitle" id="bannerTitle"></div>
+        <div class="bRow">
+          <div class="bArt" id="bannerArtWrap"><img id="bannerArt" alt=""></div>
+          <div class="bTitle" id="bannerTitle"></div>
+        </div>
         <div class="bSub" id="bannerSub"></div>
       </div>
       <div class="ov" id="startOverlay">
@@ -1520,9 +1523,7 @@ var ENGINE = {
     g.save();
     g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillStyle = pal.maskTxt; g.font = '700 ' + Math.max(6.5, maskH * 0.24).toFixed(1) + 'px "JetBrains Mono", Consolas, monospace';
-    g.fillText('ARUARU', V.cx, top + maskH * 0.30);
-    g.fillStyle = pal.maskSub; g.font = '600 ' + Math.max(5, maskH * 0.13).toFixed(1) + 'px "JetBrains Mono", Consolas, monospace';
-    g.fillText('LANE #19 · v2', V.cx, top + maskH * 0.52);
+    g.fillText('ARUARU', V.cx, top + maskH * 0.34);
     g.restore();
     // bottom pit line
     g.fillStyle = pal.pit; g.fillRect(V.cx - maskHalf - 2, deckY - 1, maskHalf * 2 + 4, Math.max(2, 3 * (V.half / LANE_HALF) * perspAt(1962)));
