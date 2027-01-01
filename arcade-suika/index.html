@@ -112,10 +112,10 @@ img{ display:block; max-width:100%; }
 
 #fxCanvas{ position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:70; }
 
-.app{ position:relative; width:100%; max-width:460px; margin:0 auto; padding:0 12px calc(84px + env(safe-area-inset-bottom)); }
+.app{ position:relative; width:100%; max-width:460px; margin:0 auto; padding:0 12px calc(68px + env(safe-area-inset-bottom)); }
 
 /* ── 상단 바 ── */
-.topbar{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 2px 8px; }
+.topbar{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:4px 2px; }
 .brand{ display:flex; align-items:center; gap:10px; min-width:0; }
 .brandIcon{ width:44px; height:44px; flex:none; border-radius:15px; background:var(--surface-grad); box-shadow:var(--neu-out-sm); display:grid; place-items:center; }
 .brandIcon img{ width:33px; height:33px; object-fit:contain; }
@@ -136,29 +136,43 @@ html[data-sound="off"] #soundBtn{ opacity:.55; }
 .secDesc{ padding:0 2px 10px; font-size:12px; line-height:1.55; color:var(--ink2); }
 
 /* ── 모드 세그먼트 ── */
-.modeSeg{ display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:4px; border-radius:18px; background:var(--card2); box-shadow:var(--neu-in-sm); margin-bottom:8px; }
+.modeSeg{ display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:3px; border-radius:18px; background:var(--card2); box-shadow:var(--neu-in-sm); margin-bottom:5px; }
 .modeBtn{ height:44px; border-radius:14px; font-size:15px; font-weight:800; letter-spacing:-.02em; color:var(--ink2); display:flex; align-items:center; justify-content:center; gap:4px; white-space:nowrap; min-width:0; transition:background .18s, color .18s, box-shadow .18s, transform .12s; }
 .modeBtn:active{ transform:scale(.98); }
 .modeBtn.on{ background:linear-gradient(135deg, var(--btn-coral-from), var(--btn-coral-to)); color:var(--on-coral); box-shadow:0 5px 12px rgba(196,28,61,.32); }
 .modeBtn#modeFever.on{ background:linear-gradient(135deg, var(--btn-leaf-from), var(--btn-leaf-to)); color:var(--on-leaf); box-shadow:0 5px 12px rgba(27,127,78,.32); }
 
 /* ── HUD ── */
-.hud{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px; }
+.hud{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:5px; }
 .hud.hasTime{ grid-template-columns:1fr 1fr 1.12fr; }
-.hudCell{ min-height:48px; padding:6px 10px; border-radius:16px; background:var(--card); box-shadow:var(--neu-out-sm); display:flex; flex-direction:column; justify-content:center; align-items:flex-start; min-width:0; }
+.hudCell{ min-height:44px; padding:3px 10px; border-radius:16px; background:var(--card); box-shadow:var(--neu-out-sm); display:flex; flex-direction:column; justify-content:center; align-items:flex-start; min-width:0; }
 .hudLab{ font-size:10.5px; font-weight:700; color:var(--ink2); letter-spacing:.01em; line-height:1.2; }
 .hudCell b{ font-size:18px; font-weight:700; line-height:1.25; color:var(--ink); max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .hudCell.isScore b{ color:var(--coral-ink); }
 .hudCell.isTime b{ color:var(--leaf-ink); }
 .hudCell.isTime.urgent b{ color:var(--danger-ink); }
 
+/* ── 초소형 11단계 진화 바 (글자 0줄 · 아이콘+화살표 1줄) ── */
+.evoBar{ display:flex; align-items:center; justify-content:space-between; gap:0; height:32px; margin:0 0 5px; padding:0 8px; border-radius:14px; background:var(--card); border:1px solid var(--edge-hi); box-shadow:var(--neu-out-sm); }
+.evoStep{ position:relative; flex:1 1 0; min-width:0; max-width:22px; height:22px; display:grid; place-items:center; }
+.evoStep img{ display:block; width:100%; height:100%; object-fit:contain; opacity:.66; transition:opacity .18s; -webkit-user-drag:none; }
+.evoStep::after{ content:''; position:absolute; inset:0; border-radius:50%; opacity:0; pointer-events:none; transition:opacity .18s; }
+.evoStep.isCur img{ opacity:1; }
+.evoStep.isNext img{ opacity:1; }
+.evoStep.isCur::after{ opacity:1; border:1.5px solid var(--coral); box-shadow:0 0 7px rgba(229,57,85,.38); }
+.evoStep.isNext::after{ opacity:1; border:1.5px dashed var(--leaf); box-shadow:0 0 6px rgba(47,168,102,.32); }
+html[data-theme="dark"] .evoStep.isCur::after{ box-shadow:0 0 7px rgba(255,107,128,.42); }
+html[data-theme="dark"] .evoStep.isNext::after{ box-shadow:0 0 6px rgba(76,208,142,.36); }
+.evoArrow{ flex:0 0 auto; width:5px; margin:0 -1px; text-align:center; font-size:9px; font-weight:800; line-height:1; color:var(--ink2); user-select:none; -webkit-user-select:none; }
+.evoArrow::before{ content:'›'; opacity:.48; }
+
 /* ── 놀이판 ── */
 .stage{ position:relative; }
-.trayRow{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
-.slot{ display:flex; align-items:center; gap:6px; height:46px; padding:0 10px 0 11px; border-radius:16px; background:var(--card); box-shadow:var(--neu-out-sm); border:1px solid var(--edge-hi); flex:none; }
+.trayRow{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:5px; }
+.slot{ display:flex; align-items:center; gap:6px; height:44px; padding:0 10px 0 11px; border-radius:16px; background:var(--card); box-shadow:var(--neu-out-sm); border:1px solid var(--edge-hi); flex:none; }
 .slotLab{ font-size:11px; font-weight:800; color:var(--ink2); letter-spacing:-.01em; }
-.slotFruit{ width:34px; height:34px; display:grid; place-items:center; flex:none; }
-.slotFruit img{ width:34px; height:34px; object-fit:contain; }
+.slotFruit{ width:32px; height:32px; display:grid; place-items:center; flex:none; }
+.slotFruit img{ width:32px; height:32px; object-fit:contain; }
 .slotFruit.empty img{ display:none; }
 .slotFruit.empty::after{ content:'＋'; font-size:17px; font-weight:800; line-height:1; color:var(--ink2); opacity:.45; }
 .holdSlot{ font-size:16px; font-weight:800; color:var(--ink); }
@@ -199,8 +213,8 @@ html[data-sound="off"] #soundBtn{ opacity:.55; }
 .resRows b{ font-size:14px; font-weight:700; color:var(--ink); }
 .resultCard .btnPrimary{ margin-bottom:7px; }
 
-.toolRow{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
-.btnSoft{ height:46px; border-radius:15px; background:var(--surface-grad-sm); border:1px solid var(--edge-hi); box-shadow:var(--neu-out-sm); font-size:16px; font-weight:800; letter-spacing:-.02em; color:var(--ink); display:flex; align-items:center; justify-content:center; gap:6px; white-space:nowrap; min-width:0; }
+.toolRow{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:5px; }
+.btnSoft{ height:44px; border-radius:15px; background:var(--surface-grad-sm); border:1px solid var(--edge-hi); box-shadow:var(--neu-out-sm); font-size:16px; font-weight:800; letter-spacing:-.02em; color:var(--ink); display:flex; align-items:center; justify-content:center; gap:6px; white-space:nowrap; min-width:0; }
 .btnSoft:active{ box-shadow:var(--neu-in-sm); transform:scale(.98); }
 .btnSoft:disabled{ opacity:.5; box-shadow:var(--neu-in-sm); transform:none; }
 .btnSoft b{ display:inline-flex; align-items:center; justify-content:center; min-width:24px; height:24px; padding:0 7px; border-radius:999px; background:var(--leaf-soft); color:var(--leaf-ink); font-size:13px; font-weight:800; }
@@ -257,7 +271,7 @@ html[data-sound="off"] #soundBtn{ opacity:.55; }
 @media (max-width:340px){
   .app{ padding-left:9px; padding-right:9px; }
   .brandTxt h1{ font-size:16.5px; }
-  .hudCell{ padding:6px 8px; }
+  .hudCell{ padding:3px 8px; }
   .hudCell b{ font-size:16.5px; }
   .slot{ padding:0 8px; gap:4px; }
   .btnSoft{ gap:4px; }
@@ -267,7 +281,7 @@ html[data-sound="off"] #soundBtn{ opacity:.55; }
   .cardPreview canvas{ max-width:230px; }
 }
 @media (prefers-reduced-motion: reduce){
-  .modeBtn, .tabBtn, .comboPill, #toast{ transition:none; }
+  .modeBtn, .tabBtn, .comboPill, #toast, .evoStep img, .evoStep::after{ transition:none; }
 }
 </style>
 <!-- ARUARU_PWA_HEAD -->
@@ -358,14 +372,15 @@ html[data-sound="off"] #soundBtn{ opacity:.55; }
         <div class="hudCell"><span class="hudLab">최고</span><b id="bestVal" class="mono">0</b></div>
         <div class="hudCell isTime" id="timeCell" hidden><span class="hudLab">남은 시간</span><b id="timeVal" class="mono">3:00</b></div>
       </div>
+      <div class="evoBar" id="evoBar" role="img" aria-label="과일 진화 순서 11단계"></div>
       <div class="stage">
         <div class="trayRow">
           <div class="slot nextSlot" id="nextSlot" aria-label="다음 과일"><span class="slotLab">다음</span><span class="slotFruit"><img id="nextImg" alt=""></span></div>
-          <div class="trayMsg" id="trayMsg">손을 떼면 쏙!</div>
+          <div class="trayMsg" id="trayMsg"></div>
           <button type="button" id="holdBtn" class="slot holdSlot" aria-label="과일 보관하기 (홀드)" aria-pressed="false"><span class="slotLab" id="holdLab">홀드</span><span class="slotFruit empty" id="holdFruit"><img id="holdImg" alt=""></span></button>
         </div>
         <div class="boardWrap" id="boardWrap">
-          <canvas id="gameCanvas" width="720" height="960" aria-label="수박 왕국 놀이판. 좌우로 끌고 손을 떼면 과일이 떨어져요."></canvas>
+          <canvas id="gameCanvas" width="720" height="960" aria-label="수박 왕국 놀이판"></canvas>
           <div class="comboPill" id="comboPill" aria-live="polite">×2 콤보!</div>
           <div class="resultScrim" id="resultScrim" hidden></div>
           <div class="resultCard" id="resultCard" role="dialog" aria-modal="true" aria-labelledby="resTitle" hidden>
@@ -386,7 +401,6 @@ html[data-sound="off"] #soundBtn{ opacity:.55; }
           <button type="button" id="shakeBtn" class="btnSoft">🌀 흔들기 <b id="shakeCount">1</b></button>
           <button type="button" id="restartBtn" class="btnSoft">↺ 새 판</button>
         </div>
-        <p class="hint" id="hintTxt">좌우로 끌어 손을 떼면 투하 · 방향키 + 스페이스 · 홀드 1칸 &amp; 흔들기 1회 · 위험선 위에 2.5초 머물면 끝!</p>
       </div>
     </section>
 
@@ -429,7 +443,7 @@ html[data-sound="off"] #soundBtn{ opacity:.55; }
 
 var W = 360, H = 480, LEFT = 4, RIGHT = 356, FLOOR = 474, DROP_Y = 42, DANGER_Y = 96;
 var STEP = 1 / 120, GRAV = 1900, REST = 0.05, WALL_E = 0.22, FLOOR_E = 0.16, ITER = 14, POS_CORR = 0.95;
-var DANGER_LIMIT = 2.5, FEVER_TIME = 180;
+var DANGER_LIMIT = 2.5, FEVER_TIME = 180, NEAR_FRAC = 0.8;
 var RADII = [13, 17, 22, 27, 32, 38, 45, 52, 60, 69, 79];
 var MERGE_PTS = [0, 2, 5, 9, 15, 24, 36, 52, 72, 98, 132];
 var DOUBLE_WM_PTS = 500;
@@ -1067,30 +1081,59 @@ function drawFruitSprite(tier, x, y, r, popT, ringT){
   }
 }
 
+/* 위험 높이 근접도: 0 = 바닥, 1 = 위험선. 안착한 과일 중 가장 높은 꼭대기 기준 */
+function dangerProximity(){
+  var top = FLOOR;
+  for (var i = 0; i < state.fruits.length; i++){
+    var f = state.fruits[i];
+    if (!f.settled) continue;
+    var ft = f.y - f.r;
+    if (ft < top) top = ft;
+  }
+  return clamp((FLOOR - top) / (FLOOR - DANGER_Y), 0, 1);
+}
+
 function drawDangerLine(t, now, th){
-  ctx.save();
   var active = state.dangerT > 0;
-  var col = active ? t.danger : t.lineTxt;
-  ctx.setLineDash(active ? [10, 5] : [6, 6]);
-  ctx.lineWidth = active ? 2.2 : 1.2;
+  var near = !active && dangerProximity() >= NEAR_FRAC;
+  if (!active && !near) return; /* 평상시엔 숨김 — 위험 높이 80%+ 또는 위험권일 때만 */
+  ctx.save();
+  if (!active){
+    /* 위험 높이에 가까워지면 은은하게 맥박 */
+    var np = 0.5 + 0.5 * Math.sin(now / 260);
+    ctx.setLineDash([3, 7]);
+    ctx.lineWidth = 1.1;
+    ctx.strokeStyle = t.lineTxt;
+    ctx.globalAlpha = 0.10 + 0.20 * np;
+    ctx.beginPath(); ctx.moveTo(12, DANGER_Y); ctx.lineTo(W - 12, DANGER_Y); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.globalAlpha = 0.14 + 0.22 * np;
+    ctx.fillStyle = t.lineTxt;
+    ctx.font = "800 9px 'Pretendard','Noto Sans CJK KR',sans-serif";
+    ctx.textAlign = 'right';
+    ctx.fillText('위험선', W - 14, DANGER_Y - 5);
+    ctx.restore();
+    return;
+  }
+  var col = t.danger;
+  ctx.setLineDash([10, 5]);
+  ctx.lineWidth = 2.2;
   ctx.strokeStyle = col;
-  ctx.globalAlpha = active ? (0.55 + 0.45 * Math.sin(now / 85)) : 0.5;
+  ctx.globalAlpha = 0.55 + 0.45 * Math.sin(now / 85);
   ctx.beginPath(); ctx.moveTo(12, DANGER_Y); ctx.lineTo(W - 12, DANGER_Y); ctx.stroke();
   ctx.setLineDash([]);
-  ctx.globalAlpha = active ? 0.98 : 0.68;
+  ctx.globalAlpha = 0.98;
   ctx.fillStyle = col;
   ctx.font = "800 10px 'Pretendard','Noto Sans CJK KR',sans-serif";
   ctx.textAlign = 'right';
-  ctx.fillText(active ? '⚠ 위험! 낮춰요' : '위험선', W - 14, DANGER_Y - 5);
-  if (active){
-    var prog = clamp(state.dangerT / DANGER_LIMIT, 0, 1);
-    roundRect(ctx, 14, DANGER_Y + 6, 112, 5, 2.5);
-    ctx.globalAlpha = 0.25; ctx.fillStyle = col; ctx.fill();
-    roundRect(ctx, 14, DANGER_Y + 6, Math.max(3, 112 * prog), 5, 2.5);
-    ctx.globalAlpha = 0.98; ctx.fill();
-    ctx.textAlign = 'left'; ctx.globalAlpha = 0.98;
-    ctx.fillText(Math.max(0, DANGER_LIMIT - state.dangerT).toFixed(1) + '초', 132, DANGER_Y + 12);
-  }
+  ctx.fillText('⚠ 위험! 낮춰요', W - 14, DANGER_Y - 5);
+  var prog = clamp(state.dangerT / DANGER_LIMIT, 0, 1);
+  roundRect(ctx, 14, DANGER_Y + 6, 112, 5, 2.5);
+  ctx.globalAlpha = 0.25; ctx.fillStyle = col; ctx.fill();
+  roundRect(ctx, 14, DANGER_Y + 6, Math.max(3, 112 * prog), 5, 2.5);
+  ctx.globalAlpha = 0.98; ctx.fill();
+  ctx.textAlign = 'left'; ctx.globalAlpha = 0.98;
+  ctx.fillText(Math.max(0, DANGER_LIMIT - state.dangerT).toFixed(1) + '초', 132, DANGER_Y + 12);
   ctx.restore();
 }
 
@@ -1175,15 +1218,13 @@ function drawGame(){
 
   drawDangerLine(t, now, th);
 
-  /* 드롭 가이드 점선 */
-  if (state.cur !== null && state.phase !== 'over'){
+  /* 드롭 에임 점선 — 드래그 중에만 옅게 보이고, 손을 떼면 즉시 사라짐 */
+  if (state.dragging && state.cur !== null && state.phase !== 'over' && state.dropCd <= 0){
     var cr = RADII[state.cur];
     var ax = clamp(state.aimX, LEFT + cr + 0.5, RIGHT - cr - 0.5);
     ctx.save();
-    ctx.setLineDash([4, 6]); ctx.lineWidth = 1.4; ctx.strokeStyle = t.guide; ctx.globalAlpha = 0.75;
-    ctx.beginPath(); ctx.moveTo(ax, DROP_Y + cr * 1.05); ctx.lineTo(ax, FLOOR - 2); ctx.stroke();
-    ctx.setLineDash([]); ctx.globalAlpha = 0.85; ctx.fillStyle = t.guide;
-    ctx.beginPath(); ctx.moveTo(ax - 5, FLOOR - 13); ctx.lineTo(ax + 5, FLOOR - 13); ctx.lineTo(ax, FLOOR - 5); ctx.closePath(); ctx.fill();
+    ctx.setLineDash([2, 8]); ctx.lineCap = 'round'; ctx.lineWidth = 1.2; ctx.strokeStyle = t.guide; ctx.globalAlpha = 0.32;
+    ctx.beginPath(); ctx.moveTo(ax, DROP_Y + cr + 6); ctx.lineTo(ax, FLOOR - 8); ctx.stroke();
     ctx.restore();
   }
 
@@ -1203,18 +1244,6 @@ function drawGame(){
 
   drawParticles();
   drawPopups(t);
-
-  if (state.phase === 'ready' && state.fruits.length === 0){
-    ctx.save();
-    ctx.textAlign = 'center';
-    ctx.fillStyle = t.txt; ctx.globalAlpha = 0.92;
-    ctx.font = "800 13px 'Pretendard','Noto Sans CJK KR',sans-serif";
-    ctx.fillText('좌우로 움직여 손을 떼면 쏙!', W / 2, 234);
-    ctx.font = "700 11px 'Pretendard','Noto Sans CJK KR',sans-serif";
-    ctx.globalAlpha = 0.72;
-    ctx.fillText('같은 과일이 만나면 다음 단계로 진화해요', W / 2, 256);
-    ctx.restore();
-  }
   ctx.restore();
 
   roundRect(ctx, 1.2, 1.2, W - 2.4, H - 2.4, 17);
@@ -1294,18 +1323,13 @@ function setTray(msg, cls){
   el.trayMsg.className = 'trayMsg' + (cls ? ' ' + cls : '');
 }
 
+/* 안내 문구 없음 — 트레이 가운데는 위험 경고가 떴을 때만 짧게 보인다 */
 function refreshTrayMsg(){
-  if (state.phase === 'over'){ setTray('다시 도전!', ''); return; }
-  if (state.dangerT > 0){
+  if (state.phase !== 'over' && state.dangerT > 0){
     setTray('⚠ 위험! ' + Math.max(0, DANGER_LIMIT - state.dangerT).toFixed(1) + '초 뒤 게임 오버!', 'warn');
     return;
   }
-  if (state.combo >= 2){
-    setTray('×' + state.combo + ' 콤보! ' + (state.mode === 'fever' ? '남은 시간 +0.5초' : '불꽃 콤보!'), 'hot');
-    return;
-  }
-  if (state.holdUsed){ setTray('과일을 떨어뜨리면 홀드 다시 OK', ''); return; }
-  setTray('손을 떼면 쏙!', '');
+  setTray('', '');
 }
 
 function updateDangerUI(){
@@ -1333,6 +1357,7 @@ function updateTray(){
     el.holdImg.removeAttribute('src');
     el.holdFruit.classList.add('empty');
   }
+  updateEvoBar();
 }
 
 function updateHoldUI(){
@@ -1375,9 +1400,6 @@ function updateModeUI(){
   el.modeFever.setAttribute('aria-pressed', isFever ? 'true' : 'false');
   el.hud.classList.toggle('hasTime', isFever);
   el.timeCell.hidden = !isFever;
-  el.hintTxt.textContent = isFever
-    ? '3분 안에 최고 점수! 연쇄 콤보로 남은 시간 +0.5초 · 위험선 위 2.5초면 끝!'
-    : '좌우로 끌어 손을 떼면 투하 · 방향키 + 스페이스 · 홀드 1칸 & 흔들기 1회 · 위험선 위에 2.5초 머물면 끝!';
   _timeCache = -1;
   updateTimeUI();
 }
@@ -1700,6 +1722,35 @@ function applySound(on){
   }
 }
 
+/* ── 초소형 11단계 진화 바 (현재·다음 과일 은은한 링 하이라이트) ── */
+function buildEvoBar(){
+  if (!el.evoBar) return;
+  var html = '';
+  for (var i = 0; i < FRUITS.length; i++){
+    if (i > 0) html += '<span class="evoArrow" aria-hidden="true"></span>';
+    html += '<span class="evoStep" data-tier="' + i + '"><img src="' + SPRITE_DATA[FRUITS[i].key] + '" alt="" draggable="false"></span>';
+  }
+  el.evoBar.innerHTML = html;
+  el.evoSteps = el.evoBar.querySelectorAll('.evoStep');
+  updateEvoBar();
+}
+
+function updateEvoBar(){
+  if (!el.evoSteps) return;
+  var cur = state.cur, nxt = state.next;
+  for (var i = 0; i < el.evoSteps.length; i++){
+    el.evoSteps[i].classList.toggle('isCur', cur === i);
+    el.evoSteps[i].classList.toggle('isNext', cur !== i && nxt === i);
+  }
+  if (el.evoBar){
+    el.evoBar.setAttribute('data-cur', (cur === null || cur === undefined) ? '' : String(cur));
+    el.evoBar.setAttribute('data-next', (nxt === null || nxt === undefined) ? '' : String(nxt));
+    var curName = (cur === null || cur === undefined) ? '없음' : FRUITS[cur].name + ' ' + (cur + 1) + '단계';
+    var nextName = (nxt === null || nxt === undefined) ? '없음' : FRUITS[nxt].name + ' ' + (nxt + 1) + '단계';
+    el.evoBar.setAttribute('aria-label', '과일 진화 순서 11단계. 지금 과일 ' + curName + ', 다음 과일 ' + nextName);
+  }
+}
+
 /* ── 진화 도감 DOM 생성 ── */
 function buildDex(){
   var html = '';
@@ -1734,7 +1785,7 @@ function cacheEls(){
    'modeClassic','modeFever','hud','scoreVal','bestVal','timeCell','timeVal','nextSlot','nextImg','trayMsg',
    'holdBtn','holdLab','holdImg','holdFruit','boardWrap','gameCanvas','comboPill','resultScrim','resultCard',
    'resImg','resTitle','resSub','resScore','resBest','resMerges','resWm','retryBtn','resultCardBtn',
-   'shakeBtn','shakeCount','restartBtn','hintTxt','dexCount','dexGrid','totalMerges','wmCount',
+   'shakeBtn','shakeCount','restartBtn','evoBar','dexCount','dexGrid','totalMerges','wmCount',
    'recBestClassic','recBestFever','recWm','recMerges','cardPreview','cardCanvas','cardBtn','toast'
   ].forEach(function(id){ el[id] = $(id); });
   el.cardCanvas = $('cardCanvas');
@@ -1849,6 +1900,7 @@ function init(){
   applyTheme(state.theme);
   applySound(state.soundOn);
   buildDex();
+  buildEvoBar();
   bindEvents();
   updateRecUI();
   resetGame(state.mode);
@@ -1860,14 +1912,18 @@ function init(){
 
 /* ── 디버그 · 검수 API (읽기/테스트 전용) ── */
 window.__suika = {
-  version: '1.0',
+  version: '1.1',
   state: function(){
     return {
       phase: state.phase, mode: state.mode, score: state.score, combo: state.combo, comboT: state.comboT,
       merges: state.merges, wm: state.wm, maxTier: state.maxTier, timeLeft: state.timeLeft,
       dangerT: state.dangerT, danger: state.danger, shakeLeft: state.shakeLeft, hold: state.hold,
       holdUsed: state.holdUsed, cur: state.cur, next: state.next, afterCd: state.afterCd,
-      aimX: state.aimX, dropCd: state.dropCd, bests: { classic: state.bests.classic, fever: state.bests.fever },
+      aimX: state.aimX, dropCd: state.dropCd, dragging: state.dragging,
+      aimVisible: !!(state.dragging && state.cur !== null && state.phase !== 'over' && state.dropCd <= 0),
+      dangerLine: state.dangerT > 0 ? 'active' : (dangerProximity() >= NEAR_FRAC ? 'near' : 'hidden'),
+      dangerProx: +dangerProximity().toFixed(3),
+      bests: { classic: state.bests.classic, fever: state.bests.fever },
       totalMerges: state.totalMerges, totalWm: state.totalWm, seen: state.seen.slice(),
       lastResult: state.lastResult ? JSON.parse(JSON.stringify(state.lastResult)) : null,
       fruits: state.fruits.map(function(f){ return { id: f.id, tier: f.tier, x: +f.x.toFixed(2), y: +f.y.toFixed(2), vx: +f.vx.toFixed(2), vy: +f.vy.toFixed(2), r: f.r, age: +f.age.toFixed(2), settled: f.settled }; }),
