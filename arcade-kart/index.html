@@ -191,11 +191,12 @@ html[data-theme="dark"] .chargeBox b{ color:#A3AFC2; }
 
 /* ── 카운트다운 · 배너 ── */
 .countdown{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; }
-.countdown span{ font-family:var(--font-title); font-size:96px; line-height:1; color:#FFFFFF; text-shadow:0 6px 0 rgba(159,18,57,.9), 0 12px 26px rgba(0,0,0,.45); letter-spacing:-.02em; }
-.countdown span.pop{ animation:cdPop .95s cubic-bezier(.2,1.3,.4,1) both; }
-.countdown span.go.pop{ animation-duration:.86s; }
+.countdown::before{ content:""; position:absolute; width:190px; height:190px; border-radius:50%; background:radial-gradient(circle, rgba(15,20,30,.52) 0%, rgba(15,20,30,.30) 62%, rgba(15,20,30,0) 72%); }
+.countdown span{ position:relative; font-family:var(--font-title); font-size:104px; line-height:1; color:#FFFFFF; text-shadow:0 7px 0 rgba(159,18,57,.92), 0 14px 30px rgba(0,0,0,.5); letter-spacing:-.02em; }
+.countdown span.pop{ animation:cdPop 1s cubic-bezier(.2,1.3,.4,1) both; }
+.countdown span.go.pop{ animation-duration:.9s; }
 .countdown span.go{ color:#FDE68A; text-shadow:0 6px 0 rgba(180,83,9,.95), 0 12px 26px rgba(0,0,0,.45); }
-@keyframes cdPop{ 0%{ transform:scale(1.85); opacity:0; } 16%{ transform:scale(1); opacity:1; } 76%{ transform:scale(.97); opacity:1; } 100%{ transform:scale(.82); opacity:0; } }
+@keyframes cdPop{ 0%{ transform:scale(1.7); opacity:0; } 9%{ transform:scale(1); opacity:1; } 90%{ transform:scale(.99); opacity:1; } 100%{ transform:scale(.9); opacity:.2; } }
 .warnBanner{ position:absolute; left:50%; top:44px; transform:translateX(-50%); display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:999px; background:#B3123A; color:#FFFFFF; font-size:12px; font-weight:800; white-space:nowrap; box-shadow:0 6px 18px rgba(0,0,0,.3); animation:warnBlink .7s ease-in-out infinite alternate; }
 @keyframes warnBlink{ from{ opacity:.72; } to{ opacity:1; } }
 .lapToast{ position:absolute; left:50%; top:26%; transform:translateX(-50%); padding:7px 15px; border-radius:999px; background:rgba(20,25,35,.86); color:#FFFFFF; font-size:13px; font-weight:800; white-space:nowrap; pointer-events:none; animation:toastUp 1.2s ease both; }
@@ -1330,9 +1331,45 @@ function buildTrackCanvas(tr, theme){
   }
   q.restore();
 
+  /* 스타트 게이트 (체커 아치 — 도로를 가로질러 지나감) */
+  q.save(); q.translate(sp.x, sp.y); q.rotate(sp.ang + Math.PI / 2);
+  var half = tr.hw + 20;
+  q.fillStyle = dark ? '#2A3344' : '#3C4657';
+  rr(q, -half - 5, -26, 10, 52, 4); q.fill();
+  rr(q, half - 5, -26, 10, 52, 4); q.fill();
+  q.fillStyle = dark ? '#0B0F18' : '#1B2029';
+  rr(q, -half - 9, -13, (half + 9) * 2, 24, 7); q.fill();
+  var cw2 = 15, ncol = Math.floor(((half + 9) * 2) / cw2);
+  for (var gi = 0; gi < ncol; gi++){
+    for (var gj = 0; gj < 2; gj++){
+      if ((gi + gj) % 2 !== 0) continue;
+      q.fillStyle = '#FFFFFF'; q.globalAlpha = 0.95;
+      q.fillRect(-half - 6 + gi * cw2, -10 + gj * 9, cw2, 9);
+    }
+  }
+  q.globalAlpha = 1;
+  q.fillStyle = dark ? '#FB7185' : '#E11D48';
+  rr(q, -50, -31, 100, 16, 8); q.fill();
+  q.fillStyle = '#FFFFFF'; q.font = '800 11px "Pretendard",sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle';
+  q.fillText('START / FINISH', 0, -22.5);
+  q.textAlign = 'left'; q.textBaseline = 'alphabetic';
+  q.restore();
+
   /* 소품 (경계 밖 — 차가 닿지 않는 잔디/모래 위) */
   var rnP = prng(2027);
   var off = -(tr.hw + tr.grass + 16);
+  var inOff = tr.hw + tr.grass + 20;
+  /* 양쪽 가에 나무·소품을 촘촘히 (트랙 시작/끝 부근은 비워 스타트 게이트 자리 확보) */
+  for (var sd = 0; sd < 26; sd++){
+    var fr = (sd + 0.5) / 26;
+    if (fr < 0.035 || fr > 0.965) continue;
+    var side = (sd % 2 === 0) ? 1 : -1;
+    var latP = side > 0 ? off - (sd % 3) * 6 : inOff + (sd % 3) * 6;
+    var pp0 = atS(tr, fr * tr.L, latP);
+    if (tr.key === 'coast') propPalm(q, pp0.x, pp0.y, 0.86 + (sd % 3) * 0.13, dark);
+    else if (tr.key === 'castle') propPine(q, pp0.x, pp0.y, 0.9 + (sd % 2) * 0.2, dark);
+    else propTree(q, pp0.x, pp0.y, 0.92 + (sd % 2) * 0.2, dark);
+  }
   if (tr.key === 'oval'){
     for (var si1 = 0; si1 < 4; si1++){
       var p1 = atS(tr, (0.045 + si1 * 0.026) * tr.L, off - 22);
@@ -1935,7 +1972,7 @@ function resolveBoxes(dt){
       var dx = r.x - b.x, dy = r.y - b.y;
       if (dx * dx + dy * dy < 31 * 31){
         r.item = pickItem(); r.itemDelay = r.isBot ? 0.12 : rnd(0.55, 1.3);
-        b.active = false; b.respawn = 2.3; r.stats.itemsGot++;
+        b.active = false; b.respawn = 2.3; b.lastGot = 1; r.stats.itemsGot++;
         if (r.isPlayer && !SIMULATING){ AU.pickup(); toast(ITEM_LABEL(r.item) + ' 획득!'); }
         break;
       }
@@ -2202,15 +2239,18 @@ function updateHUD(){
 }
 
 /* ── 탭 ── */
-function switchTab(name){
-  if (name === activeTab) return;
-  if (name !== 'race' && (state === 'racing' || state === 'countdown')) pauseGame();
-  activeTab = name;
+function syncTabs(name){
   var tabs = document.querySelectorAll('.tabBtn');
   for (var i = 0; i < tabs.length; i++) tabs[i].setAttribute('aria-selected', tabs[i].getAttribute('data-tab') === name ? 'true' : 'false');
   $('paneRace').hidden = name !== 'race';
   $('paneTracks').hidden = name !== 'tracks';
   $('paneRecords').hidden = name !== 'records';
+}
+function switchTab(name){
+  if (name === activeTab) return;
+  if (name !== 'race' && (state === 'racing' || state === 'countdown')) pauseGame();
+  activeTab = name;
+  syncTabs(name);
   if (name === 'tracks') renderTrackList();
   if (name === 'records') renderRecords();
   window.scrollTo(0, 0);
@@ -2270,8 +2310,9 @@ function renderTrackList(){
 }
 function launchTrack(idx, md){
   AU.unlock();
+  if (state === 'paused'){ state = 'ready'; $('pauseOverlay').hidden = true; }
+  if (activeTab !== 'race'){ activeTab = 'race'; syncTabs('race'); }
   setupRace(idx, md);
-  switchTab('race');
   startRace();
 }
 
@@ -2707,7 +2748,7 @@ function itemTest(idx){
       if (player.item) got = player.item;
       t += STEP;
     }
-    var res = { track: tr.key, collected: got, t: +t.toFixed(2), itemsGot: player.stats.itemsGot, boxInactive: !b.active, boxRespawn: +b.respawn.toFixed(2) };
+    var res = { track: tr.key, collected: got, t: +t.toFixed(2), itemsGot: player.stats.itemsGot, boxInactive: !b.active, boxRespawn: +(b.respawn + t).toFixed(2), boxGotFlag: !!b.lastGot };
     if (got){
       // 1) 실제 발동
       var before = { boost: player.boost, shield: player.shield, bananas: bananas.length };
