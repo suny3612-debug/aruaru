@@ -203,6 +203,20 @@ h1 em { font-style: normal; color: var(--accent-ink); }
   font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); white-space: nowrap;
 }
 .badge svg { width: 15px; height: 15px; flex: none; color: var(--accent-ink); }
+.badgeItem { display: inline-flex; }
+.badgeAction {
+  cursor: pointer; padding: 0 13px 0 11px;
+  background: var(--surface-grad-sm); border: 1px solid rgba(var(--acc-glow), .40);
+  box-shadow: var(--neu-out-xs), 0 6px 14px -10px rgba(var(--acc-glow), .60);
+  color: var(--accent-ink);
+  transition: box-shadow .16s ease, transform .16s ease, border-color .16s ease;
+}
+.badgeAction svg { color: var(--accent-ink); }
+@media (hover: hover) {
+  .badgeAction:hover { border-color: rgba(var(--acc-glow), .66); transform: translateY(-1px); box-shadow: var(--neu-out-sm), 0 9px 18px -10px rgba(var(--acc-glow), .66); }
+}
+.badgeAction:active { transform: scale(.97); box-shadow: var(--neu-in-sm); }
+.badgeAction.is-installed { background: var(--accent-soft); border-color: rgba(var(--acc-glow), .30); box-shadow: var(--neu-in-sm); }
 .heroArt { position: absolute; right: 36px; top: 50%; transform: translateY(-50%); z-index: 0; pointer-events: none; }
 .artGrid { display: grid; grid-template-columns: repeat(5, 52px); grid-auto-rows: 52px; gap: 11px; transform: rotate(-5deg); }
 .artTile { display: block; width: 52px; height: 52px; border-radius: 15px; overflow: hidden; background: var(--bg); border: 1px solid var(--edge-hi); box-shadow: var(--neu-out-sm); }
@@ -431,11 +445,8 @@ h1 em { font-style: normal; color: var(--accent-ink); }
   .toolbar { margin-left: -8px; margin-right: -8px; padding-left: 8px; padding-right: 8px; padding-top: 8px; padding-bottom: 8px; }
   .toolbarIn { flex-direction: column; align-items: stretch; gap: 9px; }
   .search { flex: 0 0 auto; max-width: none; width: 100%; }
-  .chips {
-    flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch;
-    margin: 0 -8px; padding: 3px 8px 5px; scrollbar-width: none;
-  }
-  .chips::-webkit-scrollbar { display: none; }
+  .chips { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; gap: 5px; }
+  .chip { padding: 0 10px; }
   .resultHead { margin-top: 12px; }
   .card { padding: 13px 12px 12px 15px; border-radius: 20px; gap: 8px; }
   .iconTile { width: 46px; height: 46px; border-radius: 14px; }
@@ -449,10 +460,19 @@ h1 em { font-style: normal; color: var(--accent-ink); }
   .pwaBtn { width: 40px; padding: 0; gap: 0; }
   .pwaBtn span { display: none; }
 }
+@media (min-width: 641px) and (max-width: 767px) {
+  .chips { gap: 5px; }
+  .chip { padding: 0 9px; }
+}
 @media (max-width: 359px) {
   .grid { grid-template-columns: 1fr; }
   .brandTxt { font-size: 16px; }
   h1 { font-size: 28px; }
+}
+@media (max-width: 350px) {
+  .chips { gap: 5px; }
+  .chip { height: 34px; padding: 0 9px; gap: 5px; font-size: 12px; }
+  .chip .cnt { min-width: 18px; height: 18px; padding: 0 5px; font-size: 10.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -493,6 +513,8 @@ h1 em { font-style: normal; color: var(--accent-ink); }
 .pwaStatus.on{ display:block; }
 .pwaWarn{ margin:0 0 10px; padding:8px 12px; border-radius:14px; border:0; background:var(--bg); box-shadow:var(--neu-in-sm); color:var(--ink2); font-size:11.5px; font-weight:600; line-height:1.5; }
 .pwaWarn strong{ color:var(--ink); font-weight:800; }
+#pwaToast{ position:fixed; left:50%; bottom:calc(28px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(10px); z-index:10000; max-width:calc(100vw - 32px); padding:10px 16px; border-radius:999px; background:var(--toast-bg); color:var(--toast-fg); font-size:13px; font-weight:700; line-height:1.4; text-align:center; box-shadow:0 12px 26px -14px rgba(0,0,0,.55); opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease; }
+#pwaToast.on{ opacity:1; transform:translateX(-50%) translateY(0); }
 </style>
 <!-- /ARUARU_PWA_STYLE -->
 </head>
@@ -528,7 +550,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
       <p class="lead"><strong>ARUARU 아케이드 월드 21</strong>(21 / 21 LIVE)과 <strong>세라믹 당구 클럽 v2</strong>까지 — 업무·문서부터 돈·건강·스타일·미니게임까지 설치도 회원가입도 없이 브라우저에서 바로 쓰고, <strong>모든 계산과 이미지 처리는 내 기기 안에서만</strong> 이뤄집니다.</p>
       <ul class="badges" aria-label="이용 안내">
         <li class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>로그인 0</li>
-        <li class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M8.5 10.5 12 14l3.5-3.5"/><path d="M5 19h14"/></svg>설치 무료</li>
+        <li class="badgeItem"><button type="button" class="badge badgeAction" id="heroInstallBtn" aria-haspopup="dialog" aria-controls="pwaSheet" aria-label="설치 무료 — 홈 화면·바탕화면에 앱으로 설치" title="홈 화면·바탕화면에 앱으로 설치"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M8.5 10.5 12 14l3.5-3.5"/><path d="M5 19h14"/></svg><span>설치 무료</span></button></li>
         <li class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 19 6v5.4c0 4.2-2.8 7.6-7 9.4-4.2-1.8-7-5.2-7-9.4V6z"/><path d="m9 12 2.2 2.2L15.4 10"/></svg>서버 전송 0%</li>
       </ul>
       <div class="heroArt" aria-hidden="true">
@@ -1304,6 +1326,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
 <!-- ARUARU_PWA_SHEET -->
 <div id="pwaScrim" hidden></div>
 <div id="pwaSheet" role="dialog" aria-modal="true" aria-labelledby="pwaSheetTitle" hidden></div>
+<div id="pwaToast" role="status" aria-live="polite"></div>
 <!-- /ARUARU_PWA_SHEET -->
 <!-- ARUARU_PWA_SCRIPT -->
 <script id="pwaScript">
@@ -1318,6 +1341,34 @@ h1 em { font-style: normal; color: var(--accent-ink); }
   var APP = 'ARUARU 32종';
   function setOn(on){ for (var i = 0; i < wraps.length; i++) wraps[i].classList.toggle('on', !!on); }
 
+  var toast = document.getElementById('pwaToast');
+  var toastTimer = null;
+  function showToast(msg){
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('on'); }, 2800);
+  }
+  var heroBtn = document.getElementById('heroInstallBtn');
+  var installed = false;
+  var IC_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M8.5 10.5 12 14l3.5-3.5"/><path d="M5 19h14"/></svg>';
+  var IC_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.4 4.4L19 7.4"/></svg>';
+  function markHeroInstalled(on){
+    if (!heroBtn) return;
+    installed = !!on;
+    heroBtn.classList.toggle('is-installed', !!on);
+    if (on){
+      heroBtn.innerHTML = IC_CHECK + '<span>설치됨</span>';
+      heroBtn.setAttribute('aria-label', '앱으로 설치됨 — 홈 화면·바탕화면 앱으로 열려 있어요');
+      heroBtn.removeAttribute('aria-haspopup');
+    } else {
+      heroBtn.innerHTML = IC_DL + '<span>설치 무료</span>';
+      heroBtn.setAttribute('aria-label', '설치 무료 — 홈 화면·바탕화면에 앱으로 설치');
+      heroBtn.setAttribute('aria-haspopup', 'dialog');
+    }
+  }
+
   var standalone = false;
   try { standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; } catch (e) {}
   var secure = location.protocol === 'https:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
@@ -1330,6 +1381,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
   var isSamsung = /SamsungBrowser/i.test(ua);
 
   if (eligible) setOn(true);
+  if (standalone) markHeroInstalled(true);
 
   var IC_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg>';
   var IC_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.4"/><path d="M16 8V6.4A2.4 2.4 0 0 0 13.6 4H6.4A2.4 2.4 0 0 0 4 6.4v7.2A2.4 2.4 0 0 0 6.4 16H8"/></svg>';
@@ -1430,6 +1482,22 @@ h1 em { font-style: normal; color: var(--accent-ink); }
     scrim.hidden = true;
     window.setTimeout(function(){ sheet.hidden = true; sheet.innerHTML = ''; }, 280);
   }
+  function promptInstall(){
+    if (deferredPrompt && typeof deferredPrompt.prompt === 'function'){
+      var dp = deferredPrompt; deferredPrompt = null;
+      try {
+        var res = dp.prompt();
+        if (res && res.catch) res.catch(function(){});
+        if (dp.userChoice && dp.userChoice.then){
+          dp.userChoice.then(function(choice){
+            if (choice && choice.outcome === 'accepted') showToast('앱 설치를 시작했어요 — 홈 화면에서 ' + APP + '을 열 수 있어요');
+          }).catch(function(){});
+        }
+      } catch (e) {}
+      return true;
+    }
+    return false;
+  }
   window.addEventListener('beforeinstallprompt', function(e){
     e.preventDefault();
     deferredPrompt = e;
@@ -1438,16 +1506,22 @@ h1 em { font-style: normal; color: var(--accent-ink); }
   window.addEventListener('appinstalled', function(){
     deferredPrompt = null;
     setOn(false);
+    markHeroInstalled(true);
+    showToast('홈 화면·바탕화면에 앱으로 설치되었어요');
   });
   function onAddClick(){
-    if (deferredPrompt && typeof deferredPrompt.prompt === 'function'){
-      var dp = deferredPrompt; deferredPrompt = null;
-      try { dp.prompt(); if (dp.userChoice && dp.userChoice.catch) dp.userChoice.catch(function(){}); } catch (e) {}
-      return;
-    }
+    if (promptInstall()) return;
+    openSheet();
+  }
+  function onHeroClick(){
+    var isStandalone = standalone;
+    try { isStandalone = isStandalone || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; } catch (e) {}
+    if (isStandalone || installed){ markHeroInstalled(true); showToast('이미 앱으로 설치되어 열려 있어요'); return; }
+    if (promptInstall()) return;
     openSheet();
   }
   for (var bi = 0; bi < btns.length; bi++) btns[bi].addEventListener('click', onAddClick);
+  if (heroBtn) heroBtn.addEventListener('click', onHeroClick);
   scrim.addEventListener('click', closeSheet);
   sheet.addEventListener('click', function(e){
     var t = e.target;
@@ -1456,7 +1530,7 @@ h1 em { font-style: normal; color: var(--accent-ink); }
     if (t.closest('#pwaSheetClose') || t.closest('#pwaSheetOk')) closeSheet();
   });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
-  window.__pwa = { eligible: eligible, standalone: standalone, hasPrompt: function(){ return !!deferredPrompt; }, isInApp: isInApp, isSamsung: isSamsung, isIOS: isIOS, isAndroid: isAndroid };
+  window.__pwa = { eligible: eligible, standalone: standalone, hasPrompt: function(){ return !!deferredPrompt; }, isInApp: isInApp, isSamsung: isSamsung, isIOS: isIOS, isAndroid: isAndroid, hero: !!heroBtn };
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)){
     window.addEventListener('load', function(){
       try { navigator.serviceWorker.register('./sw.js', {scope: './'}).catch(function(){}); } catch (e) {}
