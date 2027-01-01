@@ -1,0 +1,26 @@
+{
+ "name": "수박 왕국 · 클레이 과일 합치기 — ARUARU",
+ "short_name": "수박 왕국",
+ "description": "체리부터 황금 왕관 수박까지 11단계 진화하는 유광 클레이 과일 물리 퍼즐. 클래식 왕국·3분 피버 타임어택, 홀드·흔들기·연쇄 콤보, 진화 도감, 1080×1350 자랑 카드 PNG. 로그인·설치 없이 무료.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "theme_color": "#E8ECF2",
+ "background_color": "#E8ECF2",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
