@@ -2165,11 +2165,17 @@ function initApp(){
     rfStart(nxt);
   });
   /* 탭 입력: 캔버스(포인터다운 즉시) · 큰 버튼 */
-  if (RV){
-    RV.addEventListener('pointerdown', function(e){
-      if (phase === 'playing'){ e.preventDefault(); doTap(); }
+  /* 플레이 탭 '전 화면' 원탭: 캔버스·HUD·콤보 칩·큰 버튼 어디를 눌러도 그 순간 탭! */
+  var panePlayEl = $('panePlay');
+  if (panePlayEl){
+    panePlayEl.addEventListener('pointerdown', function(e){
+      if (phase !== 'playing') return;
+      if (e.button !== undefined && e.button > 0) return;
+      e.preventDefault();
+      suppressTapClick = (window.performance && performance.now) ? performance.now() : Date.now();
+      doTap();
     });
-    RV.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+    panePlayEl.addEventListener('contextmenu', function(e){ e.preventDefault(); });
   }
   var tapBtn = $('tapBtn');
   if (tapBtn){
