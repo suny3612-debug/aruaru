@@ -1,0 +1,26 @@
+{
+ "name": "세라믹 볼링 & 스핀 챌린지 — ARUARU",
+ "short_name": "세라믹 볼링",
+ "description": "Wii 스포츠 감성 유광 세라믹 3D 볼링. 손끝 스와이프로 파워와 스핀(훅)을 걸어 핀 10개를 와르르! 정식 10프레임 스코어링 · AI 대결 3난이도 · 스페어·트릭 챌린지 10선 · 1080×1350 자랑 카드 PNG. 로그인·설치 없이 무료.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "theme_color": "#E8ECF2",
+ "background_color": "#E8ECF2",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
