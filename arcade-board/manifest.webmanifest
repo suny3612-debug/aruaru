@@ -1,0 +1,26 @@
+{
+ "name": "오목 & 세라믹 알까기 왕국 — ARUARU",
+ "short_name": "오목&알까기",
+ "description": "15×15 오목(AI 초·중·고 · 렌주 금수 3·3/4·4/장목 · 미리보기 착수 · 무르기)과 손가락으로 뒤로 당겨 튕기는 탄성 물리 알까기(클래식 5:5 · 다이아 7:7 · 장군 보스). 1080×1350 자랑 카드 PNG. 로그인·설치 없이 무료.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "theme_color": "#E8ECF2",
+ "background_color": "#E8ECF2",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
