@@ -1,0 +1,26 @@
+{
+ "name": "신분증·통장사본 안전 워터마크 & 가림기 — ARUARU",
+ "short_name": "안전 워터마크",
+ "description": "신분증·통장사본을 보내기 전에 주민번호 뒷자리·계좌번호를 검정 막대·강한 블러·픽셀 모자이크로 가리고, 용도·날짜·제출처를 대각선 보안 워터마크로 새겨 JPG·PNG·A4 인쇄용(PDF)으로 저장하는 도구. 서버 전송 0건 · 외부 요청 0건 · 100% 기기 안에서 처리.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "theme_color": "#E8ECF2",
+ "background_color": "#E8ECF2",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
