@@ -1,0 +1,26 @@
+{
+ "name": "크리스탈 퀘스트 (매치3 배틀) — ARUARU",
+ "short_name": "크리스탈 퀘스트",
+ "description": "8×8 3매치 보석 퍼즐 + 보스 배틀 RPG. AI 3D 클레이 보석 6종과 보스 3종, 번개 빔·3×3 폭탄·무지개 프리즘, 연쇄 콤보 폭격, 15 스테이지, 60초 타임어택, 1080×1350 자랑 카드 PNG. 로그인·설치 없이 무료.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "theme_color": "#E8ECF2",
+ "background_color": "#E8ECF2",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
