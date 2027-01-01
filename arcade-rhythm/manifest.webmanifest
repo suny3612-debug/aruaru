@@ -1,0 +1,26 @@
+{
+ "name": "리듬 팩토리 (원탭 리듬 4스테이지) — ARUARU",
+ "short_name": "리듬 팩토리",
+ "description": "토이 드럼 퍼레이드·찻잔 차임 왈츠·세라믹 스탬프 공장·리믹스 피날레 4개 수제 리듬 스테이지를 WebAudio 마스터 클록 판정(PERFECT ±65ms)으로 즐기는 원탭 리듬 게임. S/A/B/C 랭크 · 오프셋 보정 · 1080×1350 자랑 카드 PNG. 로그인·설치 없이 무료.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "theme_color": "#E8ECF2",
+ "background_color": "#E8ECF2",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
