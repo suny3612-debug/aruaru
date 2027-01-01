@@ -231,6 +231,11 @@ h1 em { font-style: normal; color: var(--accent-ink); }
   display: inline-flex; align-items: center; height: 25px; padding: 0 9px; border-radius: 999px;
   background: #1D2333; color: #FFD98A; font-size: 11px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap;
 }
+/* 좁은 카드에서 긴 핫 배지(NEW · 5월드 25스테이지)가 카드 밖으로 넘치지 않도록 두 줄 허용 */
+@media (max-width: 480px) {
+  .cardTags { min-width: 0; }
+  .hotBadge { max-width: 100%; height: auto; min-height: 25px; padding: 4px 8px; white-space: normal; line-height: 1.16; text-align: center; word-break: keep-all; }
+}
 
 /* ── 피처드 배너 — ARUARU 아케이드 월드 24 (24 / 24 LIVE) ── */
 .featured { margin: 14px 0 2px; }
