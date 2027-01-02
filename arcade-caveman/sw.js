@@ -1,9 +1,9 @@
-/* 세라믹 고인돌 어드벤처 — Service Worker (ARUARU / GitHub Pages 전용 · 2027-01-01 · network-first · aruaru-caveman-v2b)
+/* 세라믹 고인돌 어드벤처 v3 — Service Worker (ARUARU / GitHub Pages 전용 · 2027-01-02 · network-first · aruaru-caveman-v3)
    · HTML(문서·navigate·쿼리)은 항상 network-first(cache:'no-store')로 최신 UI를 즉시 표시,
      4초 타임아웃 · 오프라인일 때만 캐시로 fallback
    · 정적 아이콘·manifest 는 캐시 우선 + 백그라운드 갱신
    · 동일 출처 + 자기 스코프(/aruaru/arcade-caveman/) 안의 파일만 다룸 · 외부 요청 0건 */
-const CACHE = 'aruaru-caveman-v2b';
+const CACHE = 'aruaru-caveman-v3';
 const BASE = new URL('./', self.location.href).pathname;
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 const NET_TIMEOUT = 4000;
