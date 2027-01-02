@@ -555,6 +555,7 @@ html[data-theme="dark"] #themeBtn .thMoon{ display:none; }
   .sheet{ max-height:92dvh; }
   #immBar{ display:flex; }
   #immBar{ display:flex; }
+  .pwaWrap, .pwaWrap.on{ display:none !important; }
 }
 
 /* ══ 수동 ⛶ 전체화면 (html[data-imm="on"]) — 회전 잠금 실패 시에도 같은 몰입 레이아웃 ══ */
@@ -613,7 +614,9 @@ html[data-imm="on"] .podActs{ grid-column:2; grid-row:1 / span 2; display:flex; 
 html[data-imm="on"] #toast{ bottom:16px; }
 html[data-imm="on"] .sheet{ max-height:92dvh; }
 html[data-imm="on"] #immBar{ display:flex; }
+html[data-imm="on"] .pwaWrap, html[data-imm="on"] .pwaWrap.on{ display:none !important; }
 html[data-imm="on"] #immBar{ display:flex; }
+html[data-imm="on"] .pwaWrap, html[data-imm="on"] .pwaWrap.on{ display:none !important; }
 @media (orientation: portrait){
   html[data-imm="on"] #boardCanvas{ width:100vw; height:auto; }
   html[data-imm="on"] #mgCanvas{ width:100vw; height:auto; }
