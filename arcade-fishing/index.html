@@ -3157,7 +3157,7 @@ if (typeof window !== 'undefined') window.ENGINE = ENGINE;
     var bg0 = getBg(spot0, G.time);
     /* 카메라 (점프 시네마틱 줌 + 획득 시네마틱) */
     var cineCatch = (G.phase === 'caught' || G.phase === 'land');
-    var zoomT = (G.jump && G.phase === 'fight') ? 1.14 : (cineCatch ? 1.18 : 1);
+    var zoomT = (G.jump && G.phase === 'fight') ? 1.14 : (cineCatch ? 1.38 : 1);
     G.camZoom += (zoomT - G.camZoom) * Math.min(1, lastDt * 7);
     if (G.jump) { G.camC.x += (G.jump.x - G.camC.x) * Math.min(1, lastDt * 8); G.camC.y += (G.jump.y - 80 - G.camC.y) * Math.min(1, lastDt * 8); }
     else if (cineCatch) { var hpC = holdPos(); G.camC.x += (hpC.x - 10 - G.camC.x) * Math.min(1, lastDt * 6); G.camC.y += (hpC.y + 46 - G.camC.y) * Math.min(1, lastDt * 6); }
