@@ -303,7 +303,7 @@ body.inPlay .appbar{ display:none; }
 body.inPlay #app{ padding:6px 6px 4px; }
 body.inPlay #scrPlay{ min-height:calc(100dvh - 10px); display:flex; flex-direction:column; }
 body.inPlay #scrPlay > .playWrap{ flex:1 1 auto; display:flex; flex-direction:column; gap:8px; }
-body.inPlay #scrPlay .canvasHolder{ border-radius:16px; aspect-ratio:1/1.16; max-height:52vh; flex:none; }
+body.inPlay #scrPlay .canvasHolder{ border-radius:16px; aspect-ratio:1/1.24; max-height:58vh; flex:none; }
 body.inPlay #scrPlay #controls{ flex:1 1 auto; align-items:center; min-height:150px; padding-bottom:0; }
 body.inPlay #scrPlay .playFoot{ display:none; }
 body.inPlay #scrPlay #game{ width:100%; height:100%; aspect-ratio:auto; display:block; }
@@ -401,7 +401,7 @@ body.consoleMode .playWrap{ flex:1 1 auto; display:block; height:100%; }
 body.consoleMode #scrPlay .canvasHolder{ position:fixed; inset:0; width:100vw; height:100dvh; max-height:none; aspect-ratio:auto; max-width:none; margin:0; border-radius:0; box-shadow:none;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 body.consoleMode #scrPlay #game{ width:100%; height:100%; aspect-ratio:auto; object-fit:fill; display:block; }
-body.consoleMode #fsExit{ display:flex !important; }
+body.consoleMode #fsExit{ display:none; }
 /* 플로팅 반투명 오버레이 컨트롤 */
 body.consoleMode .fsPad{ position:fixed; z-index:70; pointer-events:none; }
 body.consoleMode .fsPad .joyBase, body.consoleMode .fsPad .dpad, body.consoleMode .fsPad .thumb{ pointer-events:auto; }
@@ -411,8 +411,11 @@ body.consoleMode .joyKnob{ opacity:.82; }
 body.consoleMode .joyBase.active .joyKnob{ opacity:1; }
 body.consoleMode .thumb{ opacity:.72; backdrop-filter:blur(2px); }
 body.consoleMode .thumb:active, body.consoleMode .thumb.on{ opacity:.98; }
-body.consoleMode .hudTools{ right:auto; left:calc(10px + env(safe-area-inset-left)); top:calc(50% - 66px); bottom:auto; flex-direction:column; }
+body.consoleMode .hudTools{ right:calc(8px + env(safe-area-inset-right)); left:auto; top:calc(46px + env(safe-area-inset-top)); bottom:auto; flex-direction:column; gap:4px; }
+body.consoleMode .hudTools .toolBtn{ width:36px; height:36px; font-size:13px; }
+body.consoleMode .fsExit{ display:none; }
 @media (orientation: portrait){ body.consoleMode .hudTools{ left:auto; right:calc(10px + env(safe-area-inset-right)); top:auto; bottom:calc(10px + env(safe-area-inset-bottom)); flex-direction:row; } }
+body.consoleMode .fsExit{ top:calc(8px + env(safe-area-inset-top)); right:calc(8px + env(safe-area-inset-right)); }
 body.consoleMode .hudStage{ font-size:10px; }
 body.consoleMode .hearts{ font-size:15px; }
 body.consoleMode #hud .energyWrap{ bottom: calc(8px + env(safe-area-inset-bottom)); }
@@ -429,7 +432,7 @@ body.consoleMode #hud .energyWrap{ bottom: calc(8px + env(safe-area-inset-bottom
   body.inPlay .joyBase.active{ opacity:.96; }
   body.inPlay .thumb{ opacity:.74; }
   body.inPlay .thumb:active, body.inPlay .thumb.on{ opacity:1; }
-  body.inPlay #fsExit{ display:flex !important; }
+  body.inPlay #fsExit{ display:none; }
 }
 /* 전체화면 모드에서 컨트롤을 캔버스 위 플로팅 배치 */
 body.consoleMode #controls{ position:fixed; inset:0; z-index:70; display:flex; align-items:flex-end; justify-content:space-between; min-height:0;
