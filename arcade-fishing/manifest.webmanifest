@@ -1,0 +1,26 @@
+{
+ "name": "힐링 3D 섬 낚시 & 도감 — 4대 낚시터 × 4시간대 — ARUARU",
+ "short_name": "힐링 섬 낚시",
+ "description": "4대 3/4 입체 낚시터(벚꽃 연못·산호초 해변·등대 방파제·별빛 심해 부두) × 4시간대에서 즐기는 힐링 3D 낚시. 캐스팅→입질→챔질→텐션 릴링, 희귀 물고기 40종 도감(왕관 전설 4종), 실시간 수족관, 미션 15선, 낚싯대·미끼 5종, 고유 BGM 4곡, 자랑 카드 PNG.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "theme_color": "#E6ECF3",
+ "background_color": "#E6ECF3",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
