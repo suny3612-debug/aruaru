@@ -1,0 +1,26 @@
+{
+ "name": "세라믹 파티 보드 주사위 — 3대 3D 보드 · 미니게임 8종 — ARUARU",
+ "short_name": "파티 보드",
+ "description": "3대 3D 섬 보드에서 통통 호핑 캐릭터 4인이 겨루는 파티 보드게임. 3D 주사위, 아이템 6종, 즉석 미니게임 8종, 시상대 폭죽, 자랑 카드 PNG.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "theme_color": "#E8ECF2",
+ "background_color": "#E8ECF2",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
