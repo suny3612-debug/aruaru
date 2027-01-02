@@ -3209,20 +3209,28 @@ if (typeof window !== 'undefined') window.ENGINE = ENGINE;
     if (G.phase === 'wait' || G.phase === 'bite') {
       var dipY = G.bob.dip * 6.5;
       bobRipples(ctx, G.bob.x, G.bob.y, G.T, G.phase === 'bite');
-      drawBobber(ctx, G.bob.x, G.bob.y + dipY + (G.phase === 'wait' ? Math.sin(G.T * 2.4) * 2 : 0), 1.0, G.bob.dip * 0.25 * Math.sin(G.T * 14), 0, false);
+      var bsc = G.phase === 'bite' ? 1.6 : 1.45;
+      if (G.phase === 'bite') {
+        ctx.save();
+        var pr = 26 + Math.sin(G.T * 12) * 5;
+        ctx.strokeStyle = hexA('#FFE27A', 0.75); ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(G.bob.x, G.bob.y, pr, pr * 0.42, 0, 0, TAU); ctx.stroke();
+        ctx.restore();
+      }
+      drawBobber(ctx, G.bob.x, G.bob.y + dipY + (G.phase === 'wait' ? Math.sin(G.T * 2.4) * 2 : 0), bsc, G.bob.dip * 0.25 * Math.sin(G.T * 14), 0, G.phase === 'bite');
     } else if (G.phase === 'hook' || G.phase === 'fight') {
       bobRipples(ctx, G.bob.x, G.bob.y, G.T, true);
       /* 거품 */
       ctx.save(); ctx.globalAlpha = 0.5;
       for (var q = 0; q < 3; q++) { var ang = G.T * 3 + q * 2.1; blob(ctx, G.bob.x + Math.cos(ang) * 16, G.bob.y + 8 + Math.sin(ang) * 5, 4, 2.6, 'rgba(255,255,255,.85)'); }
       ctx.restore();
-      drawBobber(ctx, G.bob.x, G.bob.y + 6, 1.0, G.bob.tilt || 0, 1, false);
+      drawBobber(ctx, G.bob.x, G.bob.y + 6, 1.45, G.bob.tilt || 0, 1, true);
     } else if (G.phase === 'flight') {
       ctx.save(); ctx.translate(G.bob.x, G.bob.y); ctx.rotate(Math.sin(G.T * 9) * 0.4); ctx.translate(-G.bob.x, -G.bob.y);
-      drawBobber(ctx, G.bob.x, G.bob.y, 1.0, 0, 0, false); ctx.restore();
+      drawBobber(ctx, G.bob.x, G.bob.y, 1.35, 0, 0, false); ctx.restore();
     } else if (G.phase === 'land' || G.phase === 'caught' || G.phase === 'fail') {
       if (G.phase === 'fail' && G.F) { /* 실패 후: 찌 없음 */ }
-      else if (!G.F) { bobRipples(ctx, G.bob.x, G.bob.y, G.T, false); drawBobber(ctx, G.bob.x, G.bob.y + Math.sin(G.T * 2.2) * 2, 1.0, 0, 0, false); }
+      else if (!G.F) { bobRipples(ctx, G.bob.x, G.bob.y, G.T, false); drawBobber(ctx, G.bob.x, G.bob.y + Math.sin(G.T * 2.2) * 2, 1.35, 0, 0, false); }
     }
 
     /* 7) 점프하는 대어 (수면 위) */
