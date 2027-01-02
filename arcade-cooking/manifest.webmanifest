@@ -1,0 +1,26 @@
+{
+ "name": "세라믹 미니 레스토랑 쿠킹 — 3대 주방 15스테이지 — ARUARU",
+ "short_name": "미니 레스토랑",
+ "description": "썬릿 브런치 카페·레트로 버거 다이너·세라믹 스시 바 3대 3/4 입체 주방에서 즐기는 오버쿡드식 쿠킹 콘솔. 15스테이지 + 엔드리스 러시, 4방향 셰프 2인과 손님 6명, 썰기·굽기·뒤집기·서빙, 플로팅 조이스틱, 한 폰 2인 협동, 자랑 카드 PNG.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "theme_color": "#F2ECE4",
+ "background_color": "#F2ECE4",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
